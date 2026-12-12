@@ -457,5 +457,12 @@ export const UI_USAGE_IDS=Object.freeze([
  "action-share-card",
  "id-quick-tavern",
  "id-chart-zoom-in",
- "id-chart-zoom-out"
+ "id-chart-zoom-out",
+ "id-field-return",
+ "id-field-route-stop",
+ "id-field-town",
+ "id-field-inspect",
+ "id-field-vehicle",
+ "id-field-transfer",
+ "id-field-ship"
 ]);

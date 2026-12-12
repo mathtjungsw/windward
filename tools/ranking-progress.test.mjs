@@ -12,3 +12,10 @@ test('existing verified islands, collection and mixed fleet count without invent
 test('duel wins and actual free-battle defeats are separate; timeouts and retreat are not sinkings',()=>{const s=initialState();recordPirateKill(s,1000);recordBattleWin(s,{winner:'me',loser:'them',mode:'duel',players:{them:{hp:60}}},'me',2000);recordBattleWin(s,{winner:'me',loser:'them',mode:'free',players:{them:{hp:60}}},'me',3000);recordBattleWin(s,{winner:'me',loser:'them',mode:'free',players:{them:{hp:0}}},'me',4000);recordBattleWin(s,{winner:'them',loser:'me',mode:'free',players:{me:{hp:0}}},'me',5000);assert.equal(s.rankProgress.pirateKills,1);assert.equal(s.rankProgress.duelWins,1);assert.equal(s.rankProgress.fleetDefeats,1);});
 test('six groups expose twenty-two rankings with the proper units and ties, including independent port counters',()=>{assert.equal(RANK_METRICS.length,22);assert.equal(new Set(RANK_METRICS).size,22);assert.equal(new Set(RANK_DEFINITIONS.map(m=>m.group)).size,6);assert.equal(formatRankScore({pirateKills:2},'pirateKills'),'2척');assert.equal(formatRankScore({fleetGrowth:18},'fleetGrowth'),'18단계');const rows=rankFleet([{id:'a',name:'A',ownedPortCount:3},{id:'b',name:'B',ownedPortCount:3},{id:'c',name:'C',ownedPortCount:1}],'ownedPortCount');assert.deepEqual(rows.map(r=>r.rank),[1,1,3]);});
 test('invalid new counters are rejected while original funds and progress remain unchanged',()=>{const s=initialState();recordPirateKill(s,1000);const before=structuredClone(s);assert.throws(()=>parseSavedGame({...s,rankProgress:{...s.rankProgress,pirateKills:-1}}));assert.throws(()=>parseSavedGame({...s,rankProgress:{...s.rankProgress,tradedGoods:['invented-item']}}));assert.deepEqual(s,before);assert.equal(parseSavedGame(s).money,2400);});
+
+test('visit ranking excludes closed ports while keeping their saved visits',()=>{
+ const game=initialState();
+ game.visited=['lisbon','tangier','porto','lisbon'];
+ assert.equal(gameStats(game).visited,2);
+ assert.ok(parseSavedGame(game).visited.includes('tangier'));
+});

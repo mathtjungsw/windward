@@ -1,5 +1,6 @@
-import {PORT_BY_ID,GOODS} from './data.js?v=2026.11.21-inland-discovery-hubs';
-import {GUILD_TYPES,guildObjective,isGuildReport,unavailableCharter} from './guild-contracts.js?v=2026.11.21-inland-discovery-hubs';
+import {completedList,groupTabs,bindGroups} from './finished34.js?v=2026.12.13-voyage';
+import {PORT_BY_ID,GOODS} from './data.js?v=2026.12.13-voyage';
+import {GUILD_TYPES,guildObjective,isGuildReport,unavailableCharter} from './guild-contracts.js?v=2026.12.13-voyage';
 
 const escape=text=>String(text).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const clock=new Intl.DateTimeFormat('ko-KR',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Seoul'});
@@ -31,9 +32,19 @@ export function createGuildUI(api){
       ].filter(Boolean).join('');
       return `<article class="investigation-row"><strong>${type.label} · ${escape(subject)}</strong><p>${escape(task)} · 보수 ${row.reward.toLocaleString('ko-KR')} D · 명성 +${type.fame}</p><p>기한 ${type.hours===.5?'30분':type.hours+'시간'} · 기한 초과 시 명성 최대 ${type.fame} 차감</p>${actionButton('의뢰 수락','accept',row.id)}${extras}</article>`;
     }).join('');
+    const completed=(game.guild?.history||[]).filter(h=>h.state==='complete').map(h=>{
+      const [from,to,tier]=h.id.split(':');
+      return '<article class="investigation-row"><strong>✓ '+escape(GUILD_TYPES[tier]?.label||'의뢰')+'</strong><p>'+escape(PORT_BY_ID[from]?.name||'출항지')+' → '+escape(PORT_BY_ID[to]?.name||'도착지')+' · '+clock.format(h.at)+' (한국 시간)</p></article>';
+    });
     api.modal('항구 조합','현재 진행 중 '+active.length+' / 3건',
-      `<div id="guild-view">${api.projects?'<button class="service-button" id="guild-projects">공동 수송 · 보급소 · 운하</button>':''}<h3>진행 중 의뢰</h3>${rows||'<p>진행 중인 의뢰가 없어요.</p>'}<h3>이 항구에서 수락</h3>${choices||'<p>정박한 항구에서 현재 선단과 보급으로 수락 가능한 의뢰를 확인하세요.</p>'}</div>`,'medium');
+      `<div id="guild-view">${api.projects?'<button class="service-button" id="guild-projects">공동 수송 · 보급소 · 운하</button>':''}${groupTabs('조합 의뢰')}<div data-incomplete-guild><h3>진행 중 의뢰</h3>${rows||'<p>진행 중인 의뢰가 없어요.</p>'}<h3>이 항구에서 수락</h3>${choices||'<p>정박한 항구에서 현재 선단과 보급으로 수락 가능한 의뢰를 확인하세요.</p>'}</div>${completedList(completed)}</div>`,'medium');
     const root=document.querySelector('#guild-view');
+    bindGroups(root,'[data-incomplete-guild]');
+    if(document.documentElement.dataset.economy34){
+      const contracts=document.createElement('button');
+      contracts.className='service-button';contracts.textContent='선장 계약 · 개인 무역';
+      contracts.onclick=()=>document.dispatchEvent(new CustomEvent('economy34-open',{detail:'contracts'}));root.prepend(contracts);
+    }
     if(api.customOrders){
       const custom=document.createElement('button');
       custom.className='service-button';custom.textContent='맞춤 주문';custom.onclick=api.customOrders;

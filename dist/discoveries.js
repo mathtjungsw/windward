@@ -1,17 +1,18 @@
-import {fieldNear} from './overland.js?v=2026.11.21-inland-discovery-hubs';
-import {titleEffect} from './title-effects.js?v=2026.11.21-inland-discovery-hubs';
-import {DISCOVERIES,DISCOVERY_BY_ID,RUMOR_BY_ID,DISCOVERY_CATALOG_VERSION,RETIRED_DISCOVERY_FAME} from './discoveries-catalog.js?v=2026.11.21-inland-discovery-hubs';
-import {mapDistance} from './world-wrap.js?v=2026.11.21-inland-discovery-hubs';
-import {segmentDistance} from './voyage-core.js?v=2026.11.21-inland-discovery-hubs';
-import {recordGuildObjective} from './guild-contracts.js?v=2026.11.21-inland-discovery-hubs';
-import {activeOfficer,explorationGear} from './rumor-progress.js?v=2026.11.21-inland-discovery-hubs';
-import {blessingBonus,blessingRate} from './blessings.js?v=2026.11.21-inland-discovery-hubs';
-import {eraAvailable} from './era-cycle.js?v=2026.11.21-inland-discovery-hubs';
-const shipTrace=s=>(s.fleetShips?.some(p=>p.id===s.flagshipId&&p.kind==='endeavour')?10:0)+(explorationGear(s)?.spotBonus||0)+titleEffect(s,'spotBonus');
+import {career} from './careers34.js?v=2026.12.13-voyage';
+import {fieldNear} from './overland.js?v=2026.12.13-voyage';
+import {titleEffect} from './title-effects.js?v=2026.12.13-voyage';
+import {DISCOVERIES,DISCOVERY_BY_ID,RUMOR_BY_ID,DISCOVERY_CATALOG_VERSION,RETIRED_DISCOVERY_FAME} from './discoveries-catalog.js?v=2026.12.13-voyage';
+import {mapDistance} from './world-wrap.js?v=2026.12.13-voyage';
+import {segmentDistance} from './voyage-core.js?v=2026.12.13-voyage';
+import {recordGuildObjective} from './guild-contracts.js?v=2026.12.13-voyage';
+import {activeOfficer,explorationGear} from './rumor-progress.js?v=2026.12.13-voyage';
+import {blessingBonus,blessingRate} from './blessings.js?v=2026.12.13-voyage';
+import {eraAvailable} from './era-cycle.js?v=2026.12.13-voyage';
+const shipTrace=s=>(career(s,'explorer')?10:0)+(s.fleetShips?.some(p=>p.id===s.flagshipId&&p.kind==='endeavour')?10:0)+(explorationGear(s)?.spotBonus||0)+titleEffect(s,'spotBonus');
 export const explorationAllowed=s=>!s.inland?.field&&!s.shoreTrip&&!s.explorationLockedUntilSailing&&!['rescue','transition'].includes(s.voyage?.kind);
 export const discoveryStats=s=>{
  const ids=Object.keys(s.discoveries||{}),active=ids.filter(id=>Object.hasOwn(DISCOVERY_BY_ID,id));
- const earned=active.reduce((n,id)=>n+DISCOVERY_BY_ID[id].fame+(s.discoveries[id]?.blessingFame||0),0)+ids.reduce((n,id)=>n+(Object.hasOwn(RETIRED_DISCOVERY_FAME,id)?RETIRED_DISCOVERY_FAME[id]:0),0);
+ const earned=active.reduce((n,id)=>n+DISCOVERY_BY_ID[id].fame+(s.discoveries[id]?.blessingFame||0)+(s.discoveries[id]?.scholarFame||0),0)+ids.reduce((n,id)=>n+(Object.hasOwn(RETIRED_DISCOVERY_FAME,id)?RETIRED_DISCOVERY_FAME[id]:0),0);
  return {foundCount:active.length,fame:Math.max(0,earned+(s.pirateFame||0)+(s.seaLog?.fame||0)+(s.guild?.earned||0)-(s.guild?.lost||0))};
 };
 export const hasClues=(s,d,now)=>d.medium!=='land'&&(eraAvailable(d,now)||s.investigationTarget===d.id)&&(d.rumorIds||[]).every(id=>(s.rumors||[]).includes(id));
@@ -36,7 +37,7 @@ export function inspectFieldDiscovery(s,terrain,id,now){
 function recordDiscovery(s,d,now){
  const id=d.id;
  const blessingFame=blessingBonus(d.fame,'fame',now);
- s.discoveries??={};s.discoveries[id]={foundDay:s.day,foundAt:now,catalogVersion:DISCOVERY_CATALOG_VERSION,...(blessingFame?{blessingFame}:{})};
+ s.discoveries??={};s.discoveries[id]={foundDay:s.day,foundAt:now,catalogVersion:DISCOVERY_CATALOG_VERSION,...(career(s,'scholar')&&['ruin','relic'].includes(d.kind)?{scholarFame:Math.round(d.fame*.05)}:{}),...(blessingFame?{blessingFame}:{})};
  if(s.investigationTarget===id)delete s.investigationTarget;
  recordGuildObjective(s,'survey',id,now);
  return {ok:true,discovery:d,blessingFame,...discoveryStats(s)};

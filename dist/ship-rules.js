@@ -1,6 +1,7 @@
-import {titleEffect} from './title-effects.js?v=2026.11.21-inland-discovery-hubs';
-import {HISTORICAL_BY_ID} from './historical-ships.js?v=2026.11.21-inland-discovery-hubs';
-import {activeOfficer,gearOnShip,extraCapacity} from './rumor-progress.js?v=2026.11.21-inland-discovery-hubs';
+import {career,vesselBill,coastalRefit} from './careers34.js?v=2026.12.13-voyage';
+import {titleEffect} from './title-effects.js?v=2026.12.13-voyage';
+import {HISTORICAL_BY_ID} from './historical-ships.js?v=2026.12.13-voyage';
+import {activeOfficer,gearOnShip,extraCapacity} from './rumor-progress.js?v=2026.12.13-voyage';
 
 export const ACTIVE_SECONDS_PER_DAY=2;
 const rows=[
@@ -29,7 +30,7 @@ export const storedShips=game=>Array.isArray(game.storedShips)?game.storedShips:
 export const highestOwnedTier=game=>storedShips(game).reduce((highest,ship)=>Math.max(highest,ship.tier),Math.max(...fleetShips(game).map(ship=>ship.tier)));
 export const vesselSpec=v=>{const base=SHIPS[v.tier],row=HISTORICAL_BY_ID[v.kind],p=row?.stats||{};return {...base,name:row?.name||base.name,speed:base.speed*(p.speed||1),riverSpeed:base.riverSpeed*(p.river||1),capacity:Math.floor(base.capacity*(p.capacity||1)),supply:Math.round(base.supply*(p.supply||1)*10)/10,offshore:p.offshore??base.offshore,hp:Math.round((100+30*v.tier)*(p.hp||1)),...{guns:p.guns||1,coastSpeed:p.coastSpeed||1,supplyUse:p.supplyUse||1,openSupply:p.openSupply||1}};};
 export function vesselSeaSpeed(game,vessel,coastal=false){
- const bonus=(gearOnShip(game,vessel.id)?.seaSpeed||0)+(activeOfficer(game)?.seaSpeed||0)+titleEffect(game,'seaSpeed');
+ const bonus=(career(game,'navigator')?.03:0)+(coastal&&coastalRefit(game,vessel)?.02:0)+(gearOnShip(game,vessel.id)?.seaSpeed||0)+(activeOfficer(game)?.seaSpeed||0)+titleEffect(game,'seaSpeed');
  const spec=vesselSpec(vessel);return spec.speed*(1+Math.min(.2,bonus))*(coastal?spec.coastSpeed:1)*(game.albumRewards?.flagActive&&game.albumRewards?.flag?1.02:1);
 }
 export const shipTier=s=>legacyTier(s);
@@ -43,7 +44,7 @@ export const fleetCapacity=s=>{const caps=fleetShips(s).map(p=>vesselSpec(p).cap
 export const supplyUnits=s=>fleetShips(s).reduce((n,p)=>n+1-(gearOnShip(s,p.id)?.supplySpaceDiscount||0),0);
 export const supplySpace=s=>Math.ceil(Math.max(0,s.food*supplyUnits(s)-1e-9)/2);
 export const fleetLimit=s=>{const tier=highestOwnedTier(s);return tier<5?1:tier<9?2:tier<13?3:tier<17?4:5;};
-export const upgradeCost=s=>ship(s).upgrade===null?null:Math.ceil(ship(s).upgrade*(100+35*(fleetCount(s)-1))/100);
+export const upgradeCost=s=>ship(s).upgrade===null?null:vesselBill(s,Math.ceil(ship(s).upgrade*(100+35*(fleetCount(s)-1))/100));
 export const additionalShipCost=s=>fleetCount(s)>=fleetLimit(s)?null:[0,6000,15000,35000,75000][fleetCount(s)]+Math.floor(SHIPS.slice(0,shipTier(s)+1).reduce((n,p)=>n+p.cost,0)*.25);
 export const fleetMaxHP=s=>Math.round(fleetShips(s).reduce((n,p)=>n+vesselSpec(p).hp,0)*(1+(activeOfficer(s)?.hullBonus||0)));
 export const fleetAppraisal=s=>fleetShips(s).reduce((n,p)=>n+(p.kind?shipCostBasis(p):SHIPS.slice(0,p.tier+1).reduce((a,q)=>a+q.cost,0)),0);

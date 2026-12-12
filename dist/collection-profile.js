@@ -1,5 +1,5 @@
-import {DISCOVERIES} from './discoveries-catalog.js?v=2026.11.21-inland-discovery-hubs';
-import {OFFICERS} from './rumor-catalog.js?v=2026.11.21-inland-discovery-hubs';
+import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.13-voyage';
+import {OFFICERS} from './rumor-catalog.js?v=2026.12.13-voyage';
 
 export function collectionProfile(game){
   const hires=new Set(game.rumorProgress?.officers||[]);
@@ -14,13 +14,14 @@ export function createCollectionPublisher(account){
   async function publish(profile,revision){
     if(!account.ready||!account.uid||!account.sdk)return;
     const key=account.uid+JSON.stringify(profile);
-    if(key===lastKey)return;
+    if(key===lastKey&&!pending){account.onPublication?.(account.uid,'album',revision,'최신');return;}
     wanted={profile,revision,key,uid:account.uid};
     if(pending)return pending;
     pending=(async()=>{
       while(wanted){
         const next=wanted;wanted=null;
-        if(!account.ready||account.uid!==next.uid||lastKey===next.key)continue;
+        if(!account.ready||account.uid!==next.uid)continue;
+        if(lastKey===next.key){account.onPublication?.(next.uid,'album',next.revision,'최신');continue;}
         const sdk=account.sdk,ref=sdk.ref(account.db,'gameV2/real/collections/'+next.uid);
         try{
           const result=await sdk.runTransaction(ref,current=>{
@@ -28,7 +29,8 @@ export function createCollectionPublisher(account){
             return {...next.profile,revision:next.revision,updatedAt:sdk.serverTimestamp()};
           },{applyLocally:false});
           if(result.committed)lastKey=next.key;
-        }catch{}
+          account.onPublication?.(next.uid,'album',next.revision,result.committed?'반영 완료':'최신 기록 확인 필요',result.snapshot?.val()?.updatedAt);
+        }catch{account.onPublication?.(next.uid,'album',next.revision,'연결 후 재시도');}
       }
     })();
     try{await pending;}finally{pending=null;}

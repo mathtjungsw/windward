@@ -1,91 +1,95 @@
-import {landFog} from './land-exploration.js?v=2026.11.21-inland-discovery-hubs';
-import {createFieldUI} from './overland-ui.js?v=2026.11.21-inland-discovery-hubs';
-import {reconcileTitles,refreshTitleContext} from './titles.js?v=2026.11.21-inland-discovery-hubs';
-import {createTitleUI} from './title-ui.js?v=2026.11.21-inland-discovery-hubs';
+import {createQualityMonitor,createTrail,dockMark} from './chart-detail34.js?v=2026.12.13-voyage';
+import {landFog} from './land-exploration.js?v=2026.12.13-voyage';
+import {createFieldUI} from './overland-ui.js?v=2026.12.13-voyage';
+import {reconcileTitles,refreshTitleContext} from './titles.js?v=2026.12.13-voyage';
+import {createTitleUI} from './title-ui.js?v=2026.12.13-voyage';
 let titleUI;
-import {createCaptainsMail} from './captains-mail.js?v=2026.11.21-inland-discovery-hubs';
-import {pirateContractAction,pirateContractTask,pirateContractIncident} from './pirate-contracts.js?v=2026.11.21-inland-discovery-hubs';
-import {regionalEvent} from './market-events.js?v=2026.11.21-inland-discovery-hubs';
-import {createUiUsage} from './ui-usage.js?v=2026.11.21-inland-discovery-hubs';
-import {DISCOVERIES} from './discoveries-catalog.js?v=2026.11.21-inland-discovery-hubs';
-import {createChartDetail} from './chart-waterways.js?v=2026.11.21-inland-discovery-hubs';
-import {reconcileNavigation,retireCorinthRoute} from './navigation-migration.js?v=2026.11.21-inland-discovery-hubs';
-import {ChartTerrain} from './chart-terrain.js?v=2026.11.21-inland-discovery-hubs';
-import {SimulationClock} from './simulation-clock.js?v=2026.11.21-inland-discovery-hubs';
-import {createRoutePlanner} from './route-planner.js?v=2026.11.21-inland-discovery-hubs';
-import {createWeeklyChart} from './weekly-chart.js?v=2026.11.21-inland-discovery-hubs';
-import {TAVERN_GAMES} from './tavern-games.js?v=2026.11.21-inland-discovery-hubs';
-import {createSaleFinder} from './sale-finder.js?v=2026.11.21-inland-discovery-hubs';
-import {createRouteLookup,fillSearchRoutes,summarizeSearchRoute} from './route-search.js?v=2026.11.21-inland-discovery-hubs';
-import {createBlessings} from './blessings-ui.js?v=2026.11.21-inland-discovery-hubs';
-import {noviceActive,markNovice,ownsOrOwnedPort,NOVICE_MAX_STAGE} from './novice.js?v=2026.11.21-inland-discovery-hubs';
-import {PLACE_NAMES} from './place-names.js?v=2026.11.21-inland-discovery-hubs';
-import {layoutChartLabels} from './chart-labels.js?v=2026.11.21-inland-discovery-hubs';
-import {RANK_GROUPS,RANK_DEFINITIONS,RANK_BY_ID,formatRankScore} from './rank-metrics.js?v=2026.11.21-inland-discovery-hubs';
-import {createCommunity} from './community.js?v=2026.11.21-inland-discovery-hubs';
-import {createTaxCollector} from './tax-collector.js?v=2026.11.21-inland-discovery-hubs';
-import {createStoryUI} from './story-ui.js?v=2026.11.21-inland-discovery-hubs';
-import {normalizeStories,refreshStories,recordStorySailing,recordStoryView} from './story-core.js?v=2026.11.21-inland-discovery-hubs';
-import {PIRATE_ZONES} from './combat-core.js?v=2026.11.21-inland-discovery-hubs';
-import {wakeFollowers,orderedFleet} from './fleet-wake.js?v=2026.11.21-inland-discovery-hubs';
-import {createCombat} from './combat-ui.js?v=2026.11.21-inland-discovery-hubs';
-import {createBusiness} from './business-ui.js?v=2026.11.21-inland-discovery-hubs';
-import {createAlbumQuiz} from './album-quiz-ui.js?v=2026.11.21-inland-discovery-hubs';
-import {createInlandUI} from './inland-ui.js?v=2026.11.21-inland-discovery-hubs';
-import {INLAND_CITIES,knownTown,townRoute,inlandBlocksSailing,inlandLocation} from './inland.js?v=2026.11.21-inland-discovery-hubs';
-import {createExpansion} from './expansion-ui.js?v=2026.11.21-inland-discovery-hubs';
-import {gameStats} from './public-stats.js?v=2026.11.21-inland-discovery-hubs';
-import {shipTier,fleetCount,fleetShips,fleetMaxHP} from './ship-rules.js?v=2026.11.21-inland-discovery-hubs';
-import {shipGlyph} from './art.js?v=2026.11.21-inland-discovery-hubs';
-import {inspectDiscovery,explorationAllowed,discoveryStats,hasClues} from './discoveries.js?v=2026.11.21-inland-discovery-hubs';
-import {RELEASE} from './release-notes.js?v=2026.11.21-inland-discovery-hubs';
-import {createUX} from './ux.js?v=2026.11.21-inland-discovery-hubs';
-import {directionForKey,isTypingTarget} from './controls.js?v=2026.11.21-inland-discovery-hubs';
-import {GOODS,PORTS,ALL_PORTS,ACTIVE_PORT_BY_ID,PORT_BY_ID,MISSIONS} from './data.js?v=2026.11.21-inland-discovery-hubs';
-import {ship,supplySpace,usedSpace,resupply,unloadSupply,upgradeShip,maxBuyQuantity,canDepart,advanceVoyage,advanceManualMotion,beginRescue,recordArrival,settleSupply,ACTIVE_SECONDS_PER_DAY,START_DATE,initialState,capacity,usedCargo,dailySpeed,price,sellPrice,buy,sell,Navigator,project,unproject,positionAlong,voyageEstimate,distance,helmStep,helmToward,tradingPort} from './engine.js?v=2026.11.21-inland-discovery-hubs';
-import {AtlasView} from './atlas-view.js?v=2026.11.21-inland-discovery-hubs';
-import {FleetPresence} from './multiplayer.js?v=2026.11.21-inland-discovery-hubs';
-import {PRESENCE_COLORS,shipsInSight} from './presence-core.js?v=2026.11.21-inland-discovery-hubs';
-import {CaptainChat} from './chat.js?v=2026.11.21-inland-discovery-hubs';
-import {rankFleet,chatText,CHAT_MAX_LENGTH} from './social-core.js?v=2026.11.21-inland-discovery-hubs';
-import {Exploration,SIGHT_NM,DISCOVERY_NM,informationCost,informationCandidate,buyInformation,knowsPort,discoverPorts,dockAlong,leftHarbor,dockingRadius} from './voyage-core.js?v=2026.11.21-inland-discovery-hubs';
-import {CaptainAccount,authMessage,clearLegacyStorage,localSaveKey} from './account.js?v=2026.11.21-inland-discovery-hubs';
-import {FIREBASE_CONFIG} from './firebase-config.js?v=2026.11.21-inland-discovery-hubs';
-import {collectionProfile,createCollectionPublisher} from './collection-profile.js?v=2026.11.21-inland-discovery-hubs';
-import {showMenuFinder} from './menu-finder.js?v=2026.11.21-inland-discovery-hubs';
-import {CaptainRankings} from './rankings.js?v=2026.11.21-inland-discovery-hubs';
-import {wrapCamera,wrapPosition,wrappedMotion,mapToward,mapDistance} from './world-wrap.js?v=2026.11.21-inland-discovery-hubs';
+import {createCaptainsMail} from './captains-mail.js?v=2026.12.13-voyage';
+import {pirateContractAction,pirateContractTask,pirateContractIncident} from './pirate-contracts.js?v=2026.12.13-voyage';
+import {regionalEvent} from './market-events.js?v=2026.12.13-voyage';
+import {createUiUsage} from './ui-usage.js?v=2026.12.13-voyage';
+import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.13-voyage';
+import {createChartDetail} from './chart-waterways.js?v=2026.12.13-voyage';
+import {reconcileNavigation,retireCorinthRoute} from './navigation-migration.js?v=2026.12.13-voyage';
+import {ChartTerrain} from './chart-terrain.js?v=2026.12.13-voyage';
+import {SimulationClock} from './simulation-clock.js?v=2026.12.13-voyage';
+import {createRoutePlanner} from './route-planner.js?v=2026.12.13-voyage';
+import {createWeeklyChart} from './weekly-chart.js?v=2026.12.13-voyage';
+import {TAVERN_GAMES} from './tavern-games.js?v=2026.12.13-voyage';
+import {createSaleFinder} from './sale-finder.js?v=2026.12.13-voyage';
+import {createRouteLookup,fillSearchRoutes,summarizeSearchRoute} from './route-search.js?v=2026.12.13-voyage';
+import {createBlessings} from './blessings-ui.js?v=2026.12.13-voyage';
+import {noviceActive,markNovice,ownsOrOwnedPort,NOVICE_MAX_STAGE} from './novice.js?v=2026.12.13-voyage';
+import {PLACE_NAMES} from './place-names.js?v=2026.12.13-voyage';
+import {layoutChartLabels} from './chart-labels.js?v=2026.12.13-voyage';
+import {RANK_GROUPS,RANK_DEFINITIONS,RANK_BY_ID,formatRankScore} from './rank-metrics.js?v=2026.12.13-voyage';
+import {createCommunity} from './community.js?v=2026.12.13-voyage';
+import {createTaxCollector} from './tax-collector.js?v=2026.12.13-voyage';
+import {createStoryUI} from './story-ui.js?v=2026.12.13-voyage';
+import {normalizeStories,refreshStories,recordStorySailing,recordStoryView} from './story-core.js?v=2026.12.13-voyage';
+import {PIRATE_ZONES} from './combat-core.js?v=2026.12.13-voyage';
+import {wakeFollowers,orderedFleet} from './fleet-wake.js?v=2026.12.13-voyage';
+import {createCombat} from './combat-ui.js?v=2026.12.13-voyage';
+import {createBusiness} from './business-ui.js?v=2026.12.13-voyage';
+import {createAlbumQuiz} from './album-quiz-ui.js?v=2026.12.13-voyage';
+import {createInlandUI} from './inland-ui.js?v=2026.12.13-voyage';
+import {INLAND_CITIES,knownTown,townRoute,inlandBlocksSailing,inlandLocation} from './inland.js?v=2026.12.13-voyage';
+import {createExpansion} from './expansion-ui.js?v=2026.12.13-voyage';
+import {gameStats,openPortVisitCount} from './public-stats.js?v=2026.12.13-voyage';
+import {shipTier,fleetCount,fleetShips,fleetMaxHP} from './ship-rules.js?v=2026.12.13-voyage';
+import {shipGlyph} from './art.js?v=2026.12.13-voyage';
+import {inspectDiscovery,explorationAllowed,discoveryStats,hasClues} from './discoveries.js?v=2026.12.13-voyage';
+import {RELEASE} from './release-notes.js?v=2026.12.13-voyage';
+import {createUX} from './ux.js?v=2026.12.13-voyage';
+import {directionForKey,isTypingTarget} from './controls.js?v=2026.12.13-voyage';
+import {GOODS,PORTS,ALL_PORTS,ACTIVE_PORT_BY_ID,PORT_BY_ID,MISSIONS} from './data.js?v=2026.12.13-voyage';
+import {ship,supplySpace,usedSpace,resupply,unloadSupply,upgradeShip,maxBuyQuantity,canDepart,advanceVoyage,advanceManualMotion,beginRescue,recordArrival,settleSupply,ACTIVE_SECONDS_PER_DAY,START_DATE,initialState,capacity,usedCargo,dailySpeed,price,sellPrice,buy,sell,Navigator,project,unproject,positionAlong,voyageEstimate,distance,helmStep,helmToward,tradingPort} from './engine.js?v=2026.12.13-voyage';
+import {AtlasView} from './atlas-view.js?v=2026.12.13-voyage';
+import {FleetPresence} from './multiplayer.js?v=2026.12.13-voyage';
+import {PRESENCE_COLORS,shipsInSight} from './presence-core.js?v=2026.12.13-voyage';
+import {CaptainChat} from './chat.js?v=2026.12.13-voyage';
+import {rankFleet,chatText,CHAT_MAX_LENGTH} from './social-core.js?v=2026.12.13-voyage';
+import {Exploration,SIGHT_NM,DISCOVERY_NM,informationCost,informationCandidate,buyInformation,knowsPort,discoverPorts,dockAlong,leftHarbor,dockingRadius} from './voyage-core.js?v=2026.12.13-voyage';
+import {CaptainAccount,authMessage,clearLegacyStorage,localSaveKey} from './account.js?v=2026.12.13-voyage';
+import {FIREBASE_CONFIG} from './firebase-config.js?v=2026.12.13-voyage';
+import {collectionProfile,createCollectionPublisher} from './collection-profile.js?v=2026.12.13-voyage';
+import {showMenuFinder} from './menu-finder.js?v=2026.12.13-voyage';
+import {CaptainRankings} from './rankings.js?v=2026.12.13-voyage';
+import {wrapCamera,wrapPosition,wrappedMotion,mapToward,mapDistance} from './world-wrap.js?v=2026.12.13-voyage';
 
-import {createSeaActivityUI} from './sea-activity-ui.js?v=2026.11.21-inland-discovery-hubs';
-import {seaActivityAction,finishSeaRescue} from './sea-activities.js?v=2026.11.21-inland-discovery-hubs';
-import {marketKind,portMarketItem,portDevelopment,captainTradeQuote,executeTrade,taxRate,permitted} from './commerce.js?v=2026.11.21-inland-discovery-hubs';
-import {harborMarket,harborSupply} from './data.js?v=2026.11.21-inland-discovery-hubs';
-import {configurePortDividends} from './port-income.js?v=2026.11.21-inland-discovery-hubs';
-import {configureEra,ERA_PERIOD,eraAt,setEraServerOffset} from './era-cycle.js?v=2026.11.21-inland-discovery-hubs';
-import {createGuildUI} from './guild-ui.js?v=2026.11.21-inland-discovery-hubs';
-import {createCoastOrders} from './coast-orders-ui.js?v=2026.11.21-inland-discovery-hubs';
-import {COASTS,visitCoast} from './coast-orders.js?v=2026.11.21-inland-discovery-hubs';
-import {setIncomeOfficer} from './port-income.js?v=2026.11.21-inland-discovery-hubs';
-import {ownership} from './commerce.js?v=2026.11.21-inland-discovery-hubs';
-import {createProjectsUI} from './projects-ui.js?v=2026.11.21-inland-discovery-hubs';
-import {CANALS,PROJECT_BY_ID,projectAction,projectView,changeDepotPromotion,normalizeDepotDock,nextFreightParticipation} from './projects.js?v=2026.11.21-inland-discovery-hubs';
-import {currentCanal,designateCanalPass,refundCanalTolls,reserveCanalTolls} from './canal-reservations.js?v=2026.11.21-inland-discovery-hubs';
-import {availableCharters,charterAction,expireCharters} from './guild-contracts.js?v=2026.11.21-inland-discovery-hubs';
-import {createShoreUI} from './shore-ui.js?v=2026.11.21-inland-discovery-hubs';
-import {shoreAction} from './shore-expeditions.js?v=2026.11.21-inland-discovery-hubs';
-import {createRumorUI} from './rumor-ui.js?v=2026.11.21-inland-discovery-hubs';
-import {activeOfficer,performContractAction,activateCoupon,activateDistanceGear,activateTradeVoucher,explorationGear,appendItemRecord} from './rumor-progress.js?v=2026.11.21-inland-discovery-hubs';
-import {useRepairKit} from './activities.js?v=2026.11.21-inland-discovery-hubs';
-import {ITEM_BY_ID} from './rumor-catalog.js?v=2026.11.21-inland-discovery-hubs';
-import {manualHelmSpeed,useEmergencySupplies,autoResupply,autoSupplyShortfall,makeRoute} from './engine.js?v=2026.11.21-inland-discovery-hubs';
-
+import {createSeaActivityUI} from './sea-activity-ui.js?v=2026.12.13-voyage';
+import {seaActivityAction,finishSeaRescue} from './sea-activities.js?v=2026.12.13-voyage';
+import {marketKind,portMarketItem,portDevelopment,captainTradeQuote,executeTrade,taxRate,permitted} from './commerce.js?v=2026.12.13-voyage';
+import {harborMarket,harborSupply} from './data.js?v=2026.12.13-voyage';
+import {configurePortDividends} from './port-income.js?v=2026.12.13-voyage';
+import {configureEra,ERA_PERIOD,eraAt,setEraServerOffset} from './era-cycle.js?v=2026.12.13-voyage';
+import {createGuildUI} from './guild-ui.js?v=2026.12.13-voyage';
+import {createCoastOrders} from './coast-orders-ui.js?v=2026.12.13-voyage';
+import {COASTS,visitCoast} from './coast-orders.js?v=2026.12.13-voyage';
+import {setIncomeOfficer} from './port-income.js?v=2026.12.13-voyage';
+import {ownership} from './commerce.js?v=2026.12.13-voyage';
+import {createProjectsUI} from './projects-ui.js?v=2026.12.13-voyage';
+import {createVoyages34} from './voyages34-ui.js?v=2026.12.13-voyage';
+import {installEconomy34} from './economy34-ui.js?v=2026.12.13-voyage';
+import {CANALS,PROJECT_BY_ID,projectAction,projectView,changeDepotPromotion,normalizeDepotDock,nextFreightParticipation} from './projects.js?v=2026.12.13-voyage';
+import {currentCanal,designateCanalPass,refundCanalTolls,reserveCanalTolls} from './canal-reservations.js?v=2026.12.13-voyage';
+import {availableCharters,charterAction,expireCharters} from './guild-contracts.js?v=2026.12.13-voyage';
+import {createShoreUI} from './shore-ui.js?v=2026.12.13-voyage';
+import {shoreAction} from './shore-expeditions.js?v=2026.12.13-voyage';
+import {createRumorUI} from './rumor-ui.js?v=2026.12.13-voyage';
+import {activeOfficer,performContractAction,activateCoupon,activateDistanceGear,activateTradeVoucher,explorationGear,appendItemRecord} from './rumor-progress.js?v=2026.12.13-voyage';
+import {useRepairKit} from './activities.js?v=2026.12.13-voyage';
+import {ITEM_BY_ID} from './rumor-catalog.js?v=2026.12.13-voyage';
+import {manualHelmSpeed,useEmergencySupplies,autoResupply,autoSupplyShortfall,makeRoute} from './engine.js?v=2026.12.13-voyage';
+import {visitSummary,createNotices,createPublicationStatus,publicationMarkup} from './status34.js?v=2026.12.13-voyage';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const fmt=n=>Math.round(n).toLocaleString('ko-KR');
 const toward=name=>{const final=(name.charCodeAt(name.length-1)-0xac00)%28;return name+(final>0&&final!==8?'으로':'로');};
 const icon=(name,cls='')=>`<svg class="${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 let storage;try{storage=localStorage;}catch{storage={getItem:()=>null,setItem:()=>{},removeItem:()=>{}};}
-let ux,expansion,business,combat,community,saleFinder,rumorUI,shoreUI,guildUI,seaUI,projectsUI,taxCollector,storyUI,inlandUI,fieldUI,committedStats=null;
+let ux,expansion,business,combat,community,saleFinder,rumorUI,shoreUI,guildUI,seaUI,projectsUI,taxCollector,storyUI,inlandUI,fieldUI,committedStats=null,committedVisits=[];
 const surveyedCanals=new Map();
+let voyages34;
 let settlingCanal=false;
 let longRoutePlanner=null;
 let modalFocus=null,manualTrail=[];
@@ -106,7 +110,7 @@ account.applyGame=game=>{for(const k of Object.keys(state))delete state[k];Objec
 account.readGame=()=>{state.explored=exploration.encode();return state;};
 account.onDefense=()=>{stopForUI();paused=!!state.voyage;combat?.renderMap();};
 account.onBusy=value=>{sailingClock.reset(performance.now());document.querySelectorAll('.topbar,.statusbar,.game-layout,.bottom-bar,#modal,#quick-sheet').forEach(el=>el.inert=value||(account.economicUncertain&&!el.matches('#modal')));document.body.classList.toggle('economic-busy',value);};
-account.onStatus=text=>{const status=$('#save-status');status.textContent=text;status.classList.toggle('save-warning',/끊|실패|오프라인|확인|중단|충돌/.test(text));};
+account.onStatus=text=>{const status=$('#save-status');status.textContent=text;status.classList.toggle('save-warning',/끊|실패|오프라인|확인|중단|충돌/.test(text));const compact=$('#compact-save');if(compact){const warning=status.classList.contains('save-warning');compact.classList.toggle('save-warning',warning);compact.textContent=warning?'저장 !':'저장';}if(playing&&$('#save-state-line'))$('#save-state-line').textContent=text;};
 account.onUncertain=()=>{sessionBlocked=true;paused=true;stopForUI();fleet.stop();showModal('거래 결과를 확인해야 해요','항해 기록 보호','<p>서버 응답을 확인하지 못해 항해와 저장을 멈췄어요. 요청 기록을 보관했습니다. 새로고침하면 서버에 확정된 기록으로 이어집니다.</p><button id="reload-economic" class="primary-button">새로고침해 결과 확인</button>','small');$('#reload-economic').onclick=()=>location.reload();};
 account.onConflict=()=>{sessionBlocked=true;paused=true;heldKeys.clear();manualActive=false;fleet.stop();showModal('항해 기록이 갱신됐어요','항해 기록 보호','<p>다른 화면이나 서버에서 기록이 변경되어 이 화면의 항해와 저장을 멈췄어요. 이 기기 기록은 보존했습니다. 새로고침하면 최신 기록과 전환 보상을 확인할 수 있어요.</p>');};
 const FIXED_MAP_SCALE=12,ZOOM_STEPS=[.25,.5,.75,1],LAND_ZOOM_STEPS=[.5,1,2,4,6,8];
@@ -151,14 +155,21 @@ const heldKeyboard=new Map(),heldPointers=new Map();let navigationIntent=0;
 let manualTarget=null,manualActive=false,departedPort=null,manualAngle=0,manualChannel=null,lastPanelPort=null;
 const modal=$('#modal');
 let fleetStatus='offline',peerDrawTime=0,ownShipAngle=0,rankMetric='profit',chatOpen=true,chatUnread=0,chatSeen=0,chatLoading=true;
-const ownRank=()=>({id:fleet.uid||'self',name:fleet.name,...(committedStats||gameStats(state,exploration))});
+const currentRankStats=()=>committedStats&&{...committedStats,visited:openPortVisitCount(committedVisits)};
+const ownRank=()=>({id:fleet.uid||'self',name:fleet.name,...(currentRankStats()||gameStats(state,exploration))});
+const publication=createPublicationStatus();
+account.onPublication=(...args)=>{publication.changed(...args);refreshSaveStatus();};
 const publishCollection=createCollectionPublisher(account);
 account.onCommitted=(game,revision)=>{
+  voyages34?.committed(game,revision);
+  publication.changed(account.uid,'save',revision,'저장 완료',account.record?.updatedAt);
+  refreshSaveStatus();
+  committedVisits=[...game.visited];
   committedStats={...gameStats(game),saveRevision:revision};
   fleet.publishSummary();
   publishCollection(collectionProfile(game),revision);
 };
-const fleet=new FleetPresence({storage,readStats:()=>committedStats,readShip:()=>({position:[...state.position],angle:ownShipAngle,money:state.money,profit:state.profit,visited:state.visited.length,shipTier:shipTier(state),fleetCount:fleetCount(state),fleetTiers:orderedFleet(state).map(p=>p.tier),fleetKinds:Object.fromEntries(orderedFleet(state).flatMap((v,i)=>v.kind?[[i,v.kind]]:[])),status:state.port?'정박':paused||modal.open||document.hidden||(!state.voyage&&!manualActive)?'멈춤':'항해'}),onChange:()=>{renderFleetStatus();renderRanks();renderPeers();renderMinimap();},onStatus:status=>{fleetStatus=status;if(status==='online'){chat.connect();rankings.visible=!$('#body-rank-card')?.hidden;rankings.connect();}else if(status==='offline'){chat.disconnect();rankings.disconnect();}renderFleetStatus();renderRanks();renderChatConnection();}});
+const fleet=new FleetPresence({storage,readStats:currentRankStats,readShip:()=>({position:[...state.position],angle:ownShipAngle,money:state.money,profit:state.profit,visited:openPortVisitCount(state.visited),shipTier:shipTier(state),fleetCount:fleetCount(state),fleetTiers:orderedFleet(state).map(p=>p.tier),fleetKinds:Object.fromEntries(orderedFleet(state).flatMap((v,i)=>v.kind?[[i,v.kind]]:[])),status:state.port?'정박':paused||modal.open||document.hidden||(!state.voyage&&!manualActive)?'멈춤':'항해'}),onChange:()=>{renderFleetStatus();renderRanks();renderPeers();renderMinimap();},onStatus:status=>{fleetStatus=status;if(status==='online'){if(playing&&account.ready&&publication.read(account.uid).album?.state==='연결 후 재시도')publishCollection(collectionProfile(state),account.revision);chat.connect();rankings.visible=!$('#body-rank-card')?.hidden;rankings.connect();}else if(status==='offline'){chat.disconnect();rankings.disconnect();}renderFleetStatus();renderRanks();renderChatConnection();}});
 const chat=new CaptainChat({fleet,onChange:messages=>renderChat(messages),onStatus:text=>{$('#chat-status').textContent=text;renderChatConnection();}});
 const rankings=new CaptainRankings(fleet,()=>renderRanks());
 const blessings=createBlessings({account,now:guildTime,modal:showModal,changed:()=>{if(playing){renderHUD();renderPanel();}}});
@@ -242,7 +253,7 @@ function exploreMove(from,to){
     const sketch=visitCoast(state,from,to,guildTime());
     if(sketch){log(sketch.name+' 해안 스케치 완성','discovery');toast(sketch.name+' 발견 · 해안선 스케치 '+Object.keys(state.coastBook.found).length+'/'+COASTS.length,'discovery');save();}
   }
-  exploration.travel(from,to);const found=discoverPorts(state,from,to,portPoint);if(found.length){for(const p of found){log(`${p.name}의 항구를 찾았습니다. 자동 항해 목적지가 열렸어요.`,'discovery');toast(`새 항구 정보 · ${p.name}`,'discovery');}renderPorts();renderPanel();save();}renderFog();
+  exploration.travel(from,to,state.career34?.id==='geographer'?SIGHT_NM+10:SIGHT_NM);const found=discoverPorts(state,from,to,portPoint);if(found.length){for(const p of found){log(`${p.name}의 항구를 찾았습니다. 자동 항해 목적지가 열렸어요.`,'discovery');toast(`새 항구 정보 · ${p.name}`,'discovery');}renderPorts();renderPanel();save();}renderFog();
 }
 function showAccount(){
   showModal('선장의 항해 기록','현실서버 · 1배속',
@@ -269,6 +280,7 @@ function showAccount(){
 function showPatchNotes(){ux?.patchNotes(false);}
 const uiUsage=createUiUsage({account,enabled:()=>playing&&!sessionBlocked});
 function beginPlaying(game){
+  ux?.trail?.clear();
   void weeklyChart?.flush();
   blessings.connect();
   sailingClock.reset(performance.now());
@@ -495,22 +507,19 @@ function renderPeers(){
 }
 
 function save(){
+  voyages34?.sync();
   if(!playing||sessionBlocked||account.busy||account.economicUncertain)return;
   state.explored=exploration.encode();
   account.save(state);
 }
 function log(text,type='info'){state.log.unshift({day:state.day,text,type});state.log=state.log.slice(0,50);$('#latest-log').textContent=text;}
-const toastTimers=new WeakMap();
-function toast(text,type=''){
- const container=$('#toast-container');
- const key=/^보급 .*일분이 필요해요/.test(text)?'supply':type+':'+text;
- let div=[...container.children].find(node=>node.dataset.noticeKey===key);
- if(!div){div=document.createElement('div');div.className='toast '+type;div.dataset.noticeKey=key;container.append(div);}
- div.textContent=text;clearTimeout(toastTimers.get(div));
- toastTimers.set(div,setTimeout(()=>div.remove(),4300));
+const notify=createNotices($('#toast-container'));
+function toast(message,type=''){
+ const key=/^보급 .*일분이 필요해요/.test(message)?planned?.target||planned?.point?.join(',')||selected||'sea':'';
+ notify(message,type,key);
 }
 function bell(){if(!sound)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();const now=audio.currentTime;[523.25,659.25,783.99].forEach((freq,i)=>{const osc=audio.createOscillator(),gain=audio.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(0,now+i*.13);gain.gain.linearRampToValueAtTime(.08,now+i*.13+.015);gain.gain.exponentialRampToValueAtTime(.001,now+i*.13+.9);osc.connect(gain).connect(audio.destination);osc.start(now+i*.13);osc.stop(now+i*.13+1);});}catch{}}
-function showModal(title,eyebrow,content,size=null){storyUI?.onModal(title);sailingClock.reset(performance.now());if(!modal.open)modalFocus=document.activeElement;ux?.closeSheet();ux?.beforeDialog();delete modal.dataset.investigation;modal.dataset.size=size||(content.includes('atlas-grid')||content.includes('patch-history')?'wide':content.length<600?'small':'medium');$('#modal-title').textContent=title;$('#modal-eyebrow').textContent=eyebrow;$('#modal-content').innerHTML=content;if(!modal.open)modal.showModal();}
+function showModal(title,eyebrow,content,size=null){ux?.trail.show(title);storyUI?.onModal(title);sailingClock.reset(performance.now());if(!modal.open)modalFocus=document.activeElement;ux?.closeSheet();ux?.beforeDialog();delete modal.dataset.investigation;modal.dataset.size=size||(content.includes('atlas-grid')||content.includes('patch-history')?'wide':content.length<600?'small':'medium');$('#modal-title').textContent=title;$('#modal-eyebrow').textContent=eyebrow;$('#modal-content').innerHTML=content;if(!modal.open)modal.showModal();ux?.trail.opened();}
 function dateText(day,short=false){const date=new Date(START_DATE+Math.floor(day)*86400000);return short?`${date.getUTCFullYear()} · ${date.getUTCMonth()+1}.${String(date.getUTCDate()).padStart(2,'0')}`:`${date.getUTCFullYear()}년 ${date.getUTCMonth()+1}월 ${date.getUTCDate()}일`;}
 function coordinates(p){return `${Math.abs(p.lat).toFixed(1)}° ${p.lat>=0?'N':'S'}  /  ${Math.abs(p.lon).toFixed(1)}° ${p.lon>=0?'E':'W'}`;}
 
@@ -525,8 +534,9 @@ function renderHUD(){
   $('#food-bar').style.width=`${state.food/ship(state).supply*100}%`;
   $('#cargo-bar').style.width=`${usedSpace(state)/capacity(state)*100}%`;
   $('#game-date').textContent=dateText(state.day);
-  $('#visited-stat').textContent=state.visited.length;
-  $('#atlas-count').textContent=state.visited.length;
+  const visits=visitSummary(state.visited),count=visits.current+'/'+visits.total;
+  $('#visited-stat').textContent=count;
+  $('#atlas-count').textContent=count;
   $('#profit-stat').textContent=fmt(state.profit);
   renderRanks();
   $('#cargo-count').textContent=`화물 ${usedCargo(state)} + 보급 ${supplySpace(state)} / ${capacity(state)}칸`;
@@ -540,7 +550,8 @@ function renderHUD(){
   $('#auto-mode').setAttribute('aria-pressed',String(controlMode==='auto'));
   $('#auto-mode').firstChild.nodeValue=walking?'자동 이동 ':'자동 항해 ';
   $('#manual-mode').setAttribute('aria-pressed',String(controlMode==='manual'));
-  $('#manual-pad').classList.toggle('visible',walking||state.controlMode==='manual');
+  $('#manual-pad').classList.toggle('visible',controlMode==='manual');
+  $('.chart').classList.toggle('direct-control',controlMode==='manual');
   $('#field-controls').hidden=!walking;
   $('.chart').classList.toggle('field-active',walking);
   $('#chart-landfall').textContent=walking?'육상':'상륙';
@@ -561,14 +572,14 @@ function renderMission(){
   const current=MISSIONS.find(m=>!state.missions.includes(m.id));
   if(!current){$('#mission-index').textContent='04 / 04';$('#mission-title').textContent='전설이 된 항해사';$('#mission-desc').textContent='모든 의뢰를 달성했어요. 나머지 항구를 찾아 당신만의 항로를 완성하세요.';$('#mission-steps').innerHTML=`<div class="mission-step done"><i>✓</i>모든 의뢰 달성</div>`;$('#mission-reward').textContent='COMPLETE';return;}
   const index=MISSIONS.indexOf(current);$('#mission-index').textContent=`0${index+1} / 04`;$('#mission-title').textContent=current.name;$('#mission-desc').textContent=current.desc;$('#mission-reward').textContent=`+${fmt(current.reward)} D`;
-  const continents=new Set(state.visited.map(id=>PORT_BY_ID[id].region));
+  const continents=new Set(state.visited.map(id=>PORT_BY_ID[id]?.region));
   const steps=index===0?[[state.boughtLisbonWine,'리스본에서 와인 구매'],[state.soldAway,'다른 항구에서 와인 판매']]:index===1?[[state.visited.length>=5,`방문한 항구 ${state.visited.length} / 5`]]:index===2?[['유럽','아프리카','아시아'].map(r=>[continents.has(r),r])].flat():[[state.profit>=3000,`무역 이익 ${fmt(state.profit)} / 3,000 D`]];
   $('#mission-steps').innerHTML=steps.map(([done,text])=>`<div class="mission-step ${done?'done':''}"><i>${done?'✓':''}</i>${text}</div>`).join('');
 }
 function checkMissions(){
   refreshStories(state);
   if(!explorationAllowed(state)){renderMission();return;}
-  const continents=new Set(state.visited.map(id=>PORT_BY_ID[id].region));
+  const continents=new Set(state.visited.map(id=>PORT_BY_ID[id]?.region));
   const complete=[state.soldAway,state.visited.length>=5,['유럽','아프리카','아시아'].every(c=>continents.has(c)),state.profit>=3000];
   MISSIONS.forEach((m,i)=>{if(complete[i]&&!state.missions.includes(m.id)){state.missions.push(m.id);state.money+=m.reward;log(`의뢰 달성: ${m.name}. 보상 ${fmt(m.reward)} D!`,'reward');toast(`✦ ${m.name} 달성! +${fmt(m.reward)} D`,'discovery');bell();}});
   renderMission();
@@ -649,6 +660,7 @@ function renderPanel(){
   ux?.renderShip();ux?.renderDraft();
   ux?.renderPortStory(p);
   renderTavern();renderSailButton();renderHUD();
+  voyages34?.panel(selected);
 }
 const rareRewards={
  speed:{name:'항로를 새긴 나침반 조각',discovery:'relic-broken-hull',effect:'해상 속도 +3% · 게임 속 항해 1일'},
@@ -796,8 +808,13 @@ function svgEl(name,attrs={}){const el=document.createElementNS('http://www.w3.o
 let chartOverview,terrainRoot,forcedClassic=false,colorChartFailed=false;
 const chartPaths={classic:'assets/chart-tiles',color:'assets/chart-color'};
 const chartManifests=new Map();
+let captainTrail;
+const chartQuality=createQualityMonitor(level=>{
+ captainTrail?.clear();
+ if(level===2)void refreshChartStyle();
+});
 function effectiveChartStyle(){
- return forcedClassic||colorChartFailed?'classic':'color';
+ return forcedClassic||colorChartFailed||chartQuality.level===2?'classic':'color';
 }
 function readChartManifest(style){
  if(!chartManifests.has(style)){
@@ -852,6 +869,8 @@ function setupChartWrapping(selected){
   chartOverview=svgEl('image',{x:0,y:0,width:1600,height:800,preserveAspectRatio:'none','pointer-events':'none'});
   terrain.append(chartOverview);
   const tiles=svgEl('g',{id:'terrain-tiles','pointer-events':'none'});routes.before(tiles,grid,fieldTerrain,labels,fog);terrainRoot=tiles;
+  const trail=svgEl('polyline',{class:'captain-trail','pointer-events':'none','aria-hidden':true,fill:'none','vector-effect':'non-scaling-stroke','stroke-width':2.5,'stroke-linecap':'round','stroke-dasharray':'1 5'});
+  routes.before(trail);captainTrail=createTrail(trail,project);
   const fallback=()=>{
    if(chartTerrain.assetPath!==chartPaths.color||colorChartFailed)return;
    colorChartFailed=true;void refreshChartStyle();
@@ -888,7 +907,22 @@ function renderChartLabels(force=false){
 }
 function combatScreenPoint(point){if(!mapReady)return null;const [x,y]=project(point);let dx=x-camera.x,dy=y-camera.y;dx-=Math.round(dx/1600)*1600;dy-=Math.round(dy/800)*800;return {x:screen.w/2+dx*screen.k,y:screen.h/2+dy*screen.k,width:screen.w,height:screen.h};}
 function focusBattleMap(point){modal.close();followShip=false;const [x,y]=project(state.position),[ex,ey]=project(point);let dx=ex-x,dy=ey-y;dx-=Math.round(dx/1600)*1600;dy-=Math.round(dy/800)*800;camera.x=x+dx/2;camera.y=y+dy/2;applyCamera();if(innerWidth<=850)$('.chart').scrollIntoView({block:'center',behavior:'smooth'});}
-function resizeMap(){const box=$('.chart').getBoundingClientRect();screen.w=box.width;screen.h=box.height;$('#world-map').setAttribute('viewBox',`0 0 ${screen.w} ${screen.h}`);applyCamera();}
+function fitAtlas(){
+ const panel=$('.minimap-card'),body=$('#body-minimap-card'),button=panel?.querySelector('[aria-controls="body-minimap-card"]');
+ if(!body||!button)return;
+ const compact=innerWidth>850&&(screen.w<665||screen.h<492);
+ const previous=panel.dataset.compact==='yes';
+ if(compact!==previous){
+   if(compact){
+     panel.dataset.previousFold=String(body.hidden);panel.dataset.compact='yes';
+     body.hidden=true;
+   }else{
+     body.hidden=panel.dataset.previousFold==='true';delete panel.dataset.compact;delete panel.dataset.previousFold;
+   }
+   panel.classList.toggle('is-collapsed',body.hidden);button.setAttribute('aria-expanded',String(!body.hidden));button.textContent=body.hidden?'+ 펼치기':'− 접기';
+ }
+}
+function resizeMap(){const box=$('.chart').getBoundingClientRect();screen.w=box.width;screen.h=box.height;fitAtlas();$('#world-map').setAttribute('viewBox',`0 0 ${screen.w} ${screen.h}`);applyCamera();}
 function applyCamera(){
   [camera.x,camera.y]=wrapCamera([camera.x,camera.y]);
   const oldScale=screen.k;
@@ -922,6 +956,8 @@ function renderPorts(){
       const [cx,cy]=project([p.cityLon??p.lon,p.cityLat??p.lat]),dx=(cx-px)*screen.k,dy=(cy-py)*screen.k;
       g.prepend(svgEl('line',{x1:dx,y1:dy,x2:0,y2:0,class:'surveyed-berth'}));
     }
+    const stage=p.promotionLevel||p.development?.level||business?.seenGrowth(p.id);
+    if(visited&&stage>0&&chartQuality.level===0)g.append(svgEl('path',{d:dockMark(stage),stroke:'#734d2c','stroke-linejoin':'round','stroke-width':1.4,fill:'#ffe5a6','pointer-events':'none'}));
     const owner=community?.ownerName(p.id);
     const ownerDisplay=owner&&[...owner].length>10?[...owner].slice(0,9).join('')+'…':owner;
     const label=ownerDisplay?`${p.name}(${ownerDisplay})`:p.name;
@@ -1209,6 +1245,7 @@ function arrive(manualPort=null){
   if(v.target&&!safeReturn){const p=PORT_BY_ID[v.target];discovery=!state.visited.includes(p.id);if(discovery){state.visited.push(p.id);const reward=120+Math.floor(120*(activeOfficer(state)?.firstVisit||0));state.money+=reward;log(`${p.name} 발견! ${p.country} · ${p.sea}. 발견 보상 +${reward} D`,'discovery');toast(`✦ 새로운 항구, ${p.name}! +${reward} D`,'discovery');}else{log(`${p.name}에 입항했습니다.`);toast(`⚓ ${p.name}에 도착했습니다.`);}bell();}else if(safeReturn){log('구조가 완료됐습니다. 방문한 항구에서 다시 준비하세요.');toast('구조 완료 · 지원 보급 2일분');}else{log('목표 해역에 도착했습니다. 다음 항로를 선택하세요.');toast('목표 해역에 도착했어요. 가까운 항구로 향해보세요.');}
   if(v.target){
     if(!safeReturn)weeklyChart?.record(state.chartLegOrigin||v.origin,v.target);
+    if(!safeReturn)voyages34?.arrive(v);
     delete state.chartLegOrigin;
     if(!safeReturn&&!discovery){
       const rescue=finishSeaRescue(state,v.target);
@@ -1257,7 +1294,8 @@ function quiz(p){
 }
 function showAtlas(){
   const riverPorts=PORTS.filter(p=>p.river).length;
-  showModal('세계의 항구와 강','THE EXPLORER’S ATLAS',`<div class="atlas-summary"><span><b>${state.visited.filter(id=>ACTIVE_PORT_BY_ID[id]).length}<small>/ ${PORTS.length} 주요 항구 방문</small></b></span><span><b>${nav?.rivers.length||9}<small>개 강 항로</small></b></span><span><b>${riverPorts}<small>강 항구</small></b></span></div><p class="modal-meta">과거 항구 ${state.visited.filter(id=>!ACTIVE_PORT_BY_ID[id]).length}곳의 방문 기록도 보존돼요.</p><div class="atlas-search"><input id="atlas-search" type="search" aria-label="항구 검색" placeholder="항구 · 국가 · 강 이름 검색"><label><input id="river-only" type="checkbox">강 항구만</label></div><div class="atlas-grid" id="atlas-results"></div><p class="modal-meta">강의 대표 구간을 항해할 수 있어요. 해안선·강폭·입항 위치는 게임용으로 단순화했으며, 국가명은 현재 기준입니다.</p>`);
+  const visits=visitSummary(state.visited);
+  showModal('세계의 항구와 강','THE EXPLORER’S ATLAS',`<div class="atlas-summary"><span><b>${visits.current}<small>/ ${visits.total} 운영 항구 방문</small></b></span><span><b>${nav?.rivers.length||9}<small>개 강 항로</small></b></span><span><b>${riverPorts}<small>강 항구</small></b></span></div><p class="modal-meta">과거 항구 ${visits.past}곳의 방문 기록도 보존돼요.</p><div class="atlas-search"><input id="atlas-search" type="search" aria-label="항구 검색" placeholder="항구 · 국가 · 강 이름 검색"><label><input id="river-only" type="checkbox">강 항구만</label></div><div class="atlas-grid" id="atlas-results"></div><p class="modal-meta">강의 대표 구간을 항해할 수 있어요. 해안선·강폭·입항 위치는 게임용으로 단순화했으며, 국가명은 현재 기준입니다.</p>`);
   $('#atlas-search').insertAdjacentHTML('afterend','<select id="atlas-sort" aria-label="항구 목록"><option value="near">거리순</option><option value="favorites">즐겨찾기</option><option value="recent">최근 입항</option></select>');
   const target=$('#atlas-results');
   target.insertAdjacentHTML('beforebegin','<div class="route-search-controls"><button id="atlas-recalculate">현재 위치로 다시 계산</button><span id="atlas-route-status" role="status"></span></div>');
@@ -1303,6 +1341,7 @@ function showJournal(){
 }
 function showHelp(){
  const title=modal.open?$('#modal-title').textContent:'';
+ if(landMode()&&(!title||/육상|육로/.test(title)))return showGameManual('','inland');
  if(/소문|도감|흔적|조사/.test(title)||activeTab==='tavern'&&ux?.isBlocking())return showGameManual('','discovery');
  if(/보급/.test(title)||activeTab==='ship'&&ux?.isBlocking())return showGameManual('','supplies');
  if(/시세|판매|구매|교역/.test(title)||activeTab==='trade'&&ux?.isBlocking())return showGameManual('','trade');
@@ -1338,7 +1377,7 @@ function showPointOnChart(point,labelText){
 function centerShip(){$('#discovery-study-pin')?.remove();followPosition();followShip=landMode()||!!state.voyage||state.controlMode==='manual';globe?.home();applyCamera();}
 function stopManual(){stopForUI();paused=false;renderRoutes();renderHUD();save();}
 function setControlMode(mode){
-  if(landMode()){fieldUI?.setMode(mode);return;}
+  if(landMode()){if(fieldUI?.mode()!==mode)stopForUI();fieldUI?.setMode(mode);return;}
   navigationIntent++;
   if(currentCanal(state.voyage)){toast('운하를 빠져나온 뒤 조종을 바꿀 수 있어요.');return;}
   if(state.voyage?.kind||state.voyage?.legacy){toast('진행 중인 구조·이전 항해를 마친 뒤 조종을 바꿀 수 있어요.');return;}
@@ -1471,7 +1510,7 @@ $('#sail-btn').onclick=startVoyage;$('#trade-tab').onclick=()=>setTab('trade');$
 $('#mobile-port-btn').onclick=()=>$('#port-panel').scrollIntoView({behavior:'smooth',block:'start'});
 $('#help-btn').onclick=showHelp;$('#journal-btn').onclick=showJournal;$('#atlas-btn').onclick=showAtlas;
 $('#map-tab').onclick=()=>{modal.close();$('.chart').scrollIntoView({behavior:'smooth'});};
-modal.addEventListener('close',()=>{stopForUI();if(modalFocus?.isConnected)modalFocus.focus({preventScroll:true});});$('#close-modal').onclick=()=>account.economicUncertain?location.reload():modal.close();modal.addEventListener('cancel',e=>{if(account.economicUncertain)e.preventDefault();});modal.addEventListener('click',e=>{if(e.target===modal&&!account.economicUncertain){const rect=modal.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)modal.close();}});
+modal.addEventListener('close',()=>{stopForUI();if(!modal.open&&!ux?.isBlocking()&&modalFocus?.isConnected)modalFocus.focus({preventScroll:true});});$('#close-modal').onclick=()=>account.economicUncertain?location.reload():ux.trail.back();modal.addEventListener('cancel',e=>{if(account.economicUncertain)e.preventDefault();});modal.addEventListener('click',e=>{if(e.target===modal&&!account.economicUncertain){const rect=modal.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)ux.trail.back();}});
 $('#pause-btn').onclick=()=>{sailingClock.reset(performance.now());paused=!paused;renderHUD();};
 $('#sound-btn').onclick=()=>{sound=!sound;$('#sound-btn').innerHTML=`♬ <span>소리 ${sound?'켬':'끔'}</span>`;$('#sound-btn').setAttribute('aria-label',`항구 종소리 ${sound?'끄기':'켜기'}`);if(sound)bell();};
 document.addEventListener('keydown',e=>{
@@ -1503,6 +1542,12 @@ function tick(now){
  const allowed=playing&&!account.busy&&!account.economicUncertain&&!sessionBlocked&&!combat?.blocked()&&!paused&&!modal.open&&!ux?.isBlocking()&&!document.hidden;
  if(landMode())fieldUI?.tick(now,heldKeys,allowed);
  const mode=allowed&&!landMode()?(state.voyage?'auto':state.controlMode==='manual'&&(manualActive||heldKeys.size||manualTarget)?'manual':null):null;
+ const onLand=landMode();
+ chartQuality.sample(now,allowed&&mapReady&&(!!mode||onLand&&(fieldUI?.moving()||heldKeys.size>0)));
+ if(captainTrail){
+   const live=allowed&&mapReady&&!state.voyage?.kind&&!chartQuality.level&&effectiveChartStyle()==='color';
+   captainTrail.sample(now,live?(onLand?'field':state.port?null:'sea'):null,live?(onLand?fieldUI?.point():state.position):null);
+ }
  const before=[...state.position];
  for(const delta of sailingClock.steps(now,!!mode)){
   if(mode==='auto'){
@@ -1520,6 +1565,10 @@ function tick(now){
 }
 
 function openGameMenu(id){
+  if(['globe','plan','routes','contracts','weekly','career','clues','themes','events','museum'].includes(id)){
+    if(id==='globe')modal.close();
+    ux.navigate(id);return true;
+  }
   const open={
     trade:()=>ux.openPort('port'),cargo:()=>ux.openPort('cargo'),supply:()=>ux.openPort('supply'),
     sale:()=>saleFinder.open(),note:practice=>rumorUI.showNote(practice),album:()=>expansion.showAlbum(),
@@ -1563,10 +1612,37 @@ menuFinderButton.textContent='메뉴 찾기';menuFinderButton.onclick=openMenuFi
 $('.main-nav').append(menuFinderButton);
 $('#novice-status').onclick=()=>showModal('초보 선장 보호','교역세 면제 · 자유 공격 보호',
   `<p>현재 항구 교역세가 면제됩니다. 다른 선장과 자유 공격을 주고받을 수 없어요. 합의 결투와 NPC 토벌은 이용할 수 있습니다.</p><p>처음 항구를 소유하거나, 맡긴 배까지 3척을 보유하거나, 선박이 ${NOVICE_MAX_STAGE}단계에 닿으면 보호를 졸업해요.</p><p><a href="guide/captains/" target="_blank" rel="noopener">초보 보호 설명 보기</a></p>`,'small');
-setupInterface();ux=createUX({getState:()=>state,getAccount:()=>account,getNav:()=>nav,getSelection:()=>selected,getPlan:()=>planned,getFleet:()=>fleet,getVisibleShips:visibleShips,getChat:()=>chat,storage,onTrade:(mode,id)=>business?.trade(mode,id),onStop:stopForUI,onHome:centerShip,onSelect:selectPort,onPlan:planDestination,onSail:startVoyage,onManual:startManual,onMode:setControlMode,onSave:changed,onPanel:renderPanel,onSea:()=>seaUI?.open(),onGuild:()=>guildUI?.open(),onProjects:()=>projectsUI?.open(),onDepot:id=>projectsUI?.inspect(id),onShareRecord:(message,from,port)=>{if(appendItemRecord(state,'shares',String(message.id||((from?.id||'')+':'+port.id)),(from?from.name+' → ':'')+port.name,guildTime()))save();},onShore:()=>shoreUI?.open(),onModal:showModal,onClose:()=>modal.close(),onToast:toast,onRescue:launchRescue,onTab:setTab,onChat:toggleChat,onMapLabels:()=>renderChartLabels(true),onRankVisibility:visible=>rankings.setVisible(visible),onAtlas:showAtlas,onJournal:showJournal,onHelp:showHelp,onMenuFinder:openMenuFinder,onNote:()=>rumorUI?.showNote(),onEra:showEraDetails,onStory:()=>storyUI?.open(),onShip:()=>expansion?.showShip(),onCollection:()=>expansion?.showAlbum(),onBusiness:()=>business?.showHub(),onGuns:()=>business?.showArmory(),onSaleSearch:()=>saleFinder?.open(),onOfficers:()=>rumorUI?.showDirectory('officer'),onItems:()=>rumorUI?.showDirectory('item'),onCombat:()=>combat?.show(),onCombatTarget:uid=>combat?.attack(uid),onMail:()=>mail.open(),onMailUnread:()=>mail.unreadCount(),onSuggestions:()=>community?.showSuggestions(true),onOwnedPorts:()=>community?.showOwnedPorts(),onCaptains:()=>expansion?.showCaptains('all',true)});renderHUD();renderMission();renderPanel();$('#latest-log').textContent=state.log[0]?.text||'당신의 항로를 시작하세요.';
+function quickAction(key){
+  if(!playing||sessionBlocked||account.busy||account.economicUncertain)return;
+  if(key==='depart')return planned?.route?ux.openPort('target',false):showAtlas();
+  if(key==='stop'||key==='resume'){
+    if(state.voyage){if(paused!==(key==='stop'))$('#pause-btn').click();}
+    else stopManual();
+    return;
+  }
+  if(!landMode())return;
+  const town=state.inland.field.town;
+  if(key==='move'){centerShip();$('.chart').scrollIntoView({block:'nearest'});return;}
+  if(key==='landCargo')return fieldUI.cargoMenu(town);
+  if(key==='townTrade'||key==='townTavern')return town&&inlandUI.open(town,key==='townTrade'?'market':'tavern');
+  const button=$(key==='board'?'#field-ship':'#field-return');
+  if(button&&!button.hidden)button.click();
+}
+function refreshSaveStatus(){
+  const root=$('#save-state-body');
+  if(root&&modal.open)root.innerHTML=publicationMarkup(publication.read(account.uid),rankings.overallAt,state.visited);
+}
+function showSaveStatus(){
+  if(!playing||account.economicUncertain)return;
+  showModal('저장 및 랭킹 상태','내 선장 기록','<p id="save-state-line"></p><div id="save-state-body"></div>','small');
+  $('#save-state-line').textContent=$('#save-status').textContent;
+  refreshSaveStatus();
+}
+$('#save-status').onclick=showSaveStatus;
+setupInterface();ux=createUX({onGuide:showGameManual,quickAction,quickState:()=>({paused,manual:manualActive,onRoad:!!fieldUI?.moving(),landing:!$('#field-ship').hidden}),controlMode:()=>landMode()?fieldUI?.mode():state.controlMode,getState:()=>state,getAccount:()=>account,getNav:()=>nav,getSelection:()=>selected,getPlan:()=>planned,getFleet:()=>fleet,getVisibleShips:visibleShips,getChat:()=>chat,storage,onTrade:(mode,id)=>business?.trade(mode,id),onStop:stopForUI,onHome:centerShip,onSelect:selectPort,onPlan:planDestination,onSail:startVoyage,onManual:startManual,onMode:setControlMode,onSave:changed,onPanel:renderPanel,onSea:()=>seaUI?.open(),onGuild:()=>guildUI?.open(),onProjects:()=>projectsUI?.open(),onDepot:id=>projectsUI?.inspect(id),onShareRecord:(message,from,port)=>{if(appendItemRecord(state,'shares',String(message.id||((from?.id||'')+':'+port.id)),(from?from.name+' → ':'')+port.name,guildTime()))save();},onShore:()=>shoreUI?.open(),onModal:showModal,onClose:()=>modal.close(),onToast:toast,onRescue:launchRescue,onTab:setTab,onChat:toggleChat,onMapLabels:()=>renderChartLabels(true),onRankVisibility:visible=>rankings.setVisible(visible),onAtlas:showAtlas,onJournal:showJournal,onHelp:showHelp,onMenuFinder:openMenuFinder,onNote:()=>rumorUI?.showNote(),onEra:showEraDetails,onStory:()=>storyUI?.open(),onShip:()=>expansion?.showShip(),onCollection:()=>expansion?.showAlbum(),onBusiness:()=>business?.showHub(),onGuns:()=>business?.showArmory(),onSaleSearch:()=>saleFinder?.open(),onOfficers:()=>rumorUI?.showDirectory('officer'),onItems:()=>rumorUI?.showDirectory('item'),onCombat:()=>combat?.show(),onCombatTarget:uid=>combat?.attack(uid),onMail:()=>mail.open(),onMailUnread:()=>mail.unreadCount(),onSuggestions:()=>community?.showSuggestions(true),onOwnedPorts:()=>community?.showOwnedPorts(),onCaptains:()=>expansion?.showCaptains('all',true)});renderHUD();renderMission();renderPanel();$('#latest-log').textContent=state.log[0]?.text||'당신의 항로를 시작하세요.';
 const albumQuiz=createAlbumQuiz({uid:()=>account.uid,game:()=>state,now:guildTime,modal:showModal,album:id=>expansion.showAlbum(id),run:fn=>business.run('personal',account.uid,fn)});
 expansion=createExpansion({onQuiz:albumQuiz.menu,onCoastBook:()=>coastOrders.coast(false,()=>expansion.showAlbum()),onMailBlock:(id,name)=>mail.blockButton(id,name),getState:()=>state,getNav:()=>nav,getFleet:()=>fleet,getRankings:()=>rankings,getStats:()=>gameStats(state,exploration),onModal:showModal,onToast:toast,onChanged:changed,onClose:()=>modal.close(),onContinueVoyage:continueInvestigationVoyage,canShowDiscovery:()=>playing&&!!nav&&!currentCanal(state.voyage)&&!state.shoreTrip&&$('.chart')?.classList.contains('shore-map-open')===false&&!modal.open&&!state.battleId&&!state.npcBattle&&!state.raidId&&!ux?.isBlocking(),onDiscoveryPause:()=>{stopForUI();paused=!!state.voyage;},onInspect:inspectNearby,onApproach:approachDiscovery,approachStatus:discoveryApproach,onShowDiscoveryPoint:showDiscoveryOnChart,onResumeRoute:resumeDetour,onShipAction:fn=>business?.shipAction(fn),onTitles:()=>titleUI?.open(),onStorageAction:fn=>business?.run('personal',account.uid,fn),onItems:()=>rumorUI?.showDirectory('item'),onCombat:()=>combat?.show()});
-rumorUI=createRumorUI({onReread:()=>storyUI?.reread(),extraHarborRumor:(game,keepId)=>business?.extraRumor(game,keepId),getState:()=>state,now:guildTime,nav:()=>nav,modal:showModal,toast,changed,depart:autoToPort,onCanals:()=>projectsUI?.open('canal'),share:(text,card)=>ux?.share(text,card),action:(id,action,replaceId)=>{
+rumorUI=createRumorUI({salePreview:(...args)=>business?.salePreview(...args),onReread:()=>storyUI?.reread(),extraHarborRumor:(game,keepId)=>business?.extraRumor(game,keepId),getState:()=>state,now:guildTime,nav:()=>nav,modal:showModal,toast,changed,depart:autoToPort,onCanals:()=>projectsUI?.open('canal'),share:(text,card)=>ux?.share(text,card),action:(id,action,replaceId)=>{
   if(!account.ready)return toast('로그인 뒤 이용하세요.','error');
   const port=state.port;
   const item=ITEM_BY_ID[id], repair=action==='use'&&item?.type==='repair',distanceGear=action==='use'&&item?.type==='distance';
@@ -1581,15 +1657,15 @@ rumorUI=createRumorUI({onReread:()=>storyUI?.reread(),extraHarborRumor:(game,kee
   });
 }});
 renderPanel();
-business=createBusiness({account,online:()=>fleet.roster?.list?.()||[],onTradeComplete:mode=>uiUsage.complete('action-trade-'+mode),onOwnership:()=>community?.syncOwnership(true).catch(()=>{}),directory:after=>rankings.page(after),getState:()=>state,modal:showModal,toast,pause:()=>{stopForUI();paused=!!state.voyage;},beforeService:()=>combat?.releaseIfPort(),onDepot:id=>projectsUI?.inspect(id),onMarket:id=>{modal.close();selectPort(id);ux.openPort('port');},record:(port,income,cost)=>{if(appendItemRecord(state,'income',port.id,port.name+' · 기본 세수 '+income.accrued+' D · 시간당 '+income.rate+' D · 시설 투자 '+cost+' D',guildTime()))save();},changed,render:()=>{if(mapReady)renderPanel();},nav:()=>nav,rescue:()=>{delete state.offlineRescuePending;return launchRescue(false,true);},look:showPointOnChart,onPorts:added=>{if(nav)for(const p of added)portApproaches.set(p.id,nav.approach(p));if(globe)globe.ports=atlasPorts();const wasDocked=state.depotDock;normalizeDepotDock(state);if(wasDocked&&state.port===wasDocked){selected=state.port;changed();}if(state.port&&ACTIVE_PORT_BY_ID[state.port])state.legacyHarbor=false;renderPorts();}});
+business=createBusiness({account,online:()=>fleet.roster?.list?.()||[],onTradeComplete:mode=>uiUsage.complete('action-trade-'+mode),onOwnership:()=>community?.syncOwnership(true).catch(()=>{}),directory:after=>rankings.page(after),getState:()=>state,modal:showModal,toast,pause:()=>{stopForUI();paused=!!state.voyage;},beforeService:()=>combat?.releaseIfPort(),onDepot:id=>projectsUI?.inspect(id),onMarket:id=>{modal.close();selectPort(id);ux.openPort('port');},record:(port,income,cost)=>{if(appendItemRecord(state,'income',port.id,port.name+' · 기본 세수 '+income.accrued+' D · 시간당 '+income.rate+' D · 시설 투자 '+cost+' D',guildTime()))save();},changed,render:()=>{if(mapReady)renderPanel();},nav:()=>nav,rescue:()=>{delete state.offlineRescuePending;return launchRescue(false,true);},look:showPointOnChart,onPorts:added=>{fleet.publishSummary();if(nav)for(const p of added)portApproaches.set(p.id,nav.approach(p));if(globe)globe.ports=atlasPorts();const wasDocked=state.depotDock;normalizeDepotDock(state);if(wasDocked&&state.port===wasDocked){selected=state.port;changed();}if(state.port&&ACTIVE_PORT_BY_ID[state.port])state.legacyHarbor=false;renderPorts();}});
 fieldUI=createFieldUI({
  game:()=>state,ready:()=>playing&&!sessionBlocked&&!account.busy&&!account.economicUncertain,
  now:guildTime,blocked:()=>!!combat?.blocked(),modal:showModal,stop:stopForUI,changed,save,toast,
  town:id=>inlandUI?.open(id),run:(fn,done)=>business.run('personal',account.uid,fn,done),
- svg:svgEl,project,seaExploration:()=>exploration,panel:()=>$('#field-controls'),terrainLayer:()=>$('#field-terrain'),siteLayer:()=>$('#field-sites'),
+ detailLevel:()=>chartQuality.level,svg:svgEl,project,seaExploration:()=>exploration,panel:()=>$('#field-controls'),terrainLayer:()=>$('#field-terrain'),siteLayer:()=>$('#field-sites'),
  view:()=>({scale:screen.k,nw:unproject([camera.x-screen.w/2/screen.k,camera.y-screen.h/2/screen.k]),
   se:unproject([camera.x+screen.w/2/screen.k,camera.y+screen.h/2/screen.k])}),
- focus:centerShip,onMode:renderHUD,follow:()=>{followShip=true;},
+ focus:centerShip,onMode:renderHUD,onFieldChange:()=>ux?.applyQuick(),follow:()=>{followShip=true;},
  repaint:()=>{if(followShip)followPosition();applyCamera();},
  enter:()=>{seaZoom??=mapZoom;mapZoom=6;centerShip();renderHUD();},
  exit:()=>{mapZoom=seaZoom??readMapZoom();seaZoom=null;centerShip();renderHUD();renderFog(true);}
@@ -1739,6 +1815,11 @@ seaUI=createSeaActivityUI({getState:()=>state,now:guildTime,modal:showModal,go:s
   }));
 }});
 const weeklyChart=createWeeklyChart({account,game:()=>state,now:guildTime,storage,modal:showModal,overview:()=>chartOverview?.getAttribute('href')});
+const economy34=installEconomy34({portPoint,planRoute:(from,to,options)=>longRoutePlanner?.(from,to,options),
+  account,game:()=>state,now:guildTime,nav:()=>nav,modal:showModal,toast,
+  directory:after=>rankings.page(after),run:(...args)=>business.run(...args),
+  guild:()=>guildUI.open(),depart:autoToPort,weeklyChart
+});
 saleFinder=createSaleFinder({account,getState:()=>state,modal:showModal,toast,changed:save,syncPorts:()=>business.syncPorts(),depart:autoToPort,portPoint,searchRoutes,record:(good,qty,row,at)=>{
   if(row&&appendItemRecord(state,'prices',good+':'+at,GOODS[good].name+' '+qty+'상자 · '+row.port.name+' · '+row.quote.total+' D',at))save();
 },look:point=>{modal.close();followShip=false;[camera.x,camera.y]=project(wrapPosition(point));applyCamera();}});
@@ -1758,6 +1839,15 @@ document.addEventListener('click',event=>{
  const target=event.target.closest('button');if(!target||!playing)return;
  if(target.id==='port-favorite')storyUI?.view('favorites');
  if(target.dataset.view)storyUI?.view('minimap');
+});
+voyages34=createVoyages34({
+  account,game:()=>state,now:guildTime,modal:showModal,close:()=>modal.close(),toast,changed,
+  depart:autoToPort,portPoint,findPortRoute,sync:()=>business.syncPorts(),
+  run:(fn,done)=>business.run('personal',account.uid,fn,done),
+  runPort:(id,fn,done)=>business.run('ports',id,fn,done),
+  note:()=>rumorUI.showNote(),album:()=>expansion.showAlbum(),guild:()=>guildUI.open(),
+  trade:(mode,id)=>business.trade(mode,id),journal:showJournal,era:showEraDetails,
+  fieldGo:id=>fieldUI?.goTown?.(id)
 });
 $('#fleet-btn').onclick=()=>expansion.showCaptains('online');
 $$('[data-rank]').forEach(button=>button.onclick=()=>{rankMetric=button.dataset.rank;rankings.select(rankMetric);renderRanks();});

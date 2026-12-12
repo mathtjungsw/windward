@@ -1,20 +1,26 @@
-import {currentPortOwner,equityEnabled,withdrawableCapital,preserveSupplyRemainders,equityRegistry} from './port-equity.js?v=2026.11.21-inland-discovery-hubs';
-import {titleEffect} from './title-effects.js?v=2026.11.21-inland-discovery-hubs';
-import {shipyardTrade} from './historical-ships.js?v=2026.11.21-inland-discovery-hubs';
-import {recordTrade} from './rank-progress.js?v=2026.11.21-inland-discovery-hubs';
-import {PORT_BY_ID,PORT_GROWTH_GOODS,GOODS,harborMarket} from './data.js?v=2026.11.21-inland-discovery-hubs';
-import {usedSpace,capacity,tradingPort} from './engine.js?v=2026.11.21-inland-discovery-hubs';
-import {tradeQuote,specialtyStage,specialtyStock} from './market-rules.js?v=2026.11.21-inland-discovery-hubs';
-import {advanceBasicIncome,claimBasicIncome,claimTradeTax,creditTradeDividends,dividendsEnabled} from './port-income.js?v=2026.11.21-inland-discovery-hubs';
-import {activeOfficer,saleBonus,tradeVoucher} from './rumor-progress.js?v=2026.11.21-inland-discovery-hubs';
-import {recordStoryTrade} from './story-core.js?v=2026.11.21-inland-discovery-hubs';
-import {harborOfficerRole} from './harbor-officers.js?v=2026.11.21-inland-discovery-hubs';
-import {noviceActive} from './novice.js?v=2026.11.21-inland-discovery-hubs';
-import {blessingBonus} from './blessings.js?v=2026.11.21-inland-discovery-hubs';
+import {plannedTrade} from './plan34.js?v=2026.12.13-voyage';
+import {career} from './careers34.js?v=2026.12.13-voyage';
+import {currentPortOwner,equityEnabled,withdrawableCapital,preserveSupplyRemainders,equityRegistry} from './port-equity.js?v=2026.12.13-voyage';
+import {titleEffect} from './title-effects.js?v=2026.12.13-voyage';
+import {shipyardTrade} from './historical-ships.js?v=2026.12.13-voyage';
+import {recordTrade} from './rank-progress.js?v=2026.12.13-voyage';
+import {PORT_BY_ID,PORT_GROWTH_GOODS,GOODS,harborMarket} from './data.js?v=2026.12.13-voyage';
+import {usedSpace,capacity,tradingPort} from './engine.js?v=2026.12.13-voyage';
+import {tradeQuote,specialtyStage,specialtyStock} from './market-rules.js?v=2026.12.13-voyage';
+import {advanceBasicIncome,claimBasicIncome,claimTradeTax,creditTradeDividends,dividendsEnabled} from './port-income.js?v=2026.12.13-voyage';
+import {activeOfficer,saleBonus,tradeVoucher} from './rumor-progress.js?v=2026.12.13-voyage';
+import {recordStoryTrade} from './story-core.js?v=2026.12.13-voyage';
+import {harborOfficerRole} from './harbor-officers.js?v=2026.12.13-voyage';
+import {noviceActive} from './novice.js?v=2026.12.13-voyage';
+import {blessingBonus} from './blessings.js?v=2026.12.13-voyage';
+export function purchaseDiscount(game,goodId){
+ if(!game||!GOODS[goodId]||GOODS[goodId].premium)return 0;
+ return Math.min(.03,titleEffect(game,'buyDiscount')+(career(game,'merchant')?.01:0));
+}
 export function captainTradeQuote(game,portId,goodId,qty,mode,item,now,rate,effectAt=now){
  const quote=tradeQuote(portId,goodId,qty,mode,item,now,rate);
  const bonus=mode==='sell'&&game?Math.floor(quote.total*saleBonus(game,portId,goodId)+1e-9):0;
- const albumDiscount=mode==='buy'&&titleEffect(game,'buyDiscount')&&!GOODS[goodId]?.premium?Math.floor(quote.gross*Math.min(.03,titleEffect(game,'buyDiscount'))):0;
+ const albumDiscount=mode==='buy'?Math.floor(quote.gross*purchaseDiscount(game,goodId)):0;
  const voucher=tradeVoucher(game,mode,portId,goodId,qty,quote.total-albumDiscount);
  const net=quote.total-albumDiscount+bonus+(mode==='sell'?voucher:-voucher);
  const blessing=mode==='sell'?blessingBonus(net,'trade',effectAt):0;
@@ -158,7 +164,7 @@ export function executeTrade(game,content,uid,portId,goodId,qty,mode,quote,now,r
  }
  if(mode==='sell'&&portId==='porto'&&goodId==='wine'&&game.storyBook?.entries?.['first-route']&&!game.storyBook.firstSale)game.storyBook.firstSale={cost:old.cost*qty/old.qty,total:actual.total};
  if(actual.voucher)delete game.rumorProgress.vouchers[mode];
- content.markets??={};content.markets[goodId]=actual.next;game.trades++;if(!game.explorationLockedUntilSailing)shipyardTrade(game,goodId);recordTrade(game,goodId,mode,mode==='sell'?actual.total-old.cost*qty/old.qty:0,now);recordStoryTrade(game,portId,goodId,qty,mode);return {ok:true,...actual,receipt:{type:mode,good:goodId,qty,amount:actual.total}};
+ content.markets??={};content.markets[goodId]=actual.next;game.trades++;if(!game.explorationLockedUntilSailing)shipyardTrade(game,goodId);recordTrade(game,goodId,mode,mode==='sell'?actual.total-old.cost*qty/old.qty:0,now);recordStoryTrade(game,portId,goodId,qty,mode);plannedTrade(game,portId,goodId,qty,mode,actual,old,now,revision);return {ok:true,...actual,receipt:{type:mode,good:goodId,qty,amount:actual.total}};
 }
 export function changePortPolicy(content,uid,defaultRate,rates,blacklist){if(ownership(content).ownerUid!==uid)throw Error('현재 소유자만 변경할 수 있어요.');if(!Number.isFinite(defaultRate)||defaultRate<0||defaultRate>30||Object.keys(rates).length>100||Object.values(rates).some(n=>!Number.isFinite(n)||n<0||n>30)||blacklist.length>20)throw Error('세율 0~30%, 제한 선장 최대 20명을 확인하세요.');content.defaultRate=defaultRate;content.rates=rates;content.blacklist=blacklist;return {ok:true};}
 export function assignHarborOfficer(game,content,uid,id,officer,now){

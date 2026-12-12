@@ -1,6 +1,7 @@
-import {ownership} from './commerce.js?v=2026.11.21-inland-discovery-hubs';
-import {claimBasicIncome,claimTradeTax,dividendsEnabled,estimateBasicIncome,pendingTradeTax} from './port-income.js?v=2026.11.21-inland-discovery-hubs';
-import {PORT_BY_ID} from './data.js?v=2026.11.21-inland-discovery-hubs';
+import {feeRate34,career} from './careers34.js?v=2026.12.13-voyage';
+import {ownership} from './commerce.js?v=2026.12.13-voyage';
+import {claimBasicIncome,claimTradeTax,dividendsEnabled,estimateBasicIncome,pendingTradeTax} from './port-income.js?v=2026.12.13-voyage';
+import {PORT_BY_ID} from './data.js?v=2026.12.13-voyage';
 
 export const COLLECTOR_PRICE=50000;
 export const COLLECTOR_INTERVAL=30*60*1000;
@@ -64,7 +65,7 @@ export function collectPortTaxes(game,content,uid,port,dueAt,now){
  const basic=income.canStart||income.accrued?claimBasicIncome(content,port,uid,owner,now):0;
  const trade=pendingTradeTax(content,uid);
  const gross=basic+trade;
- const feeUnits=gross*5+collector.remainder;
+ const feeUnits=gross*feeRate34(game,port,dueAt,now,gross)+collector.remainder;
  const fee=Math.floor(feeUnits/100),net=gross-fee;
  if(!Number.isSafeInteger(gross)||game.money+net>1e12)throw Error('보유금 한도를 확인한 뒤 세금을 수령하세요.');
  if(trade)claimTradeTax(content,uid);
@@ -125,7 +126,7 @@ export function createTaxCollector(api){
   const collector=api.game().taxCollector;
   const rows=collectorVisits(collector,api.now());
   const receipts=collector?.receipts||[];
-  const description='<p>계정당 가상 1척 · 항구마다 현실 30분 · 징수액의 5% 수수료</p><p class="modal-meta">오프라인분은 다음 접속 때 장부의 귀속액을 합산 정산해요. 기본 세수는 기존 72시간 적립 한도를 따릅니다.</p>';
+  const description='<p>계정당 가상 1척 · 항구마다 현실 30분 · 징수액의 '+(career(api.game(),'investor')?'4%':'5%')+' 수수료 · 베네치아 금융 우대 시 4%</p><p class="modal-meta">오프라인분은 다음 접속 때 장부의 귀속액을 합산 정산해요. 기본 세수는 기존 72시간 적립 한도를 따릅니다.</p>';
   api.modal('세금 징수선','투자 항구와 미수령 세금 자동 순회',description+(collector?`
    <p>누적 징수 ${fmt(collector.gross)} D · 누적 수수료 ${fmt(collector.fees)} D</p>
    <h3>다음 방문과 순회 목록</h3>${rows.map(row=>`<p>${PORT_BY_ID[row.port].name} · ${row.pending?'정산 대기':time(row.next)}</p>`).join('')||'<p>내 소유 항구가 생기면 순회를 시작해요.</p>'}

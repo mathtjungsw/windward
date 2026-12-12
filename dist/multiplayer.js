@@ -1,9 +1,9 @@
-import {watchSectorPages} from './sector-pages.js?v=2026.11.21-inland-discovery-hubs';
-import {connectPersistent,publishPersistent,disconnectPersistent} from './persistent-fleet.js?v=2026.11.21-inland-discovery-hubs';
-import {mapDistance} from './world-wrap.js?v=2026.11.21-inland-discovery-hubs';
-import {REAL_WORLD_ROOT} from './account.js?v=2026.11.21-inland-discovery-hubs';
-import {validShip,interpolateShip,PRESENCE_COLORS,seaSector,nearbySectors} from './presence-core.js?v=2026.11.21-inland-discovery-hubs';
-import {CaptainRoster} from './captains.js?v=2026.11.21-inland-discovery-hubs';
+import {watchSectorPages} from './sector-pages.js?v=2026.12.13-voyage';
+import {connectPersistent,publishPersistent,disconnectPersistent} from './persistent-fleet.js?v=2026.12.13-voyage';
+import {mapDistance} from './world-wrap.js?v=2026.12.13-voyage';
+import {REAL_WORLD_ROOT} from './account.js?v=2026.12.13-voyage';
+import {validShip,interpolateShip,PRESENCE_COLORS,seaSector,nearbySectors} from './presence-core.js?v=2026.12.13-voyage';
+import {CaptainRoster} from './captains.js?v=2026.12.13-voyage';
 
 // Nearby boat positions and a lightweight world-wide captain directory are separate.
 export class FleetPresence{
@@ -68,9 +68,9 @@ export class FleetPresence{
     if(!this.connected||!this.active||!this.readStats)return;
     if(this.summaryPromise){await this.summaryPromise;if(this.connected&&this.active)return this.publishSummary();return;}
     const stats=this.readStats();if(!stats)return;
-    const signature=JSON.stringify({...stats,saveRevision:0});if(signature===this.lastRank&&Date.now()-(this.lastSeenSent||0)<30000)return;
-    const sdk=this.sdk,ref=sdk.ref(this.db,`${this.root}/rankings/${this.uid}`);
-    this.summaryPromise=sdk.runTransaction(ref,current=>{if(current?.rankProgressVersion===1&&stats.rankProgressVersion!==1)return;if(current?.statsVersion===3&&(current.saveRevision||0)>stats.saveRevision)return;return {...stats,name:this.name,updatedAt:sdk.serverTimestamp(),lastSeenAt:sdk.serverTimestamp()};},{applyLocally:false}).then(result=>{if(result.committed){this.lastRank=signature;this.lastSeenSent=Date.now();}}).catch(()=>{}).finally(()=>this.summaryPromise=null);
+    const signature=JSON.stringify({...stats,saveRevision:0});if(signature===this.lastRank&&Date.now()-(this.lastSeenSent||0)<30000){this.account?.onPublication?.(this.uid,'rank',stats.saveRevision,'최신');return;}
+    const uid=this.uid,sdk=this.sdk,ref=sdk.ref(this.db,`${this.root}/rankings/${this.uid}`);
+    this.summaryPromise=sdk.runTransaction(ref,current=>{if(current?.rankProgressVersion===1&&stats.rankProgressVersion!==1)return;if(current?.statsVersion===3&&(current.saveRevision||0)>stats.saveRevision)return;return {...stats,name:this.name,updatedAt:sdk.serverTimestamp(),lastSeenAt:sdk.serverTimestamp()};},{applyLocally:false}).then(result=>{if(result.committed){this.lastRank=signature;this.lastSeenSent=Date.now();}this.account?.onPublication?.(uid,'rank',stats.saveRevision,result.committed?'반영 완료':'최신 기록 확인 필요',result.snapshot?.val()?.updatedAt);}).catch(()=>{this.account?.onPublication?.(uid,'rank',stats.saveRevision,'연결 후 재시도');}).finally(()=>this.summaryPromise=null);
     return this.summaryPromise;
   }
   watchSectors(){

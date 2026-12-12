@@ -1,5 +1,5 @@
-import {Navigator} from './engine.js?v=2026.11.21-inland-discovery-hubs';
-import {createChartDetail} from './chart-waterways.js?v=2026.11.21-inland-discovery-hubs';
+import {Navigator} from './engine.js?v=2026.12.13-voyage';
+import {createChartDetail} from './chart-waterways.js?v=2026.12.13-voyage';
 
 let nav;
 self.onmessage=({data})=>{

@@ -1,4 +1,5 @@
-import {GOODS,PORT_BY_ID} from './data.js?v=2026.11.21-inland-discovery-hubs';
+import {event34} from './world34.js?v=2026.12.13-voyage';
+import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.13-voyage';
 
 const HOUR=3600000,DAY=24*HOUR,epoch=Date.UTC(2026,10,16,3);
 const agenda=[
@@ -12,7 +13,8 @@ export function regionalEvent(now){
  if(cycle<0)return null;
  const start=epoch+cycle*3*DAY,end=start+DAY;
  if(now<start-8*HOUR||now>=end)return null;
- return {...agenda[cycle%agenda.length],start,end,active:now>=start};
+ const themed=event34(start);
+ return {...(themed||agenda[cycle%agenda.length]),start,end,active:now>=start};
 }
 export function tradeEvent(portId,goodId,mode,now){
  const event=regionalEvent(now);

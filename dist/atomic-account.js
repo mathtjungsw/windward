@@ -1,8 +1,8 @@
-import {reconcileTitles} from './titles.js?v=2026.11.21-inland-discovery-hubs';
-import {refreshDefense,publishDefense} from './defense-account.js?v=2026.11.21-inland-discovery-hubs';
-import {ownershipRankChanges} from './port-rankings.js?v=2026.11.21-inland-discovery-hubs';
-import {markNovice,ownsOrOwnedPort} from './novice.js?v=2026.11.21-inland-discovery-hubs';
-import {blessingAt} from './blessings.js?v=2026.11.21-inland-discovery-hubs';
+import {reconcileTitles} from './titles.js?v=2026.12.13-voyage';
+import {refreshDefense,publishDefense} from './defense-account.js?v=2026.12.13-voyage';
+import {ownershipRankChanges} from './port-rankings.js?v=2026.12.13-voyage';
+import {markNovice,ownsOrOwnedPort} from './novice.js?v=2026.12.13-voyage';
+import {blessingAt} from './blessings.js?v=2026.12.13-voyage';
 async function bounded(task,ms=5000){let timer;try{return await Promise.race([task,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('network-timeout')),ms))]);}finally{clearTimeout(timer);}}
 // Economic writes share the same queue as autosave. Acknowledgement precedes UI state.
 export function installAtomicAccount(Type){
@@ -28,8 +28,11 @@ export function installAtomicAccount(Type){
    const result=await mutate(game,content,now,before.revision||0);
    if(result?.ok===false)throw Error(result.error||'처리할 수 없어요.');
    if(result?.noWrite)return result;
+   const summary=this.tracker34?.prepare(game,{kind,key,content,initial:before.content||{},result,uid:this.uid});
+   if(summary)game.ledger34=summary;
    const sequence=(this.record.operationSequence||0)+1,id=this.session+':'+sequence,revision=this.revision+1,op={id,sequence,kind,key,sharedRevision:before.revision+1,...(protect&&result?.noviceTax?{noviceTax:true}:{}),...(this.record.schemaVersion>=13?{blessingStart:blessingAt(now)?.start||0}:{}),...(result?.npcStart?{npcStart:true}:{})},stamp=s.serverTimestamp();
    if(Number.isSafeInteger(result?.eraWindow))op.marketEra=result.eraWindow;
+   if(result?.contractId)op.contract=result.contractId;
    const ranksPort=kind==='ports'||kind==='projects'&&key.startsWith('depot-');
    const ownerChanges=ranksPort?await bounded(ownershipRankChanges(this,key,before.content||{},content,id,kind)):{};
    if(Array.isArray(game.visited))reconcileTitles(game,now,ownerChanges['real/portRankings/'+this.uid]?{ownedPortCount:ownerChanges['real/portRankings/'+this.uid].ownedPortCount}:{});

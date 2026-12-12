@@ -1,23 +1,24 @@
-import {equityEnabled,withdrawableCapital,equityRegistry,equityExpansionPlan} from './port-equity.js?v=2026.11.21-inland-discovery-hubs';
-import {initializePortEquity} from './equity-migration.js?v=2026.11.21-inland-discovery-hubs';
-import {noviceActive} from './novice.js?v=2026.11.21-inland-discovery-hubs';
-import {createHarborArena} from './harbor-arena.js?v=2026.11.21-inland-discovery-hubs';
-import {extraHarborRumor,harborOfficerRole,HARBOR_ROLE_LABEL,freeRecalledOfficer} from './harbor-officers.js?v=2026.11.21-inland-discovery-hubs';
-import {CONTESTED_PORTS,battleWindow,harborOperator,harborBattleAction,militiaAction,createHarborPractice,reconcileHarborLoss} from './harbor-battles.js?v=2026.11.21-inland-discovery-hubs';
-import {OFFICERS} from './rumor-catalog.js?v=2026.11.21-inland-discovery-hubs';
-import {returnReserve,reserveLoss} from './combat-core.js?v=2026.11.21-inland-discovery-hubs';
-import {PORTS,PORT_BY_ID,GOODS,DEPOT_BY_CANDIDATE,registerDevelopedPorts} from './data.js?v=2026.11.21-inland-discovery-hubs';
-import {DEVELOPMENT_SITES,COASTAL_ACTIVITY_SITES} from './coastal-sites.js?v=2026.11.21-inland-discovery-hubs';
-import {mapDistance} from './world-wrap.js?v=2026.11.21-inland-discovery-hubs';
-import {ship,fleetMaxHP,fleetShips} from './ship-rules.js?v=2026.11.21-inland-discovery-hubs';
-import {capacity,usedSpace,tradingPort} from './engine.js?v=2026.11.21-inland-discovery-hubs';
-import {tradeQuote,specialtyStock} from './market-rules.js?v=2026.11.21-inland-discovery-hubs';
-import {marketKind,invest,investmentWithdrawal,withdrawInvestment,portGrowth,portMarketItem,specialtyLimit,specialtyTradePort,growthDeliveryInfo,deliverForGrowth,assignHarborOfficer,delegateTradePreview,delegateGoods,openTradeFacility,portDevelopment,setPortDevelopment,ownership,taxRate,permitted,executeTrade,captainTradeQuote,changePortPolicy,withdrawTax,withdrawBasicIncome,investmentBase,NEUTRAL_PORTS} from './commerce.js?v=2026.11.21-inland-discovery-hubs';
-import {CANNONS,QUALITIES,cannonStats,buyCannon,equipCannon,upgradeCannon,sellCannon,gunWeight,currentHP} from './cannons.js?v=2026.11.21-inland-discovery-hubs';
-import {openTavernGame,playTavernGame} from './tavern-games.js?v=2026.11.21-inland-discovery-hubs';
-import {repairHull,coastalAction} from './activities.js?v=2026.11.21-inland-discovery-hubs';
-import {advanceBasicIncome,dividendRate,dividendsEnabled,estimateBasicIncome,pendingTradeTax,setIncomeOfficer} from './port-income.js?v=2026.11.21-inland-discovery-hubs';
-import {activeOfficer,saleBonusDetails} from './rumor-progress.js?v=2026.11.21-inland-discovery-hubs';
+import {marketForm,bindMarket} from './trade-selector34.js?v=2026.12.13-voyage';
+import {equityEnabled,withdrawableCapital,equityRegistry,equityExpansionPlan} from './port-equity.js?v=2026.12.13-voyage';
+import {initializePortEquity} from './equity-migration.js?v=2026.12.13-voyage';
+import {noviceActive} from './novice.js?v=2026.12.13-voyage';
+import {createHarborArena} from './harbor-arena.js?v=2026.12.13-voyage';
+import {extraHarborRumor,harborOfficerRole,HARBOR_ROLE_LABEL,freeRecalledOfficer} from './harbor-officers.js?v=2026.12.13-voyage';
+import {CONTESTED_PORTS,battleWindow,harborOperator,harborBattleAction,militiaAction,createHarborPractice,reconcileHarborLoss} from './harbor-battles.js?v=2026.12.13-voyage';
+import {OFFICERS} from './rumor-catalog.js?v=2026.12.13-voyage';
+import {returnReserve,reserveLoss} from './combat-core.js?v=2026.12.13-voyage';
+import {PORTS,PORT_BY_ID,GOODS,DEPOT_BY_CANDIDATE,registerDevelopedPorts} from './data.js?v=2026.12.13-voyage';
+import {DEVELOPMENT_SITES,COASTAL_ACTIVITY_SITES} from './coastal-sites.js?v=2026.12.13-voyage';
+import {mapDistance} from './world-wrap.js?v=2026.12.13-voyage';
+import {ship,fleetMaxHP,fleetShips} from './ship-rules.js?v=2026.12.13-voyage';
+import {capacity,usedSpace,tradingPort} from './engine.js?v=2026.12.13-voyage';
+import {tradeQuote,specialtyStock} from './market-rules.js?v=2026.12.13-voyage';
+import {marketKind,invest,investmentWithdrawal,withdrawInvestment,portGrowth,portMarketItem,specialtyLimit,specialtyTradePort,growthDeliveryInfo,deliverForGrowth,assignHarborOfficer,delegateTradePreview,delegateGoods,openTradeFacility,portDevelopment,setPortDevelopment,ownership,taxRate,permitted,executeTrade,captainTradeQuote,changePortPolicy,withdrawTax,withdrawBasicIncome,investmentBase,NEUTRAL_PORTS} from './commerce.js?v=2026.12.13-voyage';
+import {CANNONS,QUALITIES,cannonStats,buyCannon,equipCannon,upgradeCannon,sellCannon,gunWeight,currentHP} from './cannons.js?v=2026.12.13-voyage';
+import {openTavernGame,playTavernGame} from './tavern-games.js?v=2026.12.13-voyage';
+import {repairHull,coastalAction} from './activities.js?v=2026.12.13-voyage';
+import {advanceBasicIncome,dividendRate,dividendsEnabled,estimateBasicIncome,pendingTradeTax,setIncomeOfficer} from './port-income.js?v=2026.12.13-voyage';
+import {activeOfficer,saleBonusDetails} from './rumor-progress.js?v=2026.12.13-voyage';
 const developmentCost=(game,level)=>Math.ceil([400000,200000,300000,160000][level]*(1-(activeOfficer(game)?.developmentDiscount||0)))-(level>0&&game.rumorProgress?.items?.I054?300:0);
 function developmentLocation(game,site,nav){
  const distance=mapDistance(game.position,site.point);
@@ -77,15 +78,52 @@ export function createBusiness(api){const account=api.account,get=api.getState,c
    if(!stopRegistry)stopRegistry=s.onValue(path,receive);
    receive(await s.get(path));
  }
- async function run(kind,key,fn,done){if(pending)return;pending=true;api.pause();try{await api.beforeService?.();const result=await account.atomicAction(kind,key,fn);api.changed();if(!result?.quiet)api.toast(result?.message||'처리 완료');if(result?.broken)api.rescue();await done?.(result);return result;}catch(e){api.toast(e.message,'error');if($('#business-result'))$('#business-result').textContent=e.message;}finally{pending=false;}}
+ async function run(kind,key,fn,done){if(pending)return;pending=true;api.pause();try{await api.beforeService?.();const result=await account.atomicAction(kind,key,fn);api.changed();if(!result?.quiet)api.toast(result?.message||'처리 완료',result?.total!==undefined?'receipt':'');if(result?.broken)api.rescue();await done?.(result);return result;}catch(e){api.toast(e.message,'error');if($('#business-result'))$('#business-result').textContent=e.message;}finally{pending=false;}}
  async function readPort(id,kind=marketKind(id)){const c=await account.readShared(kind,id);if(kind===marketKind(id))caches.set(id,c);return c;}
- async function trade(mode,id){if(pending)return;const p=specialtyTradePort(get(),id);if(!p)return api.toast('항구에 입항하세요.');api.pause();const order=tradeState={mode,id,port:p.id,kind:marketKind(p.id,id),qty:1};try{const shared=await readPort(p.id,order.kind),{content}=shared;if(order!==tradeState)return;order.shared=shared;if(!permitted(content,account.uid))return api.toast('이 항구에서는 현재 내 화물을 거래할 수 없어요.');paintTrade();}catch(e){if(order===tradeState)api.toast(e.message,'error');}}
- function paintTrade(){const t=tradeState;if(!t)return;const s=get(),p=PORT_BY_ID[t.port],c=t.shared||content(t.port),g=GOODS[t.id],item=portMarketItem(c.content,p.id,t.id,c.revision),max=t.mode==='sell'?s.cargo[t.id]?.qty||0:Math.max(0,Math.min(1000,capacity(s)-usedSpace(s),g.premium?specialtyStock(item,now(),item.specialtyLimit,item.specialtyPeriod).stock:Infinity));let q,error='';try{q=captainTradeQuote(s,p.id,t.id,t.qty,t.mode,item,now(),taxRate(c.content,account.uid,p.id,s));}catch(e){error=e.message;}
- api.modal(`${g.name} ${t.mode==='sell'?'판매':'구매'}`,`${p.name} · 현실 시간 공동 시세`,`<p>${t.mode==='sell'?'이번 판매는 전량 같은 단가로 정산합니다.':'이번 구매는 전량 같은 단가로 정산합니다.'}</p><label>수량 <input id="market-qty" type="number" min="1" max="${max}" value="${t.qty}" inputmode="numeric"></label><div class="dialog-actions trade-quantity-options">${[1,5,10,max].map(n=>`<button data-market-qty="${n}">${n===max?'최대':n}</button>`).join('')}</div><div id="market-quote">${q?`<p>현재 단가 ${fmt(q.unit)} D · ${t.qty}상자</p><p>상품 총액 ${fmt(q.gross)} D · 세금 ${fmt(q.tax)} D${q.noviceTax?' · 초보 선장 면세':''}${q.albumDiscount?' · 칭호 할인 '+fmt(q.albumDiscount)+' D':''}${q.bonus?' · 선장 보너스 +'+fmt(q.bonus)+' D':''}${q.blessing?' · 축복 +'+fmt(q.blessing)+' D':''}</p>${t.mode==='sell'?saleEffectMarkup(s,p.id,t.id,q):''}<h3>${t.mode==='sell'?'받는':'지불할'} 금액 ${fmt(q.total)} D</h3><p>다음 ${t.mode==='sell'?'판매':'구매'} 예상 단가 ${fmt(q.afterUnit)} D/상자 · 구매·판매 시세는 따로 변하고 현실 시간으로 회복</p>`:esc(error)}</div><button id="market-confirm" data-trade-mode="${t.mode}" class="primary-button" ${q&&max?'':'disabled'} >${q?`${esc(g.name)} ${fmt(t.qty)}상자 ${t.mode==='sell'?'판매':'구매'} · ${fmt(q.total)} D ${t.mode==='sell'?'받기':'지불'}`:t.mode==='sell'?'판매 확정':'구매 확정'}</button><p id="business-result" role="status">견적 유효 5초 · 시세가 달라지면 재확인합니다.</p>`,'small');
- const update=n=>{t.qty=Math.max(1,Math.min(max,Math.floor(n)||1));paintTrade();};$('#market-qty').onchange=e=>update(Number(e.target.value));document.querySelectorAll('[data-market-qty]').forEach(b=>b.onclick=()=>update(Number(b.dataset.marketQty)));
- $('#market-confirm').onclick=async()=>{const result=await run(t.kind,p.id,(game,c,time,revision)=>executeTrade(game,c,account.uid,p.id,t.id,t.qty,t.mode,q,time,revision));if(result){api.onTradeComplete?.(t.mode);t.shared=await readPort(p.id,t.kind);paintTrade();const first=api.getState().storyBook?.firstSale;
- if(first&&t.mode==='sell'&&p.id==='porto'&&t.id==='wine'&&result.total===first.total)$('#business-result').textContent='첫 판매 완료 · 매입액 '+fmt(first.cost)+' D · 수령 '+fmt(first.total)+' D · 손익 '+fmt(first.total-first.cost)+' D';
- else $('#business-result').textContent='거래 완료 · '+fmt(result.total)+' D';}else{try{t.shared=await readPort(p.id,t.kind);paintTrade();$('#business-result').textContent='새 견적을 확인한 뒤 다시 확정하세요.';}catch{}}};
+ async function trade(mode,id){
+   if(pending)return;
+   const p=specialtyTradePort(get(),id);
+   if(!p)return api.toast('항구에 입항하세요.');
+   api.pause();
+   const parent=$('#modal')?.open?$('#modal-content')?.firstChild:$('#quick-sheet')?.open?$('#quick-content')?.firstChild:null;
+   const order=tradeState={mode,id,port:p.id,kind:marketKind(p.id,id),qty:1};
+   const current=()=>order===tradeState&&specialtyTradePort(get(),id)?.id===p.id&&
+     (parent?parent.isConnected&&parent.parentElement?.closest('dialog')?.open:!$('#modal')?.open&&!$('#quick-sheet')?.open);
+   try{
+     const shared=await readPort(p.id,order.kind);
+     if(!current())return;
+     order.shared=shared;
+     if(!permitted(shared.content,account.uid))return api.toast('이 항구에서는 현재 내 화물을 거래할 수 없어요.');
+     paintTrade();
+   }catch(e){if(current())api.toast(e.message,'error');}
+ }
+ function paintTrade(){
+   const t=tradeState;
+   if(!t)return;
+   const s=get(),p=PORT_BY_ID[t.port],c=t.shared||content(t.port),g=GOODS[t.id],item=portMarketItem(c.content,p.id,t.id,c.revision);
+   const at=now(),stock=g.premium?specialtyStock(item,at,item.specialtyLimit,item.specialtyPeriod).stock:Infinity;
+   const rate=taxRate(c.content,account.uid,p.id,s);
+   const quote=qty=>captainTradeQuote(s,p.id,t.id,qty,t.mode,item,at,rate);
+   const body=q=>`<p>현재 단가 ${fmt(q.unit)} D · ${t.qty}상자</p><p>상품 총액 ${fmt(q.gross)} D · 세금 ${fmt(q.tax)} D${q.noviceTax?' · 초보 선장 면세':''}${q.albumDiscount?' · 구매 할인 '+fmt(q.albumDiscount)+' D':''}${q.bonus?' · 선장 보너스 +'+fmt(q.bonus)+' D':''}${q.blessing?' · 축복 +'+fmt(q.blessing)+' D':''}</p>${t.mode==='sell'?saleEffectMarkup(s,p.id,t.id,q):''}<p>다음 ${t.mode==='sell'?'판매':'구매'} 예상 단가 ${fmt(q.afterUnit)} D/상자 · 전량 같은 단가로 정산</p>`;
+   api.modal(g.name+(t.mode==='sell'?' 판매':' 구매'),p.name+' · 현실 시간 공동 시세',marketForm(s,t.mode),'small');
+   bindMarket($('.cargo-selector'),{game:s,order:t,stock,quote,body,submit:async(q,qty,confirm)=>{
+     const result=await run(t.kind,p.id,(game,c,time,revision)=>executeTrade(game,c,account.uid,p.id,t.id,qty,t.mode,q,time,revision));
+     if(result)api.onTradeComplete?.(t.mode);
+     const valid=()=>t===tradeState&&confirm.isConnected&&$('#modal')?.open&&specialtyTradePort(get(),t.id)?.id===p.id;
+     if(!valid())return;
+     try{t.shared=await readPort(p.id,t.kind);}
+     catch{
+       if(valid())$('#business-result').textContent=(result?'거래 완료. ':'')+'새 시세를 불러올 수 없어요. 거래창을 다시 열어 주세요.';
+       return;
+     }
+     if(!valid())return;
+     if(!permitted(t.shared.content,account.uid)){$('#business-result').textContent='이 항구의 거래가 제한됐어요.';return;}
+     paintTrade();
+     const first=api.getState().storyBook?.firstSale;
+     if(!result)$('#business-result').textContent='새 견적을 확인한 뒤 다시 확정하세요.';
+     else if(first&&t.mode==='sell'&&p.id==='porto'&&t.id==='wine'&&result.total===first.total)$('#business-result').textContent='첫 판매 완료 · 매입액 '+fmt(first.cost)+' D · 수령 '+fmt(first.total)+' D · 손익 '+fmt(first.total-first.cost)+' D';
+     else $('#business-result').textContent='거래 완료 · '+fmt(result.total)+' D';
+   }});
  }
  function saleEffectMarkup(game,port,good,q){
   const d=saleBonusDetails(game,port,good),pct=n=>(n*100).toLocaleString('ko-KR',{maximumFractionDigits:2})+'%';
@@ -468,5 +506,13 @@ if(p)bindGrowthDelivery(p,()=>showHub(true));document.querySelectorAll('[data-gr
    if(content.harborLosses?.[uid])await run('ports',port,(state,live)=>reconcileHarborLoss(state,live,uid));
   }
  }
- return {showTavernGame,reconcileHarborRecords,extraRumor:(game,keepId)=>extraHarborRumor(game,content(game.port).content,account.uid,now(),keepId),shipAction,trade,showTradeRequest,harborMessage,observe,tradeAccess,displayUnit,showHub,showDevelopment,showDepotMarket,showDepotTaxPolicy,showArmory,syncPorts,run,dispose:()=>{watchVersion++;stopWatch?.();stopRegistry?.();clearTimeout(registryTimer);}};
+ function salePreview(game,id,qty,at){
+   const port=game.port,shared=caches.get(port);
+   if(!shared||!permitted(shared.content,account.uid))return;
+   try{
+     const item=portMarketItem(shared.content,port,id,shared.revision);
+     return captainTradeQuote(game,port,id,qty,'sell',item,at,taxRate(shared.content,account.uid,port,game));
+   }catch{return;}
+ }
+ return {salePreview,seenGrowth:id=>caches.has(id)?portGrowth(content(id).content,id).stage:0,showTavernGame,reconcileHarborRecords,extraRumor:(game,keepId)=>extraHarborRumor(game,content(game.port).content,account.uid,now(),keepId),shipAction,trade,showTradeRequest,harborMessage,observe,tradeAccess,displayUnit,showHub,showDevelopment,showDepotMarket,showDepotTaxPolicy,showArmory,syncPorts,run,dispose:()=>{watchVersion++;stopWatch?.();stopRegistry?.();clearTimeout(registryTimer);}};
 }

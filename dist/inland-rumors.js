@@ -1,4 +1,4 @@
-import {FIELD_DISCOVERIES} from './field-discoveries.js?v=2026.11.21-inland-discovery-hubs';
+import {FIELD_DISCOVERIES} from './field-discoveries.js?v=2026.12.13-voyage';
 
 // Hints follow the walkable game map. The sites are independent of historical findspots.
 const clues={

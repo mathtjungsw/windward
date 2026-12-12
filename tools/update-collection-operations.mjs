@@ -8,11 +8,12 @@ import {gameStats} from '../dist/public-stats.js';
 import {usageDay} from '../dist/ui-usage.js';
 import {UI_USAGE_IDS} from '../dist/ui-usage-ids.js';
 import {FIREBASE_CONFIG} from '../dist/firebase-config.js';
+import {closeWeek,weekAt,weekStart} from '../dist/weekly34.js';
 const [job,...flags]=process.argv.slice(2), apply=flags.includes('--apply'), local=flags.includes('--emulator'), scheduled=flags.includes('--scheduled');
-if(!['ranking','backfill','usage'].includes(job))throw Error('Choose ranking, backfill, or usage.');
+if(!['ranking','backfill','usage','weekly'].includes(job))throw Error('Choose ranking, backfill, usage or weekly.');
 if(!local&&!flags.includes('--project=windward-voyage'))throw Error('Explicit --project=windward-voyage is required.');
 if(scheduled&&(local||job==='backfill'))throw Error('Scheduled credentials are only used for production aggregation.');
-const root=local?'http://127.0.0.1:9000/':'https://windward-voyage-default-rtdb.asia-southeast1.firebasedatabase.app/';
+const root=local?'http://127.0.0.1:'+Number(process.env.WINDWARD_TEST_34_PORT||9000)+'/':'https://windward-voyage-default-rtdb.asia-southeast1.firebasedatabase.app/';
 let bearer=local?'owner':process.env.WINDWARD_OPERATIONS_TOKEN;
 async function scheduledIdToken(accessToken){
  const issuer=process.env.WINDWARD_OPERATIONS_ACCOUNT;
@@ -52,6 +53,24 @@ async function read(key,method='GET',body,etag,shallow=false){
 }
 const safeUid=id=>/^[\w-]{1,128}$/.test(id);
 const now=Date.now(), timestamp={'.sv':'timestamp'}, DAY=86400000;
+if(job==='weekly'){
+ const shallow=key=>read('real/'+key,'GET',undefined,undefined,true);
+ const [logs,halls]=await Promise.all(['weeklyLogs','weeklyHall'].map(shallow));
+ const missed=Object.keys(logs.value).filter(w=>/^\d{4,5}$/.test(w)&&!halls.value[w]&&Number(w)<weekAt(now)&&weekStart(Number(w)+1)+900000<=now).sort();
+ let medals=0;
+ for(const w of missed){
+  const {value:rows}=await read('real/weeklyLogs/'+w);
+  const {hall,awards}=closeWeek(Number(w),rows,now);
+  const changes={['weeklyHall/'+w]:hall};
+  for(const [uid,award] of Object.entries(awards)){
+   if(!safeUid(uid))throw Error('Invalid weekly award ID');
+   changes['weeklyAwards/'+uid+'/'+w]=award;medals++;
+  }
+  // Publish all awards and the close marker as one create-only operation.
+  if(apply)await read('real','PATCH',changes);
+ }
+ console.log({apply,closedWeeks:missed.length,medals});
+}
 if(job==='ranking'){
  const [ranks,ports,current]=await Promise.all(['real/rankings','real/portRankings','real/overallRanking'].map(path=>read(path)));
  const result=overallRanking(ranks.value,ports.value);

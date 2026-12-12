@@ -1,13 +1,13 @@
-import {validFieldRecord,fieldNear} from './overland.js?v=2026.11.21-inland-discovery-hubs';
-import {INLAND_CITIES} from './inland-places.js?v=2026.11.21-inland-discovery-hubs';
-import {INLAND_RUMORS,INLAND_RUMOR_BY_ID} from './inland-rumors.js?v=2026.11.21-inland-discovery-hubs';
-import {GOODS,PORT_BY_ID} from './data.js?v=2026.11.21-inland-discovery-hubs';
-import {capacity,usedSpace} from './engine.js?v=2026.11.21-inland-discovery-hubs';
-import {basePrice,tradeQuote} from './market-rules.js?v=2026.11.21-inland-discovery-hubs';
-import {recordTrade} from './rank-progress.js?v=2026.11.21-inland-discovery-hubs';
-import {blessingRate} from './blessings.js?v=2026.11.21-inland-discovery-hubs';
+import {validFieldRecord,fieldNear} from './overland.js?v=2026.12.13-voyage';
+import {INLAND_CITIES} from './inland-places.js?v=2026.12.13-voyage';
+import {INLAND_RUMORS,INLAND_RUMOR_BY_ID} from './inland-rumors.js?v=2026.12.13-voyage';
+import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.13-voyage';
+import {capacity,usedSpace} from './engine.js?v=2026.12.13-voyage';
+import {basePrice,tradeQuote} from './market-rules.js?v=2026.12.13-voyage';
+import {recordTrade} from './rank-progress.js?v=2026.12.13-voyage';
+import {blessingRate} from './blessings.js?v=2026.12.13-voyage';
 
-export {INLAND_CITIES} from './inland-places.js?v=2026.11.21-inland-discovery-hubs';
+export {INLAND_CITIES} from './inland-places.js?v=2026.12.13-voyage';
 export const INLAND_PORTS=Object.fromEntries(Object.values(INLAND_CITIES).slice().reverse().map(city=>[city.port,city]));
 export const WAREHOUSE_MAX=2000;
 const names=['봇짐','큰 봇짐','지게','손수레','짐나귀','짐노새','짐말','짐말 무리','소형 우차','대형 우차','2륜 짐마차','4륜 짐마차','덮개 마차','대형 짐마차','2대 마차 행렬','3대 마차 행렬','4대 마차 행렬','5대 마차 행렬','6대 마차 행렬','대형 상단 마차 행렬'];
@@ -16,7 +16,7 @@ const costs=[0,250,600,1100,2000,3500,6000,9500,14000,20000,30000,44000,61000,86
 const roads=[1,1,1,.95,.92,.90,.84,.85,.95,.98,.84,.8,.78,.77,.76,.75,.74,.73,.72,.70];
 const passes=[1,1,.95,1.10,.88,.82,.82,.85,1.10,1.15,1.06,1.12,1.13,1.15,1.16,1.18,1.20,1.22,1.24,1.26];
 export const INLAND_TIERS=names.map((name,i)=>({name,tier:i+1,load:loads[i],cost:costs[i],speed:[roads[i],passes[i]]}));
-export const inlandVehicle=game=>INLAND_TIERS[game.inland?.tier||0];
+export const inlandVehicle=game=>{const v=INLAND_TIERS[game.inland?.tier||0];return game.inland?.field?.carrier34?{...v,load:Math.floor(v.load*1.1)}:v;};
 export const fieldPace=vehicle=>1.7+(vehicle.tier-1)*.12;
 export const fieldCargo=game=>game.inland?.field?.cargo||{};
 export const fieldLoad=game=>Object.values(fieldCargo(game)).reduce((sum,item)=>sum+item.qty,0);
@@ -169,7 +169,7 @@ export function inlandTrade(game,city,good,qty,mode,content,revision,now,quote){
  }
  content.markets??={};content.markets[good]=current.next;
  game.trades++;recordTrade(game,good,mode,profit,now);
- return {message:`${qty}상자 ${mode==='buy'?'구매':'판매'} · ${current.total.toLocaleString('ko-KR')} D`,...current};
+ return {message:`${qty}상자 ${mode==='buy'?'구매':'판매'} · ${current.total.toLocaleString('ko-KR')} D`,...current,trade34:{type:mode,good,qty,amount:current.total}};
 }
 export function inlandHaulQuote(game,city,qty,at){
  if(!quantity(qty))fail('운송 수량을 1~2,000상자로 입력해 주세요.');
@@ -243,7 +243,7 @@ export function validInlandSave(data){
  const carried=data.field?.cargo;
  if(carried){
   if(typeof carried!=='object'||Array.isArray(carried)||Object.entries(carried).some(([good,entry])=>!Object.hasOwn(GOODS,good)||!quantity(entry?.qty)||!Number.isFinite(entry.cost)||entry.cost<0))return false;
-  if(fieldLoad({inland:data})>INLAND_TIERS[data.tier].load)return false;
+  if(fieldLoad({inland:data})>inlandVehicle({inland:data}).load)return false;
  }
  if(!validFieldRecord(data)||data.field?.town&&!Object.hasOwn(INLAND_CITIES,data.field.town))return false;
  if(data.towns&&Object.values(data.towns).some(t=>t?.routes&&(!Array.isArray(t.routes)||t.routes.some(p=>typeof p!=='string'||!PORT_BY_ID[p]&&!p.startsWith('depot-')))))return false;

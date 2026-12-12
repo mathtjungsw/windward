@@ -1,4 +1,5 @@
-import {revealLandTile,validLandChart} from './land-exploration.js?v=2026.11.21-inland-discovery-hubs';
+import {career} from './careers34.js?v=2026.12.13-voyage';
+import {revealLandTile,validLandChart} from './land-exploration.js?v=2026.12.13-voyage';
 
 // The display and collision checks share one row-indexed physical map.
 export const GROUND=['바다','육지','강','산등성이','호수'];
@@ -45,7 +46,7 @@ export function startField(game,terrain,point,port){
  const origin=terrain.landing(point,port?10:3);if(!origin)throw Error('가까운 해안으로 접근하거나 항구에 정박해 주세요.');
  game.inland??={tier:0,warehouses:{}};
  revealLandTile(game.inland,origin);
- return game.inland.field={origin,cell:[...origin],port:port||null};
+ return game.inland.field={...(career(game,'carrier')?{carrier34:true}:{}),origin,cell:[...origin],port:port||null};
 }
 export function moveField(field,terrain,dx,dy){
  if(!field||![dx,dy].every(v=>Number.isInteger(v)&&Math.abs(v)<=1))return '이동 방향을 확인해 주세요.';

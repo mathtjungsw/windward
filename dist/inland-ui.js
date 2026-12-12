@@ -1,7 +1,8 @@
-import {GOODS,PORT_BY_ID,harborMarket} from './data.js?v=2026.11.21-inland-discovery-hubs';
-import {captainTradeQuote,executeTrade,permitted,portMarketItem,taxRate} from './commerce.js?v=2026.11.21-inland-discovery-hubs';
-import {inlandHarborStorage} from './inland.js?v=2026.11.21-inland-discovery-hubs';
-import {inlandTavernRumors,readInlandRumor,INLAND_CITIES,freightTown,knownTown,townRoute,INLAND_TIERS,WAREHOUSE_MAX,inlandVehicle,fieldCargo,fieldLoad,fieldTransfer,inlandAccess,inlandLocation,inlandWarehouse,inlandAvailable,inlandSpace,inlandReserved,inlandHaulQuote,inlandMarketQuote,inlandWalk,inlandUpgrade,inlandTransfer,startInlandHaul,settleInlandHaul,stopInlandHaul,inlandTrade,inlandGuild} from './inland.js?v=2026.11.21-inland-discovery-hubs';
+import {groupTabs,bindGroups,groupedRows} from './finished34.js?v=2026.12.13-voyage';
+import {GOODS,PORT_BY_ID,harborMarket} from './data.js?v=2026.12.13-voyage';
+import {captainTradeQuote,executeTrade,permitted,portMarketItem,taxRate} from './commerce.js?v=2026.12.13-voyage';
+import {inlandHarborStorage} from './inland.js?v=2026.12.13-voyage';
+import {inlandTavernRumors,readInlandRumor,INLAND_CITIES,freightTown,knownTown,townRoute,INLAND_TIERS,WAREHOUSE_MAX,inlandVehicle,fieldCargo,fieldLoad,fieldTransfer,inlandAccess,inlandLocation,inlandWarehouse,inlandAvailable,inlandSpace,inlandReserved,inlandHaulQuote,inlandMarketQuote,inlandWalk,inlandUpgrade,inlandTransfer,startInlandHaul,settleInlandHaul,stopInlandHaul,inlandTrade,inlandGuild} from './inland.js?v=2026.12.13-voyage';
 
 const $=s=>document.querySelector(s),fmt=n=>Number(n).toLocaleString('ko-KR');
 const time=ms=>{const seconds=Math.max(0,Math.ceil(ms/1000));return seconds>=60?`${Math.floor(seconds/60)}분 ${seconds%60}초`:`${seconds}초`;};
@@ -41,17 +42,19 @@ export function createInlandUI(api){
   const root=$('#inland-content');
   document.querySelectorAll('[data-inland-tab],[data-inland-panel]').forEach(button=>button.onclick=back(city,button.dataset.inlandTab||button.dataset.inlandPanel));
   root.querySelector('[data-inland-note]')?.addEventListener('click',api.note);
+  bindGroups(root,'[data-incomplete-inland]');
   for(const row of root.querySelectorAll('[data-inland-rumor]')){
    const summary=row.querySelector('summary'),status=row.querySelector('.rumor-status'),text=row.querySelector('p');
    summary.onclick=async event=>{
-    if(api.game().rumors?.includes(row.dataset.inlandRumor)){text.hidden=false;return;}
+    if(api.game().rumors?.includes(row.dataset.inlandRumor)){text.textContent=row.storedRumor||text.textContent;text.hidden=false;return;}
     event.preventDefault();
+    row.storedRumor=inlandTavernRumors(api.game(),city,api.now()).find(entry=>entry.id===row.dataset.inlandRumor)?.text||'';
     if(summary.getAttribute('aria-busy')==='true')return;
     summary.setAttribute('aria-busy','true');
     try{
      const result=await run((g,_c,t)=>readInlandRumor(g,row.dataset.inlandRumor,t));
      if(result&&row.isConnected){
-      text.hidden=false;
+      text.textContent=row.storedRumor;text.hidden=false;
       row.open=true;
       if(!status.classList.contains('rumor-complete'))status.textContent='다시 보기';
      }
@@ -82,15 +85,15 @@ export function createInlandUI(api){
   }
  }
  function tavernMarkup(game,city,now){
-  const rows=inlandTavernRumors(game,city,now).map((row,index)=>{
-   const read=game.rumors?.includes(row.id),complete=!!game.discoveries?.[row.discoveryId];
+  const rows=groupedRows(inlandTavernRumors(game,city,now),'all',row=>game.rumors?.includes(row.id)&&game.discoveries?.[row.discoveryId],(row,index)=>{
+   const read=game.rumors?.includes(row.id),complete=read&&!!game.discoveries?.[row.discoveryId];
    const status=complete?'✓ 완료':read?'다시 보기':'';
-   return `<article class="rumor-note-row"><details data-inland-rumor="${row.id}"><summary>소문 ${index+1}
+   return `<article class="rumor-note-row"${complete?'':' data-incomplete-inland'}><details data-inland-rumor="${row.id}"><summary>소문 ${index+1}
     <small class="rumor-status${complete?' rumor-complete':''}">${status}</small></summary>
-    <p${read?'':' hidden'}>${row.text}</p></details></article>`;
-  }).join('');
+    <p${read?'':' hidden'}>${read?row.text:''}</p></details></article>`;
+  });
   return `<p>조합에서 항구 창고까지 화물 운반 의뢰를 받을 수 있어요.</p><div class="dialog-actions"><button data-inland-panel="guild">도시 조합</button>
-   <button data-inland-note>소문노트</button></div><h3>주변 탐험 소문</h3>${rows||'<p>이 도시에서 들을 수 있는 탐험 소문이 없어요.</p>'}`;
+   <button data-inland-note>소문노트</button></div><h3>주변 탐험 소문</h3>${rows?groupTabs('내륙 소문'):''}${rows||'<p>이 도시에서 들을 수 있는 탐험 소문이 없어요.</p>'}`;
  }
  function vehicle(city){
   const game=api.game(),current=inlandVehicle(game),next=INLAND_TIERS[current.tier],allowed=inlandAccess(game,city,city.port,api.now())||inlandAccess(game,city,city.id,api.now());

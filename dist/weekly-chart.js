@@ -1,4 +1,4 @@
-import {PORT_BY_ID} from './data.js?v=2026.11.21-inland-discovery-hubs';
+import {PORT_BY_ID} from './data.js?v=2026.12.13-voyage';
 
 const WEEK=604800000,offset=3*86400000+9*3600000;
 export const voyageWeek=at=>Math.floor((at+offset)/WEEK);
@@ -75,6 +75,7 @@ export function createWeeklyChart({account,game,now,storage,modal,overview}){
  function record(from,to,at=now()){
   const edge=weeklyEdge(from,to),uid=account.uid;
   if(!uid||!edge)return;
+  hooks.onLeg?.(from,to);
   const week=voyageWeek(at),rows=read(uid);
   const entries=rows[week]||[];
   if(!entries.includes(edge))rows[week]=[...entries,edge];
@@ -101,8 +102,10 @@ export function createWeeklyChart({account,game,now,storage,modal,overview}){
    const fallback='assets/weekly-chart-land.svg',url=overview?.()||fallback;
    if(url!==fallback)background.addEventListener('error',()=>background.setAttribute('href',fallback),{once:true});
    background.setAttribute('href',url);
+   if(hooks.renderProject)await hooks.renderProject(target,week,current);
   }catch(error){if(target.isConnected&&id===renderId)target.textContent=error.message;}
  }
  window.addEventListener('online',flush);
- return {open,record,flush};
+ const hooks={open,record,flush};
+ return hooks;
 }

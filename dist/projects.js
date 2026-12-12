@@ -1,12 +1,12 @@
-import {equityEnabled,currentPortOwner,capitalTotal} from './port-equity.js?v=2026.11.21-inland-discovery-hubs';
-import {initializePortEquity} from './equity-migration.js?v=2026.11.21-inland-discovery-hubs';
-import {ACTIVE_PORT_BY_ID,DEPOT_SITES,FREIGHT_ORDERS} from './data.js?v=2026.11.21-inland-discovery-hubs';
-import {fleetCount,ship} from './ship-rules.js?v=2026.11.21-inland-discovery-hubs';
-import {mapDistance} from './world-wrap.js?v=2026.11.21-inland-discovery-hubs';
-import {autoSupplyShortfall,supplyRoom,tradingPort} from './engine.js?v=2026.11.21-inland-discovery-hubs';
-import {activeOfficer,addOfficerExperience} from './rumor-progress.js?v=2026.11.21-inland-discovery-hubs';
-import {pendingCanal,canalPassDiscount} from './canal-reservations.js?v=2026.11.21-inland-discovery-hubs';
-import {initializeBasicIncome,estimateBasicIncome,claimBasicIncome,advanceBasicIncome,pendingTradeTax,claimTradeTax} from './port-income.js?v=2026.11.21-inland-discovery-hubs';
+import {equityEnabled,currentPortOwner,capitalTotal} from './port-equity.js?v=2026.12.13-voyage';
+import {initializePortEquity} from './equity-migration.js?v=2026.12.13-voyage';
+import {ACTIVE_PORT_BY_ID,DEPOT_SITES,FREIGHT_ORDERS} from './data.js?v=2026.12.13-voyage';
+import {fleetCount,ship} from './ship-rules.js?v=2026.12.13-voyage';
+import {mapDistance} from './world-wrap.js?v=2026.12.13-voyage';
+import {autoSupplyShortfall,supplyRoom,tradingPort} from './engine.js?v=2026.12.13-voyage';
+import {activeOfficer,addOfficerExperience} from './rumor-progress.js?v=2026.12.13-voyage';
+import {pendingCanal,canalPassDiscount} from './canal-reservations.js?v=2026.12.13-voyage';
+import {initializeBasicIncome,estimateBasicIncome,claimBasicIncome,advanceBasicIncome,pendingTradeTax,claimTradeTax} from './port-income.js?v=2026.12.13-voyage';
 
 const HOUR=3600000;
 const depots=DEPOT_SITES.map(site=>({id:site.id,kind:'depot',name:site.name,site,cost:300000,duration:6*HOUR}));

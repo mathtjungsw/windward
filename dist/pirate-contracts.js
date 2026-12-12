@@ -1,7 +1,7 @@
-import {SEA_SITES} from './sea-activities.js?v=2026.11.21-inland-discovery-hubs';
-import {PIRATE_ZONES} from './combat-core.js?v=2026.11.21-inland-discovery-hubs';
-import {PORT_BY_ID} from './data.js?v=2026.11.21-inland-discovery-hubs';
-import {mapDistance} from './world-wrap.js?v=2026.11.21-inland-discovery-hubs';
+import {SEA_SITES} from './sea-activities.js?v=2026.12.13-voyage';
+import {PIRATE_ZONES} from './combat-core.js?v=2026.12.13-voyage';
+import {PORT_BY_ID} from './data.js?v=2026.12.13-voyage';
+import {mapDistance} from './world-wrap.js?v=2026.12.13-voyage';
 
 const types={smuggler:{name:'밀수선 화물 회수',reward:1200},salvage:{name:'표류 화물 수색',reward:520}};
 const incidents={

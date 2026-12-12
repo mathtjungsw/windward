@@ -1,13 +1,15 @@
-import {SHIPS,shipTier,fleetCount,fleetLimit,upgradeCost} from './ship-rules.js?v=2026.11.21-inland-discovery-hubs';
-import {shipArtPath} from './art.js?v=2026.11.21-inland-discovery-hubs';
-import {NEW_PORT_HISTORY} from './world-catalog.js?v=2026.11.21-inland-discovery-hubs';
-import {PORTS,PORT_BY_ID,GOODS} from './data.js?v=2026.11.21-inland-discovery-hubs';
-import {PORT_HISTORY} from './port-history.js?v=2026.11.21-inland-discovery-hubs';
-import {RELEASE,RELEASES} from './release-notes.js?v=2026.11.21-inland-discovery-hubs';
-import {findMenus} from './menu-finder.js?v=2026.11.21-inland-discovery-hubs';
-import {autoSupplyDays,supplyRoom,ship,capacity,usedCargo,usedSpace,supplySpace,supplyCost,maxBuyQuantity,price,sellPrice,tradingPort,buy,sell,resupply,unloadSupply,upgradeShip,voyageEstimate,canDepart,distance,nearestHarbor,settleSupply} from './engine.js?v=2026.11.21-inland-discovery-hubs';
-import {isTypingTarget} from './controls.js?v=2026.11.21-inland-discovery-hubs';
-import {validCard} from './social-core.js?v=2026.11.21-inland-discovery-hubs';
+import {createViewTrail,quickKeys,applyQuickKeys} from './navigation34.js?v=2026.12.13-voyage';
+import {quantityPad,tradeLimit,tradeReserve} from './trade-selector34.js?v=2026.12.13-voyage';
+import {SHIPS,shipTier,fleetCount,fleetLimit,upgradeCost} from './ship-rules.js?v=2026.12.13-voyage';
+import {shipArtPath} from './art.js?v=2026.12.13-voyage';
+import {NEW_PORT_HISTORY} from './world-catalog.js?v=2026.12.13-voyage';
+import {PORTS,PORT_BY_ID,GOODS} from './data.js?v=2026.12.13-voyage';
+import {PORT_HISTORY} from './port-history.js?v=2026.12.13-voyage';
+import {RELEASE,RELEASES} from './release-notes.js?v=2026.12.13-voyage';
+import {findMenus} from './menu-finder.js?v=2026.12.13-voyage';
+import {autoSupplyDays,supplyRoom,ship,capacity,usedCargo,usedSpace,supplySpace,supplyCost,maxBuyQuantity,price,sellPrice,tradingPort,buy,sell,resupply,unloadSupply,upgradeShip,voyageEstimate,canDepart,distance,nearestHarbor,settleSupply} from './engine.js?v=2026.12.13-voyage';
+import {isTypingTarget} from './controls.js?v=2026.12.13-voyage';
+import {validCard} from './social-core.js?v=2026.12.13-voyage';
 
 const $=selector=>document.querySelector(selector);
 const fmt=n=>Math.round(n).toLocaleString('ko-KR');
@@ -40,7 +42,59 @@ export function createUX(api){
   const prefKey=()=>`windward-ui-v1:${getAccount().uid||'guest'}`;
   const pendingKey=()=>`windward-note-pending:${getAccount().uid||'guest'}`;
   const storePrefs=()=>write(storage,prefKey(),prefs);
+  // Hints are local to this captain on this device. Warnings and costs remain visible.
+  const guide=document.createElement('div');guide.className='guide-actions';
+  $('#mode-hint').after(guide);
+  const tradeHelp=document.createElement('div');tradeHelp.className='guide-actions';
+  $('#trade-content .trade-heading').before(tradeHelp);
+  const storyOpen=new Map();
+  function renderHints(mode,walking){
+    const setup=(host,id,section,detail='')=>{
+      const version=1,done=prefs.hints?.[id]===version;
+      if(host===guide)$('#mode-hint').hidden=done;
+      if(host.dataset.hint===id+'-'+done)return;
+      host.dataset.hint=id+'-'+done;host.hidden=done;
+      if(done){host.replaceChildren();return;}
+      host.innerHTML=(detail?'<small>'+detail+'</small>':'')+'<button type="button" data-guide-more>자세히</button><button type="button" data-guide-dismiss>확인</button>';
+      host.querySelector('[data-guide-more]').onclick=()=>api.onGuide?.('',section);
+      host.querySelector('[data-guide-dismiss]').onclick=()=>{
+        prefs.hints={...prefs.hints,[id]:version};storePrefs();renderHUD();
+      };
+    };
+    setup(guide,(walking?'land-':'sea-')+mode,walking?'inland':'navigation');
+    setup(tradeHelp,'market','trade','수량을 정하면 세금을 포함한 예상 금액을 볼 수 있어요.');
+  }
   const tools=()=>getState();
+  const trail=createViewTrail({modal,sheet,blocked:()=>getAccount().economicUncertain||getAccount().busy,
+    identity:()=>[getAccount().uid,tools().port,tools().inland?.field?.town,!!tools().inland?.field,!!tools().voyage].join('|'),
+    reopenSheet(saved){
+      if(saved.mode==='more'){
+        openMore();
+        const search=$('#quick-menu-search');
+        search.value=saved.search;search.oninput({});
+        $('#quick-content').querySelectorAll('.quick-category').forEach((row,i)=>row.open=!!saved.groups[i]);
+      }else{
+        openPort(saved.mode,false);
+        if(saved.tab)document.getElementById(saved.tab)?.click();
+        const handle=panel.querySelector('.panel-content');
+        if(handle)handle.scrollTop=saved.panel;
+      }
+      sheet.classList.toggle('expanded',saved.expanded);
+      $('#quick-content').scrollTop=saved.top;
+    }});
+  const compactMode=document.createElement('button');compactMode.type='button';compactMode.id='compact-mode';
+  compactMode.onclick=()=>api.onMode(compactMode.dataset.mode);action.append(compactMode);
+  const compactSave=document.createElement('button');compactSave.type='button';compactSave.id='compact-save';
+  compactSave.setAttribute('aria-label','저장 및 랭킹 상태');compactSave.textContent='저장';compactSave.onclick=()=>$('#save-status').click();action.append(compactSave);
+  const details=document.createElement('button');details.id='field-details-toggle';details.type='button';details.textContent='상세';details.setAttribute('aria-expanded','false');
+  $('#field-controls').prepend(details);
+  details.onclick=()=>{const active=$('#field-controls').classList.toggle('show-details');details.textContent=active?'접기':'상세';details.setAttribute('aria-expanded',String(active));};
+  const sailingDetail=document.createElement('button');sailingDetail.id='voyage-details';sailingDetail.type='button';sailingDetail.textContent='상세';$('#sailing-banner .sail-head').append(sailingDetail);
+  sailingDetail.onclick=()=>{
+    const game=tools(),v=game.voyage;if(!v)return;
+    const estimate=voyageEstimate(game,v,v.travelled);
+    api.onModal('현재 항로','항해 정보','<p>'+escape($('#sail-title').textContent)+'</p><p>'+fmt(v.total-v.travelled)+'해리 · '+estimate.days.toFixed(1)+'일 · 약 '+Math.ceil(estimate.seconds)+'초 남음</p><p>예상 보급 소모 '+estimate.food.toFixed(1)+'일분 · 남은 보급 '+game.food.toFixed(1)+'일분</p><p>'+escape($('#weather-value').textContent)+'</p>'+(v.passages?.length?'<p>운하 '+v.passages.length+'곳 · 출항 시 통행료 '+fmt(v.tollTotal||0)+' D</p>':''),'small');
+  };
 
   function restorePanel(){
     if(panel.parentNode!==$('#quick-content'))return;
@@ -50,16 +104,10 @@ export function createUX(api){
   }
   function closeSheet(){if(sheet.open)sheet.close();restorePanel();}
   sheet.addEventListener('close',()=>{if(!sheet.open){restorePanel();if(sheetFocus?.isConnected&&!modal.open)sheetFocus.focus({preventScroll:true});}});
-  $('#quick-close').onclick=closeSheet;
+  $('#quick-close').onclick=trail.back;
   $('#quick-help').onclick=()=>api.onHelp();
   $('#quick-expand').onclick=()=>sheet.classList.toggle('expanded');
-  $('#quick-nav').onclick=()=>{closeSheet();api.onHome();$('.chart').scrollIntoView({block:'nearest'});};
   $('#action-home').onclick=api.onHome;
-  $('#quick-port').onclick=()=>openPort('port');
-  $('#quick-tavern').onclick=()=>{
-    if(!tools().port||tools().voyage)return api.onToast('항구에 정박한 뒤 주점을 이용할 수 있어요.');
-    openPort('tavern');
-  };
   $('#quick-more').onclick=()=>openMore();
   $('#action-context').onclick=()=>tools().inland?.field?$('#chart-landfall').click():tools().port?openPort('port'):api.onAtlas();
   notes.onclick=()=>patchNotes(true);
@@ -69,6 +117,7 @@ export function createUX(api){
     api.onStop();if(!sheet.open)sheetFocus=document.activeElement;
     $('#quick-title').textContent=title;
     if(!sheet.open)sheet.showModal();
+    trail.openedSheet(mode);
   }
   function openPort(mode='port',selectDock=true){
     const s=tools();if(selectDock&&s.port&&mode!=='target')api.onSelect(s.port,false);
@@ -85,39 +134,36 @@ export function createUX(api){
     const selected=Array.isArray(prefs.quick)&&prefs.quick.length===2&&new Set(prefs.quick).size===2&&prefs.quick.every(k=>Object.hasOwn(quickLabels,k))?prefs.quick:['port','tavern'];
     return selected;
   }
+  const quickButtons=[$('#quick-nav'),$('#quick-port'),$('#quick-tavern')];
   function applyQuick(){
-    const values=currentQuick();
-    ['#quick-port','#quick-tavern'].forEach((selector,i)=>{
-      const button=$(selector),key=values[i];
-      button.textContent=quickLabels[key];
-      button.onclick=()=>{
-        const actions={cargo:()=>openPort('cargo'),port:()=>openPort('port'),guild:()=>api.onGuild?.(),items:()=>api.onItems?.(),ownedPorts:()=>api.onOwnedPorts?.(),ship:()=>api.onShip?.(),tavern:()=>{
-          if(!tools().port||tools().voyage)return api.onToast('항구에 정박한 뒤 주점을 이용할 수 있어요.');
-          openPort('tavern');
-        }};
-        actions[key]();
-      };
+    const game=tools();
+    const keys=prefs.contextQuick?quickKeys(game,api.quickState?.()||{}):['map',...currentQuick()];
+    bar.classList.toggle('contextual',!!prefs.contextQuick);
+    applyQuickKeys(quickButtons,keys,quickLabels,key=>{
+      if(['move','resume','stop','depart','return','board','townTrade','townTavern','landCargo'].includes(key))api.quickAction?.(key);
+      else navigate(key);
     });
   }
   function editQuick(){
     closeSheet();
     const [left,right]=currentQuick();
     const picker=(slot,key)=>`<label>${slot===1?'왼쪽':'오른쪽'} 자리 <select id="quick-edit-${slot}">${Object.entries(quickLabels).map(([id,title])=>`<option value="${id}" ${id===key?'selected':''}>${title}</option>`).join('')}</select></label>`;
-    api.onModal('모바일 바로가기 편집','항해와 더보기는 고정',picker(1,left)+picker(2,right)+'<div class="dialog-actions"><button id="quick-edit-save">저장</button><button id="quick-edit-reset">기본값</button></div><p id="quick-edit-status" role="status"></p>','small');
+    api.onModal('모바일 바로가기 편집','고정 구성과 상황별 전환','<label class="settings-row"><input id="quick-context" type="checkbox" '+(prefs.contextQuick?'checked':'')+'> 이동·정박에 따라 버튼 바꾸기</label><p>상황별 전환을 끄면 아래 고정 구성을 사용해요. 더보기는 항상 유지해요.</p>'+picker(1,left)+picker(2,right)+'<div class="dialog-actions"><button id="quick-edit-save">저장</button><button id="quick-edit-reset">기본값</button></div><p id="quick-edit-status" role="status"></p>','small');
     $('#quick-edit-save').onclick=()=>{
       const choices=[$('#quick-edit-1').value,$('#quick-edit-2').value];
       if(choices[0]===choices[1])return $('#quick-edit-status').textContent='다른 버튼 두 개를 선택하세요.';
-      prefs.quick=choices;storePrefs();applyQuick();api.onClose();api.onToast('모바일 바로가기를 바꿨어요.');
+      prefs.contextQuick=$('#quick-context').checked;prefs.quick=choices;storePrefs();applyQuick();api.onClose();api.onToast('모바일 바로가기를 바꿨어요.');
     };
-    $('#quick-edit-reset').onclick=()=>{$('#quick-edit-1').value='port';$('#quick-edit-2').value='tavern';};
+    $('#quick-edit-reset').onclick=()=>{$('#quick-context').checked=false;$('#quick-edit-1').value='port';$('#quick-edit-2').value='tavern';};
   }
   const menuGroups=[
-    ['항해',[['map','세계지도'],['atlas','항구 찾기'],['journal','항해일지'],['ship','내 배 보기'],['globe','세계 지구본'],['sea','해상 활동'],['guns','대포·수리'],['combat','선장 전투']]],
-    ['교역·항구',[['cargo','화물'],['saleSearch','내 물품 최고가 판매처'],['port','항구·보급'],['tavern','주점'],['guild','항구 조합'],['business','항구 투자·활동'],['ownedPorts','소유 항구 현황'],['projects','공동 사업']]],
+    ['항해',[['plan','항해 계획서'],['atlas','항구 찾기'],['journal','항해일지'],['ship','내 배 보기'],['globe','세계지도·지구본'],['sea','해상 활동'],['guns','대포·수리'],['combat','선장 전투']]],
+    ['교역·항구',[['cargo','화물'],['routes','교역로 설계'],['contracts','개인 무역 계약'],['saleSearch','내 물품 최고가 판매처'],['port','항구·보급'],['tavern','주점'],['guild','항구 조합'],['business','항구 투자·활동'],['ownedPorts','소유 항구 현황'],['projects','공동 사업']]],
     ['탐험',[['collection','발견 도감'],['note','소문노트'],['shore','상륙 탐사'],['story','항해자의 이야기'],['items','아이템 가방']]],
-    ['선장',[['captains','선장 목록'],['rank','랭킹'],['officers','부선장 명부'],['mail','외교 서신'],['chat','채팅'],['suggestions','개선 제안 게시판']]],
+    ['선장',[['captains','선장 목록'],['rank','랭킹'],['weekly','주간 명예의 전당'],['career','내 직업'],['officers','부선장 명부'],['mail','외교 서신'],['chat','채팅'],['suggestions','개선 제안 게시판']]],
   ];
   const menuItems=new Map(menuGroups.flatMap(([,rows])=>rows));
+  menuItems.set('map','지도에서 내 위치');
   const defaultPins=['guild','items','atlas','officers'];
   const currentPins=()=>Array.isArray(prefs.morePins)&&prefs.morePins.length===4&&new Set(prefs.morePins).size===4&&prefs.morePins.every(key=>menuItems.has(key))?prefs.morePins:defaultPins;
   const moreButton=(key,name)=>'<button type="button" data-menu="'+key+'">'+escape(name)+'</button>';
@@ -133,7 +179,10 @@ export function createUX(api){
     };
   }
   function navigate(key){
-    closeSheet();
+    if(['map','rank','chat','globe'].includes(key))closeSheet();
+    if(['plan','routes','career','themes','events','museum','clues','weekly','contracts'].includes(key)){
+      document.dispatchEvent(new CustomEvent(['weekly','contracts'].includes(key)?'economy34-open':'voyages34-open',{detail:key}));return;
+    }
     const actions={
       map:()=>{api.onHome();$('.chart').scrollIntoView({block:'nearest'});},
       cargo:()=>openPort('cargo'),port:()=>openPort('port'),
@@ -146,6 +195,7 @@ export function createUX(api){
       journal:api.onJournal,settings:showSettings,help:api.onHelp
     };
     if(Object.hasOwn(actions,key))return actions[key]?.();
+    if(key==='globe'){const toggle=$('.minimap-card .fold-heading button[aria-expanded=false]');if(toggle)toggle.click();}
     if(key==='chat')api.onChat(true);
     $({globe:'.minimap-card',rank:'.rank-card',chat:'#chat-panel'}[key])?.scrollIntoView({block:'nearest'});
   }
@@ -163,7 +213,7 @@ export function createUX(api){
       if(target)navigate(target.dataset.menu);
     };
     const search=$('#quick-menu-search');
-    const aliases={sale:'saleSearch',album:'collection',ports:'ownedPorts',stories:'story',canals:'projects',storedShips:'ship',shipyard:'ship',taxCollector:'ownedPorts',supply:'port'};
+    const aliases={map:'globe',sale:'saleSearch',album:'collection',ports:'ownedPorts',stories:'story',canals:'projects',storedShips:'ship',shipyard:'ship',taxCollector:'ownedPorts',supply:'port'};
     const refresh=()=>{
       const query=search.value.trim(),results=$('#quick-search-results');
       $('#quick-menu-default').hidden=!!query;results.hidden=!query;
@@ -212,14 +262,16 @@ export function createUX(api){
     api.onRankVisibility?.(!$('#body-rank-card')?.hidden);
   }
   function loadPreferences(){
-    const saved=read(storage,prefKey(),{});prefs={...defaultPreferences(),...saved,folds:{...(saved?.folds||{})}};applyPreferences();renderHUD();retryAck();
+    const saved=read(storage,prefKey(),{});prefs={...defaultPreferences(),contextQuick:!!getAccount().uid&&Object.keys(saved||{}).length===0&&tools().visited.length<=1,...saved,folds:{...(saved?.folds||{})}};applyPreferences();renderHUD();retryAck();
   }
   document.addEventListener('click',e=>{
     const b=e.target.closest?.('.fold-heading button[aria-controls],#chat-close');if(!b||!getAccount().uid)return;
+    if(b.getAttribute('aria-controls')==='body-minimap-card'&&b.closest('.minimap-card')?.dataset.compact==='yes')b.closest('.minimap-card').dataset.previousFold=String(b.getAttribute('aria-expanded')==='false');
     prefs.folds[b.id==='chat-close'?'chat':b.getAttribute('aria-controls')]=b.getAttribute('aria-expanded')==='false';storePrefs();
   });
   function showSettings(){
-    api.onModal('조작·화면 설정','항해 환경','<p>PC는 방향키 또는 W 위 · S 아래 · A 왼쪽 · D 오른쪽으로 조종해요. Space는 정지·일시 정지예요.</p><p>지도에 초점이 있을 때 H 내 배 · T 교역 · B 보급 · U 업데이트를 사용할 수 있어요.</p><div class="settings-row"><strong>모바일 조작 위치</strong><button data-hand="left">왼손</button><button data-hand="right">오른손</button></div><div class="settings-row"><strong>PC 정보 영역</strong><button data-width="280">좁게</button><button data-width="315">기본</button><button data-width="420">넓게</button></div><label class="settings-row"><input id="letter-keys" type="checkbox"> WASD와 글자 단축키 사용</label><label class="settings-row"><input id="place-names" type="checkbox"> 지도 지명 표시</label><label class="settings-row"><input id="auto-supply" type="checkbox"> 항구 도착 시 자동 보급</label><div class="settings-row" id="auto-supply-goal"><label>보급 목표 <select id="auto-supply-mode"><option value="max">최대치</option><option value="days">목표 일수</option></select></label><label id="auto-supply-days-row">보급 일수 <input id="auto-supply-days" type="number" min="1" step="1" inputmode="numeric"></label><span id="auto-supply-feedback" role="status"></span></div><button class="service-button" id="reset-ux">화면 설정 초기화</button>');
+    api.onModal('조작·화면 설정','항해 환경','<p>PC는 방향키 또는 W 위 · S 아래 · A 왼쪽 · D 오른쪽으로 조종해요. Space는 정지·일시 정지예요.</p><p>지도에 초점이 있을 때 H 내 배 · T 교역 · B 보급 · U 업데이트를 사용할 수 있어요.</p><div class="settings-row"><strong>모바일 조작 위치</strong><button data-hand="left">왼손</button><button data-hand="right">오른손</button></div><div class="settings-row"><strong>PC 정보 영역</strong><button data-width="280">좁게</button><button data-width="315">기본</button><button data-width="420">넓게</button></div><button id="change-quick" class="service-button">하단 버튼 · 고정 / 상황별 선택</button><label class="settings-row"><input id="letter-keys" type="checkbox"> WASD와 글자 단축키 사용</label><label class="settings-row"><input id="place-names" type="checkbox"> 지도 지명 표시</label><label class="settings-row"><input id="auto-supply" type="checkbox"> 항구 도착 시 자동 보급</label><div class="settings-row" id="auto-supply-goal"><label>보급 목표 <select id="auto-supply-mode"><option value="max">최대치</option><option value="days">목표 일수</option></select></label><label id="auto-supply-days-row">보급 일수 <input id="auto-supply-days" type="number" min="1" step="1" inputmode="numeric"></label><span id="auto-supply-feedback" role="status"></span></div><button class="service-button" id="reset-ux">화면 설정 초기화</button>');
+    $('#change-quick').onclick=editQuick;
     const paint=()=>{modal.querySelectorAll('[data-hand]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hand===prefs.hand)));modal.querySelectorAll('[data-width]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.width)===prefs.width)));$('#letter-keys').checked=prefs.letters;$('#place-names').checked=prefs.placeNames;$('#auto-supply').checked=api.getState().autoSupply===true;};
     const update=()=>{storePrefs();applyPreferences();paint();};
     modal.querySelectorAll('[data-hand]').forEach(b=>b.onclick=()=>{prefs.hand=b.dataset.hand;update();});
@@ -263,7 +315,26 @@ export function createUX(api){
   function renderHUD(){
     const s=tools(),v=s.voyage,p=PORT_BY_ID[s.port],name=PORT_BY_ID[v?.target]?.name||'선택한 해역';
     const remaining=v?voyageEstimate(s,v,v.travelled):null;
-    $('#action-status').textContent=s.inland?.field?'육상 탐험 · 지도를 눌러 이동':p?`${p.name} 정박 · 교역 가능 · 보급 ${s.food.toFixed(1)}일분`:v?`${name} ${v.kind?'구조 이동':'항해'} · ${remaining.days.toFixed(1)}일 / 약 ${Math.ceil(remaining.seconds)}초 · 보급 ${s.food.toFixed(1)}일분`:`해상 · 보급 ${s.food.toFixed(1)}일분${s.food<=ship(s).reserve?' · 보급항을 확인하세요':''}`;
+    applyQuick();
+    const liveMode=api.controlMode?.()||s.controlMode;
+    renderHints(liveMode,!!s.inland?.field);
+    compactMode.dataset.mode=liveMode==='manual'?'auto':'manual';
+    compactMode.textContent=liveMode==='manual'?'자동 이동':'직접 조종';
+    compactMode.setAttribute('aria-label',compactMode.textContent+'으로 전환');
+    const visit=s.inland?.field,route=visit||v?null:getPlan()?.route,estimate=remaining||(route?voyageEstimate(s,route):null);
+    const net=estimate?s.food-estimate.food-((v||route)?.returnFood||0)-ship(s).reserve:0;
+    const reserve=estimate?(net< -1e-8?'보급 부족 '+(Math.ceil(-net*10)/10).toFixed(1)+'일':'보급 여유 '+(Math.max(0,Math.floor(net*10)/10)).toFixed(1)+'일'):'보급 '+s.food.toFixed(1)+'일';
+    const weather=$('#weather-value');
+    weather.textContent=visit?$('#field-bear').textContent||'육상 탐험':v?.kind?'구조 이동':reserve;
+    weather.classList.toggle('caution',!v?.kind&&net< -1e-8);
+    $('#weather-caption').textContent=visit?'상륙지 안내':estimate?'도착 시 예비분 제외':'현재 보급';
+    $('#action-status').title=weather.textContent;
+    compactSave.classList.toggle('save-warning',$('#save-status').classList.contains('save-warning'));
+    $('#action-status').textContent=s.inland?.field?'육상 탐험 · 지도를 눌러 이동':p?`${p.name} 정박 · 교역 가능 · 보급 ${s.food.toFixed(1)}일분`:v?`${name} ${v.kind?'구조 이동':'항해'} · ${remaining.days.toFixed(1)}일 / 약 ${Math.ceil(remaining.seconds)}초 · ${reserve}`:`해상 · 보급 ${s.food.toFixed(1)}일분${s.food<=ship(s).reserve?' · 보급항을 확인하세요':''}`;
+    if(mobile.matches){
+      const label=$('#action-status');
+      label.textContent=s.inland?.field?'육상 탐험':p?p.name+' 정박':v?name+' · '+(v.kind?'구조 중':reserve):'해상 · '+reserve;
+    }
     $('#action-context').textContent=s.inland?.field?'육상 지도':p?'교역·보급':'항구 찾기';
     $('#action-home').textContent=s.inland?.field?'내 위치':'내 배 위치';
     $('#update-new').hidden=!getAccount().uid||getAccount().seenVersion===RELEASE||read(storage,pendingKey(),null)===RELEASE;
@@ -293,8 +364,12 @@ export function createUX(api){
 
   function renderPortStory(p){
     const key=p?`${p.id}:${tools().visited.includes(p.id)}`:'';
-    if(lastStoryId===key)return;lastStoryId=key;story.hidden=!p;if(!p)return;
-    const h=NEW_PORT_HISTORY[p.id]||PORT_HISTORY[p.id];$('#port-story-content').innerHTML=`<p>${escape(h?.text||p.fact)}</p>${h?.eraNote?`<p>${escape(h.eraNote)}</p>`:''}${h?.sources?.length?`<ul>${h.sources.map(s=>`<li><a href="${escape(s.url)}" target="_blank" rel="noopener">${escape(s.label)}</a></li>`).join('')}</ul>`:''}<button type="button" id="port-favorite">즐겨찾기</button>${tools().visited.includes(p.id)?'<button type="button" id="port-share">항구 정보 공유</button>':''}`;
+    if(p){const summary=$('#port-description');summary.textContent=[p.country,GOODS[p.specialty]?.name&&'대표 상품 '+GOODS[p.specialty].name].filter(Boolean).join(' · ')||p.fact||'항구 정보';}
+    if(lastStoryId===key)return;
+    if(lastStoryId)storyOpen.set(lastStoryId,story.open);
+    story.open=storyOpen.get(key)===true;lastStoryId=key;story.hidden=!p;
+    if(!p){$('#port-story-content').replaceChildren();return;}
+    const h=NEW_PORT_HISTORY[p.id]||PORT_HISTORY[p.id];$('#port-story-content').innerHTML=`<p>${escape(h?.text||p.fact||p.name)}</p>${p.fact&&h?.text&&p.fact!==h.text?'<p>'+escape(p.fact)+'</p>':''}${h?.eraNote?`<p>${escape(h.eraNote)}</p>`:''}${h?.sources?.length?`<ul>${h.sources.map(s=>`<li><a href="${escape(s.url)}" target="_blank" rel="noopener">${escape(s.label)}</a></li>`).join('')}</ul>`:''}<button type="button" id="port-favorite">즐겨찾기</button>${tools().visited.includes(p.id)?'<button type="button" id="port-share">항구 정보 공유</button>':''}`;
     const star=$('#port-favorite');const paint=()=>star.textContent=tools().favorites.includes(p.id)?'★ 즐겨찾기 해제':'☆ 즐겨찾기';paint();
     star.onclick=()=>{const list=tools().favorites;if(list.includes(p.id))tools().favorites=list.filter(id=>id!==p.id);else if(list.length<20)list.push(p.id);else{api.onToast('즐겨찾기는 20곳까지예요.');return;}paint();api.onSave();};
     $('#port-share')?.addEventListener('click',()=>share(`항구 정보 · ${p.name} · ${p.sea}`,{kind:'port',ref:{portId:p.id}}));
@@ -308,22 +383,22 @@ export function createUX(api){
   function renderDraft(){
     if(!tradeDraft){draft.hidden=true;return;}
     const s=tools(),t=tradeDraft,p=tradingPort(s);if(!p||t.port!==p.id){tradeDraft=null;draft.hidden=true;return;}
-    const g=GOODS[t.id],owned=s.cargo[t.id],unit=t.mode==='buy'?price(p.id,t.id,s.day):sellPrice(p.id,t.id,s.day),max=t.mode==='buy'?maxBuyQuantity(s,t.id):(owned?.qty||0);
-    const target=getPlan()?Math.min(ship(s).supply,voyageEstimate(s,getPlan().route).food+ship(s).reserve):ship(s).supply;
+    const g=GOODS[t.id],owned=s.cargo[t.id],unit=t.mode==='buy'?price(p.id,t.id,s.day):sellPrice(p.id,t.id,s.day),max=tradeLimit(s,t.mode,t.id,Infinity,qty=>({total:qty*unit})).max;
+    const target=getPlan()?Math.min(ship(s).supply,voyageEstimate(s,getPlan().route).food+ship(s).reserve):Math.min(ship(s).supply,autoSupplyDays(s.autoSupplyTarget)||10);
     t.qty=Math.min(max,Math.max(1,Math.floor(t.qty)||1));const total=t.qty*unit,profit=owned?t.qty*(unit-owned.cost/owned.qty):0;
-    const heldFood=Math.max(0,target-s.food),reserve=supplyCost(s,heldFood),space=Math.max(0,Math.ceil(target*fleetCount(s)/2)-supplySpace(s));
+    const {cost:reserve,space}=tradeReserve(s,target);
     const fieldFocused=document.activeElement?.id==='inline-qty';draft.hidden=false;
-    draft.innerHTML=`<div class="trade-draft-head"><strong>${g.name} ${t.mode==='buy'?'구매':'판매'} · ${p.name}</strong><button id="inline-close">닫기</button></div><p>상자당 ${unit} D · 보유 ${owned?.qty||0}상자 · ${t.mode==='buy'?'구매':'판매'} 가능 ${max}상자</p><div class="quick-qty"><button data-step="-1">−</button><input id="inline-qty" aria-label="거래 수량" inputmode="numeric" pattern="[0-9]*" value="${t.qty}"><button data-step="1">+</button><button data-qty="1">1</button><button data-qty="5">5</button><button data-qty="10">10</button><button data-qty="${max}">최대</button></div>${t.mode==='buy'?`<button class="service-button" id="reserve-max">보급 여유를 남기고 최대 <small>보급비 ${reserve} D · 공간 ${space}칸 남김</small></button>`:''}<p id="inline-total">${fmt(total)} D · 거래 후 ${fmt(s.money+(t.mode==='buy'?-total:total))} D${t.mode==='sell'?` · ${profit<0?'예상 손실':'예상 이익'} ${fmt(Math.abs(profit))} D`:''}</p><p>거래 후 적재 ${usedSpace(s)+(t.mode==='buy'?t.qty:-t.qty)} / ${capacity(s)}칸</p><button class="primary-button" id="inline-confirm" ${!max||t.done?'disabled':''}>${t.mode==='buy'?'구매':'판매'} 확정</button><p id="inline-result" role="status">${escape(t.message||'')}</p>`;
+    draft.innerHTML=`<div class="trade-draft-head"><strong>${g.name} ${t.mode==='buy'?'구매':'판매'} · ${p.name}</strong><button id="inline-close">닫기</button></div><p>상자당 ${unit} D · 보유 ${owned?.qty||0}상자 · ${t.mode==='buy'?'구매':'판매'} 가능 ${max}상자</p><div class="quick-qty trade-options-34"><button data-step="-1">−</button><input id="inline-qty" aria-label="거래 수량" inputmode="numeric" pattern="[0-9]*" value="${t.qty}" ${!max?'disabled':''}><button data-step="1">+</button>${quantityPad(max,'qty')}</div>${t.mode==='buy'?`<button class="service-button" id="reserve-max">보급 여유를 남기고 최대 <small>보급비 ${reserve} D · 공간 ${space}칸 남김</small></button>`:''}<p id="inline-total">${fmt(total)} D · 거래 후 ${fmt(s.money+(t.mode==='buy'?-total:total))} D${t.mode==='sell'?` · ${profit<0?'예상 손실':'예상 이익'} ${fmt(Math.abs(profit))} D`:''}</p><p>거래 후 적재 ${usedSpace(s)+(t.mode==='buy'?t.qty:-t.qty)} / ${capacity(s)}칸</p><button class="primary-button" id="inline-confirm" ${!max||t.done?'disabled':''}>${t.mode==='buy'?'구매':'판매'} 확정</button><p id="inline-result" role="status">${escape(t.message||'')}</p>`;
     const input=$('#inline-qty');if(fieldFocused)input.focus({preventScroll:true});
     input.oninput=()=>{t.qty=Number(input.value);t.done=false;$('#inline-confirm').disabled=!Number.isInteger(t.qty)||t.qty<1||t.qty>max;const quantity=Math.min(max,Math.max(0,Math.floor(t.qty)||0));$('#inline-total').textContent=`${fmt(quantity*unit)} D · ${quantity}상자`;};
     const choose=q=>{t.qty=q;t.done=false;renderDraft();};
     draft.querySelectorAll('[data-qty]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.qty)));
-    draft.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>choose(t.qty+Number(b.dataset.step)));
-    $('#reserve-max')?.addEventListener('click',()=>{const q=maxBuyQuantity(s,t.id,target);if(q>0)choose(q);else api.onToast('보급 여유를 남기면 더 살 수 없어요.');});
+    draft.querySelectorAll('[data-step]').forEach(b=>{b.disabled=!max;b.onclick=()=>choose(Math.min(max,Math.max(1,t.qty+Number(b.dataset.step))));});
+    $('#reserve-max')?.addEventListener('click',()=>{const q=tradeLimit(s,t.mode,t.id,Infinity,qty=>({total:qty*unit}),target).max;if(q>0)choose(q);else api.onToast('보급 여유를 남기면 더 살 수 없어요.');});
     $('#inline-close').onclick=()=>{tradeDraft=null;draft.hidden=true;};
     $('#inline-confirm').onclick=()=>{
       if(t.done||tradingPort(s)?.id!==t.port||t.mode==='buy'&&getSelection()!==t.port)return;
-      const quantity=Number(input.value);if(!Number.isInteger(quantity)||quantity<1){api.onToast('수량은 1 이상의 정수로 입력하세요.');return;}
+      const quantity=Number(input.value);if(!Number.isInteger(quantity)||quantity<1||quantity>max){api.onToast('수량은 1 이상의 정수로 입력하세요.');return;}
       t.done=true;const r=(t.mode==='buy'?buy:sell)(s,t.id,quantity);
       if(!r.ok){t.done=false;api.onToast(r.error,'error');return;}
       t.message=`${g.name} ${r.qty}상자 ${t.mode==='buy'?'구매':'판매'} · ${fmt(r.total)} D`;s.log.unshift({day:s.day,text:t.message,type:'trade'});s.log=s.log.slice(0,50);api.onToast(t.message);api.onSave();renderDraft();
@@ -380,5 +455,5 @@ export function createUX(api){
     };return b;
   }
 
-  return {get placeNames(){return prefs.placeNames;},get letterKeys(){return prefs.letters;},isBlocking:()=>sheet.open,beforeDialog:api.onStop,loadPreferences,renderHUD,renderShip,renderPortStory,renderDraft,trade,openPort,closeSheet,patchNotes,confirmSea,migration,signal,card,share,settings:showSettings};
+  return {trail,applyQuick,navigate,get placeNames(){return prefs.placeNames;},get letterKeys(){return prefs.letters;},isBlocking:()=>sheet.open,beforeDialog:api.onStop,loadPreferences,renderHUD,renderShip,renderPortStory,renderDraft,trade,openPort,closeSheet,patchNotes,confirmSea,migration,signal,card,share,settings:showSettings};
 }

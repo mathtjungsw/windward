@@ -38,6 +38,11 @@ jobs:
           WINDWARD_OPERATIONS_TOKEN: ${{ steps.auth.outputs.access_token }}
           WINDWARD_OPERATIONS_ACCOUNT: ${{ vars.WINDWARD_OPERATIONS_ACCOUNT }}
         run: node tools/update-collection-operations.mjs ranking --project=windward-voyage --scheduled --apply
+      - name: Publish finished weekly projects and honours
+        env:
+          WINDWARD_OPERATIONS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          WINDWARD_OPERATIONS_ACCOUNT: ${{ vars.WINDWARD_OPERATIONS_ACCOUNT }}
+        run: node tools/update-collection-operations.mjs weekly --project=windward-voyage --scheduled --apply
       - name: Update usage totals and retention
         env:
           WINDWARD_OPERATIONS_TOKEN: ${{ steps.auth.outputs.access_token }}

@@ -1,9 +1,9 @@
-import {PORTS,PORT_BY_ID} from './data.js?v=2026.11.21-inland-discovery-hubs';
-import {distance,helmStep} from './engine.js?v=2026.11.21-inland-discovery-hubs';
-import {wrapPosition,mapDistance} from './world-wrap.js?v=2026.11.21-inland-discovery-hubs';
+import {PORTS,PORT_BY_ID} from './data.js?v=2026.12.13-voyage';
+import {distance,helmStep} from './engine.js?v=2026.12.13-voyage';
+import {wrapPosition,mapDistance} from './world-wrap.js?v=2026.12.13-voyage';
 
 export const SIGHT_NM=180,DISCOVERY_NM=80,INFO_PRICE=100,INFO_RANGE=600;
-import {activeOfficer} from './rumor-progress.js?v=2026.11.21-inland-discovery-hubs';
+import {activeOfficer} from './rumor-progress.js?v=2026.12.13-voyage';
 export const informationCost=s=>Math.ceil(INFO_PRICE*(1-(activeOfficer(s)?.infoDiscount||0)));
 export const START_PORTS=['lisbon','porto','seville'];
 export const worldId=value=>value==='real'?'real':'peace';
@@ -72,7 +72,7 @@ export class Exploration{
     }
     if(changed)this.revision++;return changed;
   }
-  travel(from,to){const n=Math.max(1,Math.ceil(distance(from,to)/60));for(let i=0;i<=n;i++){let dl=((to[0]-from[0]+540)%360)-180;this.reveal([((from[0]+dl*i/n+540)%360)-180,from[1]+(to[1]-from[1])*i/n]);}}
+  travel(from,to,radius=SIGHT_NM){const n=Math.max(1,Math.ceil(distance(from,to)/60));for(let i=0;i<=n;i++){let dl=((to[0]-from[0]+540)%360)-180;this.reveal([((from[0]+dl*i/n+540)%360)-180,from[1]+(to[1]-from[1])*i/n],radius);}}
   encode(){let s='';for(const b of this.bits)s+=String.fromCharCode(b);return btoa(s);}
   visibility(p,position){if(p[1]<-60||p[1]>80)return 0;return !this.frozen&&mapDistance(p,position)<=SIGHT_NM?2:this.seen(p)?1:0;}
   seed(s){this.frozen=!!s.explorationLockedUntilSailing||['rescue','transition'].includes(s.voyage?.kind);if(this.frozen)return;for(const id of s.visited){const p=PORT_BY_ID[id];if(p)this.reveal([p.lon,p.lat]);}this.reveal(s.position);}

@@ -1,24 +1,25 @@
-import {officerPortrait} from './officer-portrait.js?v=2026.11.21-inland-discovery-hubs';
-import {COASTS} from './coast-sketches.js?v=2026.11.21-inland-discovery-hubs';
-import {ALBUM_MILESTONES,HERITAGE_IDS,canReportAlbum,reportHeritage} from './album-rewards.js?v=2026.11.21-inland-discovery-hubs';
-import {TITLE_BY_ID,activeTitle} from './title-effects.js?v=2026.11.21-inland-discovery-hubs';
-import {discoveryStudy,discoveryCoordinates} from './discovery-study.js?v=2026.11.21-inland-discovery-hubs';
-import {HISTORICAL_SHIPS,turtleShipyard} from './historical-ships.js?v=2026.11.21-inland-discovery-hubs';
-import {historicalArt} from './historical-ship-art.js?v=2026.11.21-inland-discovery-hubs';
-import {vesselGunLimits} from './cannons.js?v=2026.11.21-inland-discovery-hubs';
-import {OFFICERS} from './rumor-catalog.js?v=2026.11.21-inland-discovery-hubs';
-import {gearOnShip,equippedGear} from './rumor-progress.js?v=2026.11.21-inland-discovery-hubs';
-import {RANK_DEFINITIONS,formatRankScore} from './rank-metrics.js?v=2026.11.21-inland-discovery-hubs';
-import {PORTS,PORT_BY_ID} from './data.js?v=2026.11.21-inland-discovery-hubs';
-import {SHIPS,ship,shipTier,fleetCount,fleetShips,fleetDisplayShips,fleetMaxHP,vesselSeaSpeed,syncFleet,fleetLimit,upgradeCost,additionalShipCost,vesselSpec,storedShips} from './ship-rules.js?v=2026.11.21-inland-discovery-hubs';
-import {mapDistance} from './world-wrap.js?v=2026.11.21-inland-discovery-hubs';
-import {capacity,usedSpace,upgradeShip,addShip,quoteShipSale,sellShip,shipResaleValue,historicalQuote,buildHistoricalShip,quoteShipStorage,storeShip,quoteShipRecall,recallShip} from './engine.js?v=2026.11.21-inland-discovery-hubs';
-import {DISCOVERIES,DISCOVERY_BY_ID,DISCOVERY_KINDS as KINDS} from './discoveries-catalog.js?v=2026.11.21-inland-discovery-hubs';
-import {ARCHIVE_CREDITS} from './discovery-credits.js?v=2026.11.21-inland-discovery-hubs';
-import {nearbyDiscoveries,discoveryEntry,discoveryStats,explorationAllowed} from './discoveries.js?v=2026.11.21-inland-discovery-hubs';
-import {shipArt,shipArtPath,collectionArt} from './art.js?v=2026.11.21-inland-discovery-hubs';
-import {lastSeenText} from './captain-time.js?v=2026.11.21-inland-discovery-hubs';
-import {nextShipEndsProtection} from './novice.js?v=2026.11.21-inland-discovery-hubs';
+import {vesselBill} from './careers34.js?v=2026.12.13-voyage';
+import {officerPortrait} from './officer-portrait.js?v=2026.12.13-voyage';
+import {COASTS} from './coast-sketches.js?v=2026.12.13-voyage';
+import {ALBUM_MILESTONES,HERITAGE_IDS,canReportAlbum,reportHeritage} from './album-rewards.js?v=2026.12.13-voyage';
+import {TITLE_BY_ID,activeTitle} from './title-effects.js?v=2026.12.13-voyage';
+import {discoveryStudy,discoveryCoordinates} from './discovery-study.js?v=2026.12.13-voyage';
+import {HISTORICAL_SHIPS,turtleShipyard} from './historical-ships.js?v=2026.12.13-voyage';
+import {historicalArt} from './historical-ship-art.js?v=2026.12.13-voyage';
+import {vesselGunLimits} from './cannons.js?v=2026.12.13-voyage';
+import {OFFICERS} from './rumor-catalog.js?v=2026.12.13-voyage';
+import {gearOnShip,equippedGear} from './rumor-progress.js?v=2026.12.13-voyage';
+import {RANK_DEFINITIONS,formatRankScore} from './rank-metrics.js?v=2026.12.13-voyage';
+import {PORTS,PORT_BY_ID} from './data.js?v=2026.12.13-voyage';
+import {SHIPS,ship,shipTier,fleetCount,fleetShips,fleetDisplayShips,fleetMaxHP,vesselSeaSpeed,syncFleet,fleetLimit,upgradeCost,additionalShipCost,vesselSpec,storedShips} from './ship-rules.js?v=2026.12.13-voyage';
+import {mapDistance} from './world-wrap.js?v=2026.12.13-voyage';
+import {capacity,usedSpace,upgradeShip,addShip,quoteShipSale,sellShip,shipResaleValue,historicalQuote,buildHistoricalShip,quoteShipStorage,storeShip,quoteShipRecall,recallShip} from './engine.js?v=2026.12.13-voyage';
+import {DISCOVERIES,DISCOVERY_BY_ID,DISCOVERY_KINDS as KINDS} from './discoveries-catalog.js?v=2026.12.13-voyage';
+import {ARCHIVE_CREDITS} from './discovery-credits.js?v=2026.12.13-voyage';
+import {nearbyDiscoveries,discoveryEntry,discoveryStats,explorationAllowed} from './discoveries.js?v=2026.12.13-voyage';
+import {shipArt,shipArtPath,collectionArt} from './art.js?v=2026.12.13-voyage';
+import {lastSeenText} from './captain-time.js?v=2026.12.13-voyage';
+import {nextShipEndsProtection} from './novice.js?v=2026.12.13-voyage';
 const $=s=>document.querySelector(s),fmt=n=>Number(n||0).toLocaleString('ko-KR');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function createExpansion(api){
@@ -99,7 +100,7 @@ export function createExpansion(api){
  }
  function showFleet(){
   const s=get(),rows=fleetDisplayShips(s),spec=ship(s),slow=rows.find(p=>vesselSeaSpeed(s,p)===spec.speed),trade=equippedGear(s,'trade'),explore=equippedGear(s,'explore');
-  api.onModal('내 배와 동행 선단','최대 5척 · 가장 느린 배의 속도로 함께 항해',`<p class="help-tip">선단 속도 ${fmt(spec.speed)}해리/일 · 속도 제한: ${esc(vesselSpec(slow).name)} · 보급 한도 ${spec.supply}일 · 적재 ${usedSpace(s)}/${capacity(s)}칸</p><p class="fleet-trade-gear">교역 ${trade.length}/3 · ${esc(trade.map(item=>item.name).join(' · ')||'없음')}</p><div class="ship-growth-grid">${rows.map((p,i)=>{const gear=gearOnShip(s,p.id);return `<article class="growth-step"><img ${p.kind?'class="historical-photo"':''} src="${p.kind?historicalArt(p.kind):shipArtPath(p.tier)}" alt="${esc(vesselSpec(p).name)}" loading="lazy"><h3>${i?'동행선 '+i:'⚑ 기함'} · ${esc(vesselSpec(p).name)}</h3><p>${p.tier+1}단계 · ${fmt(vesselSeaSpeed(s,p))}해리/일</p><p class="vessel-gear">장착 장비 · ${gear?esc(gear.name+' · '+gear.effect):'없음'}</p><button data-upgrade-vessel="${p.id}" ${!s.port||p.tier===19?'disabled':''}>이 배 개량 · ${fmt(SHIPS[p.tier].upgrade)} D</button><button data-flagship="${p.id}" ${!s.port?'disabled':''}>기함 지정</button><button data-sell-vessel="${p.id}" ${!s.port||rows.length<2?'disabled':''}>매각 · ${fmt(shipResaleValue(p))} D</button></article>`;}).join('')}</div><div class="dialog-actions"><button id="fleet-shipyard">역사 선박 조선소</button><button id="fleet-store">배 맡기기</button><button id="fleet-stored">항구에 맡긴 배 · ${storedShips(s).length}척</button><button id="fleet-items">아이템 가방</button><button id="fleet-titles">칭호</button><button id="detail-add" ${!s.port||additionalShipCost(s)===null?'disabled':''}>배 추가 · ${fmt(additionalShipCost(s))} D</button><button id="fleet-growth">전체 20단계 보기</button><button id="fleet-all-upgrade" ${!s.port||!rows.every(p=>p.tier===rows[0].tier)||rows[0].tier===19?'disabled':''}>같은 단계 선단 일괄 개량 · ${fmt(upgradeCost(s))} D</button></div><p>기함을 조종하면 나머지는 지나온 길을 따라 한 줄로 이동해요. 배를 맡기면 새 배를 편입할 자리가 생겨요. 항해 선단에는 최소 한 척을 남겨야 해요.</p>`,'wide');
+  api.onModal('내 배와 동행 선단','최대 5척 · 가장 느린 배의 속도로 함께 항해',`<p class="help-tip">선단 속도 ${fmt(spec.speed)}해리/일 · 속도 제한: ${esc(vesselSpec(slow).name)} · 보급 한도 ${spec.supply}일 · 적재 ${usedSpace(s)}/${capacity(s)}칸</p><p class="fleet-trade-gear">교역 ${trade.length}/3 · ${esc(trade.map(item=>item.name).join(' · ')||'없음')}</p><div class="ship-growth-grid">${rows.map((p,i)=>{const gear=gearOnShip(s,p.id);return `<article class="growth-step"><img ${p.kind?'class="historical-photo"':''} src="${p.kind?historicalArt(p.kind):shipArtPath(p.tier)}" alt="${esc(vesselSpec(p).name)}" loading="lazy"><h3>${i?'동행선 '+i:'⚑ 기함'} · ${esc(vesselSpec(p).name)}</h3><p>${p.tier+1}단계 · ${fmt(vesselSeaSpeed(s,p))}해리/일</p><p class="vessel-gear">장착 장비 · ${gear?esc(gear.name+' · '+gear.effect):'없음'}</p><button data-upgrade-vessel="${p.id}" ${!s.port||p.tier===19?'disabled':''}>이 배 개량 · ${fmt(vesselBill(s,SHIPS[p.tier].upgrade))} D</button><button data-flagship="${p.id}" ${!s.port?'disabled':''}>기함 지정</button><button data-sell-vessel="${p.id}" ${!s.port||rows.length<2?'disabled':''}>매각 · ${fmt(shipResaleValue(p))} D</button></article>`;}).join('')}</div><div class="dialog-actions"><button id="fleet-shipyard">역사 선박 조선소</button><button id="fleet-store">배 맡기기</button><button id="fleet-stored">항구에 맡긴 배 · ${storedShips(s).length}척</button><button id="fleet-items">아이템 가방</button><button id="fleet-titles">칭호</button><button id="detail-add" ${!s.port||additionalShipCost(s)===null?'disabled':''}>배 추가 · ${fmt(additionalShipCost(s))} D</button><button id="fleet-growth">전체 20단계 보기</button><button id="fleet-all-upgrade" ${!s.port||!rows.every(p=>p.tier===rows[0].tier)||rows[0].tier===19?'disabled':''}>같은 단계 선단 일괄 개량 · ${fmt(upgradeCost(s))} D</button></div><p>기함을 조종하면 나머지는 지나온 길을 따라 한 줄로 이동해요. 배를 맡기면 새 배를 편입할 자리가 생겨요. 항해 선단에는 최소 한 척을 남겨야 해요.</p>`,'wide');
   $('#fleet-titles').onclick=()=>api.onTitles?.();
   $('#fleet-shipyard').onclick=showShipyard;
   $('#fleet-stored').onclick=showStoredShips;
@@ -131,7 +132,7 @@ export function createExpansion(api){
   document.querySelectorAll('[data-store-vessel]').forEach(b=>b.onclick=()=>confirmStorage(b.dataset.storeVessel,false));
   $('#fleet-items').onclick=()=>api.onItems?.();
   document.querySelectorAll('[data-sell-vessel]').forEach(b=>b.onclick=()=>confirmSale(b.dataset.sellVessel));
-  $('#detail-add').onclick=()=>confirmShip('add');$('#fleet-growth').onclick=()=>showShip('growth');$('#fleet-all-upgrade').onclick=()=>confirmShip('upgrade');document.querySelectorAll('[data-flagship]').forEach(b=>b.onclick=()=>{syncFleet(s,rows,b.dataset.flagship);tierKey='';api.onChanged();showFleet();});document.querySelectorAll('[data-upgrade-vessel]').forEach(b=>b.onclick=()=>{const id=b.dataset.upgradeVessel,p=rows.find(p=>p.id===id);api.onModal('이 배를 개량할까요?','선박 개량',`<p>${esc(SHIPS[p.tier].name)} → ${esc(SHIPS[p.tier+1].name)} · ${fmt(SHIPS[p.tier].upgrade)} D</p><button id="upgrade-one">개량 확인</button>`,'small');$('#upgrade-one').onclick=async()=>{if(busy)return;busy=true;try{const r=await api.onShipAction(game=>upgradeShip(game,id));if(r){tierKey='';showFleet();}}finally{busy=false;}};});
+  $('#detail-add').onclick=()=>confirmShip('add');$('#fleet-growth').onclick=()=>showShip('growth');$('#fleet-all-upgrade').onclick=()=>confirmShip('upgrade');document.querySelectorAll('[data-flagship]').forEach(b=>b.onclick=()=>{syncFleet(s,rows,b.dataset.flagship);tierKey='';api.onChanged();showFleet();});document.querySelectorAll('[data-upgrade-vessel]').forEach(b=>b.onclick=()=>{const id=b.dataset.upgradeVessel,p=rows.find(p=>p.id===id);api.onModal('이 배를 개량할까요?','선박 개량',`<p>${esc(SHIPS[p.tier].name)} → ${esc(SHIPS[p.tier+1].name)} · ${fmt(vesselBill(s,SHIPS[p.tier].upgrade))} D</p><button id="upgrade-one">개량 확인</button>`,'small');$('#upgrade-one').onclick=async()=>{if(busy)return;busy=true;try{const r=await api.onShipAction(game=>upgradeShip(game,id));if(r){tierKey='';showFleet();}}finally{busy=false;}};});
  }
  function showStoreList(returnTo){
   const game=get(),port=PORT_BY_ID[game.port],rows=fleetDisplayShips(game);
@@ -290,13 +291,13 @@ export function createExpansion(api){
    return;
   }
   const s=get(),stats=discoveryStats(s),items=DISCOVERIES.filter(d=>(albumKind==='all'||d.kind===albumKind)&&(albumOwned==='all'||(albumOwned==='found')===!!s.discoveries?.[d.id]));
-  api.onModal('발견 수집 도감',`수집 ${stats.foundCount}/${DISCOVERIES.length} · 명성 ${fmt(stats.fame)}`,`<div class="dialog-actions"><button id="album-quiz" class="primary-button">오늘의 도감 퀴즈</button><button id="album-rewards">수집 보상</button>${api.onCoastBook?'<button id="album-coast-book">해안선 스케치 '+Object.keys(get().coastBook?.found||{}).length+'/'+COASTS.length+'</button>':''}</div><nav class="expansion-tabs">${[['all','전체'],...Object.entries(KINDS)].map(([id,name])=>`<button data-kind="${id}" aria-pressed="${albumKind===id}">${name}</button>`).join('')}</nav><label class="album-filter">표시 <select id="album-owned"><option value="all">전체</option><option value="found">수집한 기록</option><option value="missing">미발견</option></select></label><div class="collection-grid">${items.map(d=>{const got=!!s.discoveries?.[d.id];return `<button class="collection-card ${got?'collected':'uncollected'}" data-collection="${d.id}" ${got?'':'disabled'}><img src="${got?collectionArt(d.id):'assets/discoveries/unknown.svg'}" alt="${got?esc(d.name):'아직 발견하지 못한 '+KINDS[d.kind]}" loading="lazy" width="240" height="180"><strong>${got?esc(d.name):'미발견 · '+KINDS[d.kind]}</strong><span>난도 ${d.tier} · 명성 ${fmt(d.fame)}</span></button>`;}).join('')}</div><p class="modal-meta">해상은 항해 중 흔적과 주점 소문으로, 내륙은 상륙한 뒤 육상 탐험으로 찾아보세요. 같은 발견은 한 번만 명성을 얻어요.</p>`,'wide');
+  api.onModal('발견 수집 도감',`수집 ${stats.foundCount}/${DISCOVERIES.length} · 명성 ${fmt(stats.fame)}`,`<div class="dialog-actions"><button id="album-quiz" class="primary-button">오늘의 도감 퀴즈</button><button id="album-rewards">수집 보상</button>${api.onCoastBook?'<button id="album-coast-book">해안선 스케치 '+Object.keys(get().coastBook?.found||{}).length+'/'+COASTS.length+'</button>':''}</div><nav class="expansion-tabs">${[['all','전체'],...Object.entries(KINDS)].map(([id,name])=>`<button data-kind="${id}" aria-pressed="${albumKind===id}">${name}</button>`).join('')}</nav><label class="album-filter">표시 <select id="album-owned"><option value="all">전체</option><option value="found">수집한 기록</option><option value="missing">미발견</option></select></label><div class="collection-grid">${items.map(d=>{const got=!!s.discoveries?.[d.id];return `<button class="collection-card ${got?'collected':'uncollected'}" data-collection="${d.id}" ${got?'':'aria-label="미발견 단서 보기"'}><img src="${got?collectionArt(d.id):'assets/discoveries/unknown.svg'}" alt="${got?esc(d.name):'아직 발견하지 못한 '+KINDS[d.kind]}" loading="lazy" width="240" height="180"><strong>${got?esc(d.name):'미발견 · '+KINDS[d.kind]}</strong><span>난도 ${d.tier} · 명성 ${fmt(d.fame)}</span></button>`;}).join('')}</div><p class="modal-meta">해상은 항해 중 흔적과 주점 소문으로, 내륙은 상륙한 뒤 육상 탐험으로 찾아보세요. 같은 발견은 한 번만 명성을 얻어요.</p>`,'wide');
   $('#album-rewards').onclick=showMilestones;
   $('#album-coast-book')?.addEventListener('click',api.onCoastBook);
   $('#album-quiz').onclick=()=>api.onQuiz?.();
   $('#album-owned').value=albumOwned;$('#album-owned').onchange=e=>{albumOwned=e.target.value;albumScroll=0;showAlbum();};
   document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{albumKind=b.dataset.kind;albumScroll=0;showAlbum();});
-  document.querySelectorAll('[data-collection]').forEach(b=>b.onclick=()=>{albumScroll=$('#modal-content').scrollTop;showAlbum(b.dataset.collection);});$('#modal-content').scrollTop=albumScroll;
+  document.querySelectorAll('[data-collection]').forEach(b=>b.onclick=()=>{albumScroll=$('#modal-content').scrollTop;if(s.discoveries?.[b.dataset.collection])showAlbum(b.dataset.collection);else document.dispatchEvent(new CustomEvent('voyages34-open',{detail:{clue:b.dataset.collection}}));});$('#modal-content').scrollTop=albumScroll;
  }
  function summaryRow(p,online){return `<strong>${esc(p.name)}</strong><span>${online?'● 접속 중':'○ 오프라인'}</span><small>방문 ${p.visited??'—'}곳 · ${p.statsVersion===3?'지도 '+formatRankScore(p,'explorationScore')+' · 명성 '+fmt(p.fame):'새 정보 업데이트 대기'}</small><small>${esc(lastSeenText(p.lastSeenAt,online))}</small>`;}
  async function showCaptains(tab=rosterTab,reset=false){
@@ -316,6 +317,7 @@ export function createExpansion(api){
   try{if(token!==api.getFleet().uid){const full=await api.getRankings().captain(token);if(full)p=full;}else if(token===api.getFleet().uid){const full=await api.getRankings().captain(token);p={...p,...(full||{}),...api.getStats()};}}catch{}
   if(generation!==detailGeneration||!$('#captain-detail-status'))return;
   const modern=p.statsVersion===3;$('#modal-content').innerHTML=`<p>${online?'접속 중':'오프라인'}</p>${TITLE_BY_ID[p.titleId]?'<p>칭호 · '+esc(TITLE_BY_ID[p.titleId].name)+'</p>':''}<p>${esc(lastSeenText(p.lastSeenAt,online))}</p>${modern?`<img class="captain-ship" src="${shipArtPath(p.shipTier)}" alt="선박"><p>${p.shipTier+1}/20단계 · ${p.fleetCount}척${p.earnedFlag?' · ◆ 항해 깃발':''}</p>`:''}<dl class="vessel-stats"><dt>방문 도시</dt><dd>${p.visited??'—'}곳</dd><dt>지도 탐험</dt><dd>${modern?formatRankScore(p,'explorationScore')+' · '+fmt(p.explorationScore)+'점':'업데이트 대기'}</dd><dt>해상·육상 탐험 면적</dt><dd>${modern?fmt(p.explorationArea)+' km²':'업데이트 대기'}</dd><dt>발견 수</dt><dd>${modern?p.foundCount+'/'+DISCOVERIES.length:'업데이트 대기'}</dd><dt>발견 명성</dt><dd>${modern?fmt(p.fame):'업데이트 대기'}</dd></dl><h3>탐험·교역·성장·전투 기록</h3><dl class="vessel-stats">${RANK_DEFINITIONS.filter(m=>['tradedGoodCount','bestTradeProfit','islandPorts','fleetGrowth','ownedPortCount','pirateKills','fleetDefeats','duelWins'].includes(m.id)).map(m=>`<dt>${m.label}</dt><dd>${p.rankProgressVersion===1||m.id==='ownedPortCount'?formatRankScore(p,m.id):'집계 대기'}</dd>`).join('')}</dl><p class="modal-meta">해적 처치·격파·결투·거래 종류·최고 단일 이익은 이번 업데이트부터 기록합니다. 도감·섬 방문·선단 단계는 기존 저장을 이어 사용해요.</p><div class="dialog-actions"><button id="captain-collections">발견 도감</button><button id="captain-officers">부선장</button><button id="captain-back" class="service-button">선장 목록으로</button></div>`;$('#captain-back').onclick=()=>showCaptains();
+  const museum=document.createElement('button');museum.textContent='개인 박물관';museum.onclick=()=>document.dispatchEvent(new CustomEvent('voyages34-open',{detail:{museum:token,name:p.name}}));$('#captain-collections').before(museum);
   $('#captain-collections').onclick=()=>showPublicCollection(p,online,'discoveries');
   $('#captain-officers').onclick=()=>showPublicCollection(p,online,'officers');
   const block=api.onMailBlock?.(token,p.name);if(block)$('#captain-back').before(block);

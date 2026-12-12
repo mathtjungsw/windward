@@ -1,8 +1,8 @@
-import {OFFICERS} from './rumor-catalog.js?v=2026.11.21-inland-discovery-hubs';
-import {RUMOR_BY_ID} from './discoveries-catalog.js?v=2026.11.21-inland-discovery-hubs';
-import {PORT_BY_ID} from './data.js?v=2026.11.21-inland-discovery-hubs';
-import {eraAvailable} from './era-cycle.js?v=2026.11.21-inland-discovery-hubs';
-import {canHearTavernRumor} from './rumor-progress.js?v=2026.11.21-inland-discovery-hubs';
+import {OFFICERS} from './rumor-catalog.js?v=2026.12.13-voyage';
+import {RUMOR_BY_ID} from './discoveries-catalog.js?v=2026.12.13-voyage';
+import {PORT_BY_ID} from './data.js?v=2026.12.13-voyage';
+import {eraAvailable} from './era-cycle.js?v=2026.12.13-voyage';
+import {canHearTavernRumor} from './rumor-progress.js?v=2026.12.13-voyage';
 
 export function harborOfficerRole(id){
  const entry=OFFICERS.find(row=>row.id===id);

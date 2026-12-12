@@ -1,0 +1,110 @@
+/* Navigation, field movement, market and list hierarchy */
+:root { --chart-ink:#204f56; --chart-action:#185f67; --chart-paper:#fffdf4; --chart-note:#865013; }
+button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #187384;outline-offset:2px;box-shadow:0 0 0 4px #fff9e6}
+#modal button,#quick-sheet button,.field-actions button,#voyage-details,.quantity-step button,#guide-detail {color:var(--chart-ink);background:#fdfbf1;border:1px solid #a9bdaf;border-radius:6px;font-weight:600;overflow-wrap:anywhere}
+#modal button.primary-button,#quick-sheet button.primary-button,#modal button[aria-pressed=true],#quick-sheet button[aria-pressed=true],.field-actions #field-town,.field-actions #field-inspect,#quick-bar button:is([data-shortcut=trade],[data-shortcut=townTrade],[data-shortcut=board],[data-shortcut=resume]){background:var(--chart-action);border-color:#124e55;color:#fff}
+#modal button[aria-pressed=true],#quick-sheet button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #efe4bf}
+#modal button:disabled,#quick-sheet button:disabled,#quick-bar button:disabled{background:#e9ebdf;color:#51605a;border-color:#ccd2c6;opacity:1;cursor:not-allowed}
+#modal button:is(.danger,[data-sell-ship],[data-delete],[data-dismiss-officer]):not(:disabled),#quick-bar button[data-shortcut=stop],#field-route-stop{color:#822d21;background:#fff2e8;border:1px solid #ba7961}
+#modal button[aria-busy=true]{cursor:progress;min-inline-size:6em}
+#modal .rare-card,.equipment-comparison{background:#fbf6e5;border:1px solid #c7a45e;border-radius:7px;padding:.7rem;margin:.5rem 0}
+#modal .equipment-comparison strong,#modal .equipment-comparison b{color:#61471b}
+#modal .equipment-comparison p{margin:.35rem 0;font-size:.88rem;line-height:1.6}
+#modal .equipment-comparison .higher{color:#146045}
+#modal .equipment-comparison .lower,#weather-value.caution,.save-warning{color:#9a4112}
+#modal .equipment-comparison small{display:block;margin:.25rem 0;color:#555942}
+#save-status{cursor:pointer}
+.publication-status>div{display:grid;grid-template-columns:1fr auto;gap:3px;padding:10px 0;border-bottom:1px solid #d6dbc8}
+.publication-status small{grid-column:1/-1;color:#4e655f}
+.resolved-list{border-top:1px solid #d9d5be;margin-block:.5rem;padding-top:.25rem}
+.resolved-list>summary{color:#265d4c;font-weight:700;cursor:pointer;min-height:44px;line-height:44px}
+.resolved-list>summary:before{content:'✓ ';font-weight:700}
+#guide-detail{margin-block:.25rem;font-size:.84rem;padding:5px 8px}
+#port-description{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#port-story-content{overflow-wrap:anywhere}
+#toast-container,#toast-container .toast{pointer-events:none;overflow-wrap:anywhere}
+.chart .map-legend{display:flex;align-items:center;flex-wrap:wrap;width:fit-content;max-width:calc(100% - 24px);padding:4px 7px;gap:4px 10px;background:#fffdf3e6;border-radius:4px;box-shadow:0 1px 3px #143f4721;color:#234c53;font-weight:600}
+.chart .map-legend:after{background:transparent;color:#335960;padding:0}
+@media(max-width:850px){.chart .map-legend{bottom:7px;left:8px;max-width:calc(100% - 16px);font-size:9px;gap:3px 8px}.chart .map-legend i{margin-right:4px}}
+@media(max-width:350px){.chart .map-legend:after{display:none}}
+#toast-container .toast{width:fit-content;max-width:min(92vw,30rem);height:auto;min-height:0;line-height:1.55}
+.cargo-selector{max-width:100%;min-width:0}
+.cargo-selector label{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cargo-selector .quantity-step{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:6px;margin:.5rem 0}
+.cargo-selector .quantity-step>*{min-width:0;width:100%;box-sizing:border-box;min-height:46px;font-size:1.05rem;text-align:center}
+.cargo-selector .quantity-step #market-qty{width:100%;margin:0;max-width:none;appearance:textfield}
+.cargo-selector .trade-quantity-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:5px;margin:0}
+.cargo-selector .trade-quantity-options button,#modal .cargo-selector .trade-quantity-options button{margin:0;padding:5px 4px;font-size:.85rem;min-height:44px}
+.cargo-selector #market-confirm{width:100%;min-height:46px}
+.reserve-tools{display:flex;align-items:center;gap:.25rem .7rem;flex-wrap:wrap;margin:.5rem 0}
+#modal .reserve-tools label,#trade-draft .reserve-tools label{margin:0;font-size:.84rem;min-height:40px;display:flex;align-items:center;gap:5px}
+#modal #qty-days,#trade-draft #qty-days{width:4rem;padding:6px;margin:0;min-height:40px}
+#modal #qty-protect,#trade-draft #qty-protect{width:18px;height:18px;min-height:18px;margin:0;accent-color:#18636b}
+.cargo-selector #market-quote{font-variant-numeric:tabular-nums}
+.cargo-selector .trade-after{background:#e9f1e6;color:#224f44;padding:.5rem .65rem;line-height:1.6;margin:.4rem 0;font-size:.85rem;border-radius:5px}
+#compact-mode,#compact-save{display:none}
+#voyage-details{min-height:36px;padding:5px 9px;font-size:13px}
+#field-controls:not(.show-details) :is(#field-area,#field-stat,#field-transfer,#field-vehicle),#field-controls:not(.show-details) .field-details:has(#field-route-status:not([hidden])) #field-bear{display:none}
+#field-controls:not(.show-details):not([hidden]){display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:5px 7px;width:fit-content;max-width:calc(100% - 20px)}
+#field-controls:not(.show-details) .field-actions{margin:0;gap:5px}
+#field-controls.show-details{max-height:65%;overflow-y:auto}
+#field-details-toggle[aria-expanded=true]{background:#e3ecdf}
+@media(min-width:851px){
+ .game-layout>.chart>.minimap-card{right:calc(var(--tools-width,46px) + 26px);max-height:calc(100% - 96px);overflow-y:auto}
+ .game-layout>.chart>.minimap-card[data-atlas-mode=flat]:not(.is-collapsed){width:min(290px,40%)}
+ .game-layout>.chart .map-controls{right:12px}
+ .game-layout>.chart .sailing-banner{max-width:min(calc(100% - 36px),395px)}
+ .chart:has(>.minimap-card:not(.is-collapsed)) #field-controls{left:12px;transform:none;max-width:calc(100% - 320px)}
+ .weather{max-width:18rem}
+ .weather strong,.weather small{overflow-wrap:anywhere}
+}
+@media(max-width:850px){
+ .game-layout>.chart{height:clamp(250px,min(75dvh,100dvh - 207px - env(safe-area-inset-bottom,0px)),80dvh);min-height:0}
+ .game-layout>.chart.direct-control{height:clamp(195px,100dvh - 388px - env(safe-area-inset-bottom,0px),68dvh)}
+ .topbar #save-status.save-warning{display:none}
+ #action-strip{padding:2px 7px;gap:4px}
+ #action-strip #action-status{font-size:11px;min-width:0;overflow-wrap:anywhere;line-height:1.25}
+ #action-strip #compact-mode,#action-strip #compact-save,#action-strip #action-home,#action-strip #ship-view-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:2px 5px;font-size:11px}
+ #action-strip #compact-save.save-warning{background:#fff1df;color:#8d341e;border-color:#ab5027}
+ #field-controls .field-actions button,#quick-sheet button:not(.trade-btn),#modal button,#guide-detail{min-height:44px;min-width:44px}
+ #field-controls:not(.show-details) .field-details{font-size:12px}
+ #field-controls:not(.show-details) .field-actions button{font-size:12px;padding:3px 6px}
+ #chart-sailing-actions{bottom:35px;width:min(410px,calc(100% - 16px))}
+ #chart-sailing-actions #sailing-banner:not(.hidden){display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:1px 7px;padding:6px 8px}
+ #sailing-banner .sail-head,#sailing-banner .sail-bottom{display:contents}
+ #sailing-banner .sail-head>span{grid-column:1;grid-row:1;min-width:0;font-size:13px}
+ #sail-title{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;display:block;min-width:0}
+ #sailing-banner :is(#sail-percent,.sail-head svg,.speed-controls>span){display:none}
+ #sailing-banner #sail-remaining{grid-column:1;grid-row:2;font-size:11px}
+ #sailing-banner .voyage-progress{grid-column:1;grid-row:3;margin:2px 0 0;height:3px}
+ #sailing-banner #voyage-details{grid-column:2;grid-row:1/4}
+ #sailing-banner .speed-controls{grid-column:3;grid-row:1/4}
+ #sailing-banner #pause-btn,#voyage-details{min-width:44px;min-height:44px}
+ body:has(#quick-bar.contextual [data-shortcut=stop]) :is(#field-route-stop,#sailing-banner .speed-controls),
+ body:has(#quick-bar.contextual [data-shortcut=resume]) #sailing-banner .speed-controls,
+ body:has(#quick-bar.contextual [data-shortcut=return]) #field-return,
+ body:has(#quick-bar.contextual [data-shortcut=board]) #field-ship{display:none}
+ #toast-container{top:max(12px,env(safe-area-inset-top,0px));bottom:auto}
+ #quick-sheet #quick-content{overscroll-behavior:contain}
+}
+@media(max-width:850px) and (orientation:landscape){
+ .game-layout>.chart,.game-layout>.chart.direct-control{height:60dvh;min-height:172px}
+ #field-controls.show-details{max-height:86%}
+}
+@media(max-width:355px){
+ #action-strip{padding-inline:3px;gap:2px}
+ #action-strip #action-status{font-size:10px}
+ #action-strip #ship-view-btn{display:none}
+ .statusbar .status-item strong{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.captain-trail{display:none}}
+.guide-actions:not([hidden]){display:flex;gap:5px;align-items:center;margin:.2rem 0 .5rem;flex-wrap:wrap}
+.guide-actions>small{flex:1 1 100%;line-height:1.55;color:#325a55}
+.guide-actions button{font-size:.8rem;padding:5px 8px;border:1px solid #a9bead;background:#fffdf4;border-radius:5px;color:#24565d}
+#mode-hint[hidden],#field-controls .field-actions[hidden],#guild-view [hidden],#inland-content [hidden],.guide-actions[hidden]{display:none}
+#modal .effect-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:3px 8px;align-items:baseline;padding:5px 0;border-bottom:1px solid #e1dcc7;font-variant-numeric:tabular-nums}
+#modal .effect-row small{grid-column:1/-1}
+.replace-choice{width:100%}
+#modal .all-effects summary{cursor:pointer;padding:.5rem 0}
+@media(min-width:851px){#modal .all-effects:not([open])>p.effect-row{display:grid}#modal .all-effects::details-content{content-visibility:visible}#modal .all-effects summary{display:none}}
+@media(max-width:850px){.guide-actions button{min-height:44px;min-width:44px}#modal .effect-row{font-size:.78rem}}

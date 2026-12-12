@@ -1,12 +1,12 @@
-import {titleEffect} from './title-effects.js?v=2026.11.21-inland-discovery-hubs';
-import {blessingBonus} from './blessings.js?v=2026.11.21-inland-discovery-hubs';
-import {shipyardReport} from './historical-ships.js?v=2026.11.21-inland-discovery-hubs';
-import {DISCOVERIES,DISCOVERY_BY_ID} from './discoveries-catalog.js?v=2026.11.21-inland-discovery-hubs';
-import {PIRATE_ZONES} from './pirate-catalog.js?v=2026.11.21-inland-discovery-hubs';
-import {mapDistance} from './world-wrap.js?v=2026.11.21-inland-discovery-hubs';
-import {PORT_BY_ID,GOODS} from './data.js?v=2026.11.21-inland-discovery-hubs';
+import {titleEffect} from './title-effects.js?v=2026.12.13-voyage';
+import {blessingBonus} from './blessings.js?v=2026.12.13-voyage';
+import {shipyardReport} from './historical-ships.js?v=2026.12.13-voyage';
+import {DISCOVERIES,DISCOVERY_BY_ID} from './discoveries-catalog.js?v=2026.12.13-voyage';
+import {PIRATE_ZONES} from './pirate-catalog.js?v=2026.12.13-voyage';
+import {mapDistance} from './world-wrap.js?v=2026.12.13-voyage';
+import {PORT_BY_ID,GOODS} from './data.js?v=2026.12.13-voyage';
 
-import {activeOfficer,couponAmount,consumeCoupon,addOfficerExperience} from './rumor-progress.js?v=2026.11.21-inland-discovery-hubs';
+import {activeOfficer,couponAmount,consumeCoupon,addOfficerExperience} from './rumor-progress.js?v=2026.12.13-voyage';
 
 const HOUR=3600000;
 export const GUILD_TYPES=[

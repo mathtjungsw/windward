@@ -1,8 +1,8 @@
-import {tradeEvent} from './market-events.js?v=2026.11.21-inland-discovery-hubs';
-import {PORT_BY_ID,GOODS,eraMarketBoost} from './data.js?v=2026.11.21-inland-discovery-hubs';
-import {eraAt} from './era-cycle.js?v=2026.11.21-inland-discovery-hubs';
-import {eraTradeFactor} from './era-goods.js?v=2026.11.21-inland-discovery-hubs';
-import {regionalFactor} from './regional-economy.js?v=2026.11.21-inland-discovery-hubs';
+import {tradeEvent} from './market-events.js?v=2026.12.13-voyage';
+import {PORT_BY_ID,GOODS,eraMarketBoost} from './data.js?v=2026.12.13-voyage';
+import {eraAt} from './era-cycle.js?v=2026.12.13-voyage';
+import {eraTradeFactor} from './era-goods.js?v=2026.12.13-voyage';
+import {regionalFactor} from './regional-economy.js?v=2026.12.13-voyage';
 export const PREMIUM_STOCK_LIMIT=30,STOCK_PERIOD=7200000,MARKET_VERSION=3;
 // Version boundary is a fixed release epoch, never reset by a page reload.
 export const MARKET_V2_AT=1794293996252;

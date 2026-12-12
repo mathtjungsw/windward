@@ -1,0 +1,1172 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light">
+<title>바람의 항로 · 34가지 개선안</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173e42;--teal:#0e6569;--sub:#536e6c;--line:#daddcf;--gold:#885e21;--paper:#fffdf7;--serif:Georgia,"Noto Serif KR","NanumMyeongjo","Batang",serif}
+body{margin:0;background:#f2f2e9;color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--teal);text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ca8b2a;outline-offset:-2px}
+button,input{font:inherit;color:inherit;border:1px solid #c2cfc2;border-radius:7px;min-height:40px}
+button{cursor:pointer;padding:0 14px;background:#fffdf7;font-size:14px;font-weight:600}
+button:hover,footer a:hover{background:#ebf4e9}
+.top{height:72px;display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:0 clamp(18px,3vw,54px);background:var(--paper);position:sticky;top:0;z-index:6}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font:700 21px var(--serif)}
+.comp{color:var(--teal)}
+.mark{font-size:13px;border-left:1px solid var(--line);padding-left:18px;color:var(--sub)}
+.space{flex:1}
+.since{color:#795316;font-size:13px;display:flex;align-items:center;gap:7px}
+.since:before{content:"";width:7px;height:7px;border-radius:50%;background:#b58228}
+#toggle,#close,.veil{display:none}
+.wrap{display:grid;grid-template-columns:304px minmax(0,1fr);max-width:1480px;margin:auto;align-items:start}
+aside{position:sticky;top:72px;max-height:calc(100dvh - 72px);display:flex;flex-direction:column;padding:22px 14px 0 18px}
+.find{display:flex;gap:6px}
+input{width:100%;min-width:0;font-size:15px;padding:10px 12px;background:#fffefa}
+#count{font-size:12px;color:var(--sub);padding:10px 3px}
+nav{overflow:auto;overscroll-behavior:contain;padding:0 4px 30px 0;scrollbar-width:thin}
+.group h2{font-size:13px;letter-spacing:.04em;margin:19px 0 7px 9px;color:var(--gold)}
+.nav{border-radius:6px;display:flex;gap:11px;align-items:baseline;line-height:1.5;text-decoration:none;padding:10px 9px;font-size:14px;color:var(--ink)}
+.nav span{color:#617b77;font:15px Georgia,serif;width:23px;white-space:nowrap;font-variant-numeric:tabular-nums;flex-shrink:0;text-align:center}
+.nav:hover{background:#e1e9dc}
+.nav[aria-current]{color:white;background:#195c5e;font-weight:600}
+.nav[aria-current] span{color:#f7d897}
+main{padding:24px clamp(14px,3vw,42px) 70px;min-width:0}
+article{display:none;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 6px 22px #543a1610}
+article.show{display:block}
+.headline{position:relative;padding:36px clamp(18px,4vw,58px) 33px;background:#16494c;color:#fffdf8;border-bottom:3px solid #bf9450;overflow:hidden;isolation:isolate}
+.headline:after{content:"";position:absolute;pointer-events:none;inset:-85px -54px auto auto;width:390px;aspect-ratio:1;background:repeating-radial-gradient(circle,transparent 0 28px,#dbf4d62b 28px 29px,transparent 29px 45px),repeating-conic-gradient(from 15deg,#e6f8eb24 0 .36deg,transparent .36deg 30deg);z-index:-1}
+.over{font-size:13px;letter-spacing:.1em;color:#f5da9f;font-weight:bold}
+h1{font:700 clamp(24px,2.5vw,38px)/1.36 var(--serif);margin:12px 0 0;letter-spacing:-.04em}
+.headline p{margin:10px 0 0;color:#d6ebe7;font-size:15px}
+.prose{padding:27px clamp(18px,4vw,58px) 32px;font-size:16px;line-height:1.88;color:#283f43}
+.prose>:first-child{margin-top:0}
+.prose p{margin:0 0 18px}
+.prose strong{color:#124e52}
+.prose h3{font-size:20px;color:var(--ink);line-height:1.5;margin:34px 0 14px;border-top:1px solid var(--line);padding-top:23px}
+.prose li{margin:0 0 12px;padding-left:4px}
+.prose li::marker{color:var(--gold);font-weight:700}
+.prose ol,.prose ul{padding-left:22px;margin:16px 0 23px}
+.prose a{font-weight:600}
+code{font: .91em/1.55 Consolas,monospace;color:#32575a;background:#eef2eb;padding:2px 4px;border-radius:4px;word-break:normal;overflow-wrap:anywhere}
+.intro{margin-bottom:22px;background:#f3f1e5;border-radius:6px;padding:12px 16px;font-size:14px}
+.intro summary{cursor:pointer;color:var(--teal);font-weight:650}
+.intro[open] summary{margin-bottom:12px}
+.scroll{width:100%;overflow:auto;border-radius:7px;border:1px solid var(--line);margin:16px 0 23px}
+table{width:100%;border-collapse:collapse;line-height:1.68;font-size:14.5px}
+th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#f9f8f0}
+th{background:#e6eee5;color:#214e4d;font-weight:700}
+td:first-child{font-weight:600;color:#15555a;min-width:82px}
+#n0 td:nth-child(2){min-width:130px}
+footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px clamp(12px,3vw,48px);border-top:1px solid var(--line);background:#f7f8ef;font-size:14px}
+footer a{padding:10px 5px;text-decoration:none;font-weight:600}
+footer a:last-child{text-align:right}
+footer a:first-child{flex-shrink:0}
+@media(max-width:1000px){
+.wrap{display:block}.top{height:58px;gap:10px;padding:0 14px}.brand{font-size:17px;gap:5px}.comp{width:30px}.mark,.since{display:none}
+#toggle,#close{display:inline-block}button{padding:0 11px;font-size:13px}
+aside{display:none;position:fixed;inset:0 auto 0 0;top:0;max-height:100dvh;width:min(360px,95vw);z-index:9;background:#f5f5ea;box-shadow:10px 0 28px #132e3440}
+.open aside{display:flex}.open .veil{display:block;position:fixed;inset:0;background:#163c4366;z-index:8}.open{overflow:hidden}
+.nav{min-height:44px}#close{flex-shrink:0}
+main{padding:12px 12px 60px}.headline{padding:25px 20px}.headline p{font-size:14px}.prose{font-size:15px;line-height:1.8;padding:20px 18px}.prose h3{font-size:18px}
+table{font-size:14px}td,th{padding:9px 10px}
+}
+@media(max-width:660px){
+.top{gap:7px}.brand{font-size:16px}.comp{width:26px}button{padding:0 8px}
+table,tbody,tr,td{display:block;width:100%}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+td{border:0;padding:5px 12px}td:before{content:attr(data-h);display:block;font-size:11px;color:#657770;letter-spacing:.02em;margin-bottom:2px}
+td:first-child{font-size:16px;color:#124f52}td:first-child:before{display:none}
+tbody tr{border-bottom:1px solid #ced7ce;padding:6px 0 9px}tbody tr:last-child{border:0}
+#n0 table:first-child td{min-width:0}.over{font-size:12px}.headline:after{opacity:.6}
+}
+@media print{
+@page{margin:15mm}
+.top,aside,.veil,footer,.intro:not([open]){display:none!important}
+body,.wrap,main,article,.scroll{background:white!important;display:block!important;overflow:visible!important;margin:0;padding:0;border:0;box-shadow:none}
+article{break-before:page}.headline,.over,.headline p{background:none;color:black;padding:0}.headline{padding-bottom:6mm}.headline:after{display:none}
+.prose{padding:6mm 0;font-size:10.5pt;line-height:1.6}
+tr,h1,h3{break-inside:avoid}h3{break-after:avoid}table{display:table;font-size:9pt}thead{display:table-header-group;width:auto;height:auto;position:static;clip-path:none}tbody{display:table-row-group}tr{display:table-row}th,td{display:table-cell;width:auto;padding:5px;border:1px solid #cdd5cc}td:before{display:none}
+}
+</style></head><body>
+<div class="top"><a class="brand" href="#n0"><svg class="comp" width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="1.4"/><path d="M24 1V10M24 38V47M1 24H10M38 24H47" stroke="currentColor" stroke-width="1.7"/><path d="M32 10L28.2 28 16 38 19.8 20Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M32 10L28.2 28 19.8 20Z" fill="currentColor"/></svg>바람의 항로</a><span class="mark">상세 개발계획</span><span class="space"></span><span class="since">검토안 · 구현 전</span><button type="button" id="toggle" aria-controls="menu" aria-expanded="false">목록·검색</button><button type="button" id="print">전체 인쇄</button></div>
+<div class="wrap"><div class="veil"></div><aside id="menu" aria-label="개선안 찾기"><div class="find"><input type="search" id="q" placeholder="번호 또는 키워드 검색" aria-label="번호 또는 키워드 검색"><button type="button" id="close">닫기</button></div>
+<div id="count" role="status">총 34건 · 본문 포함</div><nav aria-label="번호별 목차"><section class="group"><a class="nav" href="#n0" data-id="0"><span>✧</span>전체 계획과 검토 순서</a></section><section class="group"><h2>항해와 탐험</h2><a class="nav" href="#n1" data-id="1"><span>01</span>나만의 항해 계획서</a><a class="nav" href="#n2" data-id="2"><span>02</span>왕복 및 다중 교역로 설계</a><a class="nav" href="#n3" data-id="3"><span>03</span>항구별 도시 개성 강화</a><a class="nav" href="#n4" data-id="4"><span>04</span>선장의 전문 직업 선택</a><a class="nav" href="#n5" data-id="5"><span>05</span>시대에 따라 달라지는 세계 사건</a><a class="nav" href="#n6" data-id="6"><span>06</span>마지막 미발견 항목 찾기 지원</a><a class="nav" href="#n7" data-id="7"><span>07</span>테마별 도감 완성 보상</a><a class="nav" href="#n8" data-id="8"><span>08</span>개인 박물관</a></section><section class="group"><h2>경제와 멀티플레이</h2><a class="nav" href="#n9" data-id="9"><span>09</span>경제 밸런스 분석 시스템</a><a class="nav" href="#n10" data-id="10"><span>10</span>선장 간 개인 무역 계약</a><a class="nav" href="#n11" data-id="11"><span>11</span>공동 탐험 프로젝트</a><a class="nav" href="#n12" data-id="12"><span>12</span>주간 명예의 전당</a></section><section class="group"><h2>화면과 조작</h2><a class="nav" href="#n13" data-id="13"><span>13</span>지도 중심의 화면 재설계</a><a class="nav" href="#n14" data-id="14"><span>14</span>지도 디자인 고도화</a><a class="nav" href="#n15" data-id="15"><span>15</span>버튼과 정보의 중요도 구분</a><a class="nav" href="#n16" data-id="16"><span>16</span>이전 화면으로 돌아가기</a><a class="nav" href="#n17" data-id="17"><span>17</span>상황에 따라 변하는 모바일 버튼</a><a class="nav" href="#n18" data-id="18"><span>18</span>거래 수량 조절 개선</a><a class="nav" href="#n19" data-id="19"><span>19</span>부선장·아이템 효과 비교</a><a class="nav" href="#n20" data-id="20"><span>20</span>저장·랭킹 상태 표시 개선</a><a class="nav" href="#n21" data-id="21"><span>21</span>고정 날씨 표시 정리</a><a class="nav" href="#n22" data-id="22"><span>22</span>자동 이동 중 방향키 숨기기</a><a class="nav" href="#n23" data-id="23"><span>23</span>반복되는 설명 문구 축소</a><a class="nav" href="#n24" data-id="24"><span>24</span>중복 진입 버튼 통합</a><a class="nav" href="#n25" data-id="25"><span>25</span>완료된 의뢰와 소문 접기</a><a class="nav" href="#n26" data-id="26"><span>26</span>긴 항구 설명 요약</a><a class="nav" href="#n27" data-id="27"><span>27</span>구매 불가능한 수량과 중복 버튼 제거</a><a class="nav" href="#n28" data-id="28"><span>28</span>반복 알림 통합</a></section><section class="group"><h2>운영과 콘텐츠 제작</h2><a class="nav" href="#n29" data-id="29"><span>29</span>바람의 항로 전용 MCP</a><a class="nav" href="#n30" data-id="30"><span>30</span>Firebase MCP</a><a class="nav" href="#n31" data-id="31"><span>31</span>Playwright MCP</a><a class="nav" href="#n32" data-id="32"><span>32</span>Chrome DevTools MCP</a><a class="nav" href="#n33" data-id="33"><span>33</span>GitHub MCP</a><a class="nav" href="#n34" data-id="34"><span>34</span>역사·문화유산 자료 검색 MCP</a></section></nav></aside>
+<main><article id="n0" class="show"><header class="headline"><div class="over">바람의 항로　/　상세 개발계획</div><h1>34가지 개선안</h1><p>항해와 탐험, 선장 간 거래, 화면과 운영 환경까지</p></header><div class="prose"><p><strong>현재 단계</strong>는 34건의 상세 설계다. 기존 게임에 추가하거나 바꿀 부분을 정리했다. 아래 새 기준과 수치는 검토용 제안이며 운영 중인 게임에 적용되지 않았다. 이전 계획의 번호와 겹치므로 이번 묶음은 ‘종합 1번’부터 ‘종합 34번’으로 구분한다.</p>
+<h3>번호별 상세 문서</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 표"><table>
+<thead>
+<tr>
+<th>원래 번호</th>
+<th>상세계획</th>
+<th>이번에 달라질 점</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1~8</td>
+<td><a href="#n1">항해와 탐험</a></td>
+<td>계획서, 왕복·다중 교역로, 도시별 기능, 직업, 세계 사건, 단서, 테마 수집, 박물관</td>
+</tr>
+<tr>
+<td>9~12</td>
+<td><a href="#n9">경제와 멀티플레이</a></td>
+<td>운영자 경제 분석, 예치식 개인 계약, 공동 탐험, 주간 7개 기록</td>
+</tr>
+<tr>
+<td>13~20</td>
+<td><a href="#n13">화면과 조작</a></td>
+<td>지도 영역, 지형, 버튼, 직전 화면 복귀, 상황별 하단 메뉴, 수량, 장비 비교, 저장·순위</td>
+</tr>
+<tr>
+<td>21~28</td>
+<td><a href="#n21">화면 간소화</a></td>
+<td>날씨, 방향키, 설명, 진입 경로, 완료 목록, 항구 정보, 수량 버튼, 반복 알림</td>
+</tr>
+<tr>
+<td>29~34</td>
+<td><a href="#n29">운영과 콘텐츠 제작</a></td>
+<td>전용 조회, Firebase, Playwright, Chrome DevTools, GitHub, 문화유산 자료 검색</td>
+</tr>
+</tbody></table></div>
+<h3>먼저 검토할 게임 규칙</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 표"><table>
+<thead>
+<tr>
+<th>관련 번호</th>
+<th>추천 시작값</th>
+<th>의도와 조정 기준</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1·2</td>
+<td>진행·보류 목표 10개, 항로 5개 저장, 기항지 최대 4곳과 귀항, 구간별 5종</td>
+<td>장거리 계획은 유지하고 매매와 다음 구간 출항은 직접 결정한다.</td>
+</tr>
+<tr>
+<td>3·4</td>
+<td>실제 등록 도시의 8개 특성부터 적용, 한양은 후속 후보. 기함 6단계와 현재 항구 10곳 방문 후 8개 직업 중 하나 선택, 72시간 후 변경</td>
+<td>기존 투자 인출 손실과 장비 합산 한도를 보존한다. 한양을 도시로 신설할지는 별도로 검토한다.</td>
+</tr>
+<tr>
+<td>5·6</td>
+<td>기존 시세 사건은 72시간 주기 유지, 여섯 시대에 매일 특별 의뢰 한 건. 미발견 힌트는 선택해서 단계별 열람</td>
+<td>시장 가격이 겹쳐 변하지 않게 하고 단서를 읽어도 방문·발견을 자동 인정하지 않는다.</td>
+</tr>
+<tr>
+<td>7·8</td>
+<td>테마 10개 후보에 각 4~8종, 대표 전시품 6칸</td>
+<td>자료와 이미지가 충분한 테마부터 제공한다. 기존 소장품을 인정하고 좌표·소문은 비공개로 둔다.</td>
+</tr>
+<tr>
+<td>9·10</td>
+<td>계약당 1,000상자·총 100만 D 이하, 발주·수락 각각 최대 3건, 기한 6·12·24·48시간</td>
+<td>전액 예치한다. 부분 납품은 담당자 한 명이 나누어 수행하고 이미 납품한 대금과 잔여 반환금을 분리한다.</td>
+</tr>
+<tr>
+<td>11·12</td>
+<td>주간 공동 목표 3명·8구간, 분야별 상위 5명과 내 순위, 월요일 한국 시각 0시 전환</td>
+<td>기존 누적 순위와 축복 자격을 보존한다. 공동 해도와 명예 기록을 박물관에 전시한다.</td>
+</tr>
+<tr>
+<td>13~28</td>
+<td>자동 이동 지도 높이 70~80%, 기존 이용자의 바로가기 유지, 수량 변경 시 보급 공간 확보 선택</td>
+<td>지도 위의 정지·복귀 동작을 먼저 확보하고 나머지 설명은 접었다가 다시 열 수 있게 한다.</td>
+</tr>
+<tr>
+<td>29~34</td>
+<td>운영 조회는 읽기 전용, 검증은 격리된 환경, 외부 자료는 제작 단계에만 사용</td>
+<td>운영 DB 전체를 반복 조회하지 않는다. 플레이 중 AI나 외부 자료 검색에 연결하지 않는다.</td>
+</tr>
+</tbody></table></div>
+<h3>추천 작업 순서와 다음 단계로 넘어갈 조건</h3>
+<p>각 번호는 아래 한 묶음에서 주로 개발한다. 같은 기능을 여러 번 구현하지 않도록 다른 묶음에서는 연결과 검증만 한다. 묶음은 작업 순서이며 배포 횟수를 정한 것은 아니다.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 표"><table>
+<thead>
+<tr>
+<th>묶음</th>
+<th>주 작업 번호</th>
+<th>순서와 완료 판단</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>공통 준비</td>
+<td>30, 31, 32, 33</td>
+<td>프로젝트와 시험 계정 분리 → 현재판의 입항·거래·육상 이동 화면 기록 → 지도 성능 기준 확보 → 공개판과 후보 판별. 외부 연결이 없어도 로컬 시험이 가능해야 한다.</td>
+</tr>
+<tr>
+<td>1차 · 조작과 기록</td>
+<td>13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 6</td>
+<td>지도·입력과 화면 복귀를 먼저 정리한다. 거래·효과·저장 상태의 공통 계산을 만든 뒤 단서와 연결한다. 작은 화면에서 정지·승선 가능, 거래 한도와 실제 결제 일치, 재접속 후 기록과 필터 유지가 기준이다.</td>
+</tr>
+<tr>
+<td>운영 분석</td>
+<td>9, 29</td>
+<td>기존 자료로 읽기 전용 조회를 먼저 만들고 새 수익원 분류는 경제 기능 공개 전에 추가한다. 잔액 변동 검산과 자료 없는 기간의 구분을 확인한다.</td>
+</tr>
+<tr>
+<td>2차 · 항해의 재미</td>
+<td>1, 2, 3, 5, 7, 8, 34</td>
+<td>목표 등록 → 왕복 견적 → 도시와 세계 사건 → 검증한 자료로 테마 구성 → 박물관 공개 순서다. 3번 마닐라 계약·8번 주간 전시는 3차 전에는 작동하지 않는 버튼을 노출하지 않는다.</td>
+</tr>
+<tr>
+<td>3차 · 협력과 성장</td>
+<td>10, 11, 12, 4</td>
+<td>계약의 예치·부분 납품·반환 검증 후 공동 목표와 주간 마감을 연결한다. 마지막으로 직업 효과를 적용해 같은 거래·항로를 다시 검산한다.</td>
+</tr>
+</tbody></table></div>
+<h3>기능을 함께 쓸 때의 기준</h3>
+<ol>
+<li><strong>한 번의 거래</strong> — 수량 선택, 왕복 견적, 도시 특성, 직업, 장비 비교, 실제 매매가 같은 가격·반올림·공간·효과 계산을 쓴다. 항로 설계는 가상 장부만 갱신한다. 실제 거래가 승인된 뒤에만 목표·수익·순위에 반영한다. 예치금을 거래 이익으로 세거나 같은 운항비를 여러 화물에 중복 부과하지 않는다.</li>
+<li><strong>한 선장의 기록</strong> — 기존 저장을 원본으로 두고 공개 순위·도감·전시·통계는 용도별 요약으로 관리한다. 선장 한 명의 공개 기록 발행 실패가 개인 저장 실패처럼 보이지 않도록 한다. 현재 항구 수는 개항 목록과 고유 방문 기록으로 계산한다. 미발견 위치와 소문은 다른 선장의 프로필·해도·박물관·알림으로 공개하지 않는다.</li>
+<li><strong>하나의 기준 시각</strong> — 한국 자정은 시대·일일 의뢰, 월요일 0시는 주간 기록 경계다. 직업 대기와 계약 기한은 실제 경과 시간, 항로 수익은 게임 항해일을 쓴다. 자정을 넘는 견적은 다시 확인한다. 이미 성립한 계약은 약정가를 유지한다. 서버가 확정한 시각이 없으면 지급·마감을 기기 시계로 확정하지 않는다.</li>
+<li><strong>접속 중단과 재시도</strong> — 요청 ID·저장 버전·세션을 대조한다. 승인 여부가 불명확하면 영수증부터 확인한다. 정상 저장을 불러올 수 없을 때 초기 상태로 덮어쓰지 않는다. 상세 화면 복귀 시 읽던 위치는 유지하고 잔액·거래 제한·마감은 다시 확인한다.</li>
+<li><strong>기존 사용자 보호</strong> — 저장 형식 22와 지원 중인 이전 저장을 복사해 비교한다. 새 항목은 없는 상태에서도 읽히게 하고, 최초 저장 전에 불러오기·재저장 왕복 검사를 한다. 직업 미선택, 전시 비공개, 기존 바로가기 유지가 기본이다. 과거 발견·기존 방문은 인정하며 과거 거래를 이번 주 실적으로 새로 더하지 않는다.</li>
+</ol>
+<h3>통합 검증과 공개 준비</h3>
+<ul>
+<li><strong>검증 계정</strong> — 신규 뗏목 선장, 화물칸이 거의 찬 선단, 구형 저장을 가진 수집가, 항구 투자자, 동시 계약을 시도하는 선장 두 명, 장기 미접속 선장을 합성 데이터로 구성한다. 운영 계정으로 시험 거래를 하지 않는다.</li>
+<li><strong>한 번에 이어 볼 흐름</strong> — 리스본에서 계획 등록 → 포르투 판매 → 시세 변동 후 귀항 견적 → 상륙과 주점 단서 → 조사 후 박물관 전시 → 다른 선장 화면에서 위치 비공개 확인 → 계약 납품 중 응답 유실 → 재접속 후 정산 → 주간 경계 통과를 확인한다.</li>
+<li><strong>구현 후 검사</strong> — <code>npm test</code>로 게임 규칙과 기존 저장, 격리된 DB 에뮬레이터에서 <code>npm run test:rules</code>로 권한·동시 요청, <code>npm run notes:check</code>로 생성물과 설명서 일치를 검증한다. 31~32번의 기기별 화면·성능 결과를 첨부한다. </li>
+<li><strong>비용</strong> — 입력·지도 이동마다 새 DB 요청을 만들지 않는다. 새 저장 필드 크기, 6시간 통계 묶음, 계약 목록 20건, 개인 박물관 한 건, 주간 기록의 전송량을 각각 비교한다. 운영 기록이 늘어날 수 있는 곳은 8~12번이다. 외부 자료·연결 도구의 실제 사용량과 추정액을 구분한다.</li>
+<li><strong>공개 시점</strong> — 구현과 배포 지시를 받은 뒤 점검 절차에 따라 개선 설명과 ‘업데이트를 위해 서버를 잠시 닫습니다’ 문구를 공개 대문에서 확인한다. 접속을 닫고 백업·새 버전·규칙·필요한 변경을 대조한 뒤 공개판을 확인하고 서버를 다시 연다. 입장과 정상 저장을 확인한다. 이 문서 등록만으로는 점검을 시작하지 않는다.</li>
+<li><strong>복구</strong> — 배포 전 문제가 생기면 해당 기능을 보류한다. 점검 중 문제가 지속되면 이전 정상판과 호환 규칙으로 되돌리고 서버를 연다. 운영 재개 후에는 신규 계약 등록을 먼저 중단하고 기존 예치금·인수분·미지급 보상을 보존한 채 정산 경로를 유지한다. 최신 진행을 잃는 과거 저장 일괄 복원은 하지 않는다.</li>
+</ul>
+</div><footer><span></span><a href="#n1">다음 · 01 나만의 항해 계획서 →</a></footer></article>
+<article id="n1"><header class="headline"><div class="over">항해와 탐험　/　01 · 34</div><h1>나만의 항해 계획서</h1></header><div class="prose"><details class="intro"><summary>이 분야의 공통 기준</summary><p>새로운 수치와 제한은 검토용 권고값이다. 현재 게임의 판정과 달라지는 부분은 각 항목에서 구분한다. 아래 통과 기준은 구현 후 확인할 시나리오다.</p>
+<p><strong>공통 저장 원칙</strong> — 기존 <code>dist/save-game.js</code>와 <code>dist/account.js</code>의 불러오기·저장 절차에 선택 필드를 추가한다. 기존 저장에는 계획 없음, 직업 없음, 전시 미설정이 기본이다. 자료가 없는 날짜는 추정하지 않는다. 변경을 저장할 때 버전과 선장 계정을 확인하고, 장부·지급·목표 진척은 같은 확정 결과에서 처리한다. 실패한 거래나 중복 응답으로 진척을 더하지 않는다. 정적 목록은 게임 파일에 두고 저장에는 식별자와 필요한 수치만 둔다.</p>
+</details><p><strong>이용 흐름</strong> — 항해일지 첫 탭에 계획서를 둔다. 항구·교역품·의뢰·내 도감·읽은 소문에서 ‘계획에 추가’를 눌러 조건을 확인한다. 모바일은 위아래 버튼, PC는 버튼과 끌기로 순서를 바꾼다. 첫 진행 목표 한 줄만 지도에 선택 표시한다. 다시 열면 선택과 스크롤을 복구한다. 13번 지도와 16번 화면 복귀를 함께 적용한다.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 표"><table>
+<thead>
+<tr>
+<th>목표</th>
+<th>완료 판정</th>
+<th>바로가기</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>입항·도시 도착</td>
+<td>등록 후 해당 거점에 직접 도착한 정상 판정. 구조·강제 이동 제외</td>
+<td>방문 가능한 기발견 항구 또는 현재 육상 탐험에서 도달 가능한 기발견 도시</td>
+</tr>
+<tr>
+<td>구매·판매</td>
+<td>지정 항구·상품·방향의 등록 이후 확정 수량을 누적</td>
+<td>해당 항구의 거래 화면 또는 항로 확인</td>
+</tr>
+<tr>
+<td>발견·획득</td>
+<td>내 실제 수집·영입 기록을 확인. 이미 완료했으면 추가 전에 알림</td>
+<td>6번 단서 화면. 미발견 지점으로 자동 이동하지 않음</td>
+</tr>
+<tr>
+<td>의뢰·소문</td>
+<td>의뢰별 고유 번호로 보고 완료, 소문은 연결 대상 달성 여부로 판정</td>
+<td>원래 의뢰 또는 이미 읽은 소문 펼치기</td>
+</tr>
+</tbody></table></div>
+<p><strong>규칙과 저장</strong> — 진행·보류를 합쳐 10개, 최근 완료 10개를 유지한다. 동일 조건은 기존 목표를 보여 주고 수량만 편집한다. 다음 목표로 넘어가도 자동 출항하지 않는다. 만료·휴항·시대 미충족을 구분해 사유와 재개 가능 시점을 표시한다. 목표 제거는 원래 의뢰를 취소하지 않는다. 계획 자체에는 추가 보상이 없다.</p>
+<p><code>dist/story-core.js</code>, <code>guild-contracts.js</code>, <code>commerce.js</code>, <code>discoveries.js</code>의 확정 결과에만 연결한다. 등록 순서·참조 번호·목표량·누계·상태와 마지막 반영 거래를 보존하고, 이동 프레임마다 서버를 읽지 않는다. 지도 잠금·보급·통행료·귀환 제한은 본래 이동 검사를 거친다.</p>
+<p><strong>통과 기준</strong> — 10상자 목표에 4상자를 사고 재접속하면 4/10이다. 같은 응답을 다시 받아도 그대로이며 다음 6상자 확정 시 한 번만 완료된다. 의뢰 만료 후 같은 상품의 새 의뢰가 이전 목표를 완료시키지 않는다.</p>
+</div><footer><a href="#n0">← 이전 · 전체 계획</a><a href="#n2">다음 · 02 왕복 및 다중 교역로 설계 →</a></footer></article>
+<article id="n2"><header class="headline"><div class="over">항해와 탐험　/　02 · 34</div><h1>왕복 및 다중 교역로 설계</h1></header><div class="prose"><p><strong>이용 흐름</strong> — ‘내 화물 → 최고가 판매처’에서 편도 결과를 그대로 두고 ‘항로 설계’를 연다. 입항 중인 항구를 출발점으로 기발견 기항지 1~4곳과 구간별 상품 최대 5종을 고른다. ‘출발항으로 돌아오기’를 선택하면 마지막 귀항 구간을 붙인다. 항해 중에는 현재 위치에서 첫 입항까지 보유 화물만 계산한다. 미방문 정보를 열어 주거나 바다에서 매입하지 않는다.</p>
+<ol>
+<li><code>dist/route-search.js</code>와 <code>route-planner.js</code>로 구간별 최단 경로와 실제 운하 사용 설정, 거리, 게임 일수, 현실 예상 시간을 계산한다. 선단 최저 속도·식량·연안 한계·통행료를 적용한다.</li>
+<li><code>dist/sale-finder.js</code>, <code>commerce.js</code>, <code>market-rules.js</code>로 선택한 항구의 교역 허용 여부·세율·재고·시세를 조회한다. 항구마다 도착 후 판매 → 보급 공간 확보 → 구매 → 출항 순으로 가상 장부를 갱신한다. 같은 물품의 재거래에는 앞선 가상 거래가 바꾼 시세와 재고를 적용하고 일회성 증서는 한 번만 소진한다. 실제 장부와 화물은 바꾸지 않는다.</li>
+<li>각 주문의 전량을 거래 직전 단가로 견적한다. 실제 거래와 같은 세금·혜택·반올림을 사용한다. 적재량·자금·재고 부족, 거래 제한, 운하 폐쇄 등은 해당 구간에 해결 방법과 함께 표시한다. 계산 불가 구간을 0원으로 처리해 합계 순위를 매기지 않는다.</li>
+<li>귀항 상품은 선택한 귀항 출발지의 구매 가능 상품 중 공간과 자금에 맞는 예상 순익 상위 3종을 요청 시 제안한다. 한국 자정 또는 5번 사건의 시작·종료를 넘기면 변동 구간을 표시한다. 판매 종료 상품의 신규 매입은 막고 이미 싣고 있는 상품은 실제 매도 규칙을 따른다.</li>
+<li>운항 시작 후 한 번에 다음 구간만 출항한다. 입항 때 새 견적과 원안을 비교하고 거래는 매번 직접 확정한다. 10번 선장 간 계약의 예치금·약정가와 계약 납품 예정 화물은 일반 교역 견적에서 분리한다. 출항 전 이동 조건과 항구 정책을 다시 확인한다.</li>
+</ol>
+<p><strong>계산 예시</strong> — 순이익은 판매 실수령액 합계에서 팔린 화물의 매입 원가, 구간별 예상 보급비와 통행료를 뺀다. 하루당 순이익은 전체 순이익을 반올림 전 총 항해일로 나눈다. 남은 화물은 잔존 원가와 현금 잔액에 따로 표시한다. 예를 들어 두 상품의 세후 실수령 합계 15,000 D, 원가 10,000 D, 왕복 보급비 800 D, 통행료 200 D, 총 4일이면 4,000 D, 하루 1,000 D다. 두 상품이 함께 탄 구간의 비용은 한 번만 센다.</p>
+<p><strong>저장과 통과 기준</strong> — 즐겨찾기 5개에 경유 순서·화물·조회 시각·원안 합계를 보존하고, 운항 중 한 건만 확정 거래 원가와 구간별 소모·지급액을 누적한다. 실제 보급비는 소비한 식량에 대응하는 원가를 사용하고 선구매분 원가가 없으면 추정으로 표시한다. 계획 밖 거래는 별도 표시한다. 조회 중 같은 항구 자료를 재사용하며 새 검색 시 이전 응답은 폐기한다. 편도 1종은 기존 검색과 같은 결과여야 한다. 위 예시, 운하 설정 변경, 거래 차단, 자정 경과, 일부 미판매, 재접속 후 남은 구간을 확인한다.</p>
+</div><footer><a href="#n1">← 이전 · 01</a><a href="#n3">다음 · 03 항구별 도시 개성 강화 →</a></footer></article>
+<article id="n3"><header class="headline"><div class="over">항해와 탐험　/　03 · 34</div><h1>항구별 도시 개성 강화</h1></header><div class="prose"><p><strong>이용 흐름</strong> — <code>dist/data.js</code>와 <code>harbors.js</code>의 도시 식별자에 정적 특성표를 연결한다. 발견한 도시의 설명 아래 특성 한 줄을 표시한다. 현지에 정상 입항하면 기존 교역소·주점·조선소·조합의 관련 버튼으로 연결한다. 아래는 게임 설정 후보이며 역사 설명과 분리한다.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 표"><table>
+<thead>
+<tr>
+<th>도시</th>
+<th>현지 기능 제안</th>
+<th>제한과 연결</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>베네치아</td>
+<td>현지 투자 인출 전후 지분·세수 비교와 금융 상담. 상담 후 첫 현지 자동 징수 수수료 1%p 우대</td>
+<td>하루 한 번, 4번 투자자와 중복 시 최대 1%p. 투자금 인출 손실 20% 유지</td>
+</tr>
+<tr>
+<td>암스테르담</td>
+<td>선택한 방문 항구 3곳에서 같은 상품의 세후 실수령과 다음 시대 취급 여부 비교</td>
+<td>조회 시각 명시. 2번 견적 재사용</td>
+</tr>
+<tr>
+<td>나가사키</td>
+<td>일반 선박 한 척에 연안 항해 개량을 미리 보고 적용</td>
+<td>기본 개량비의 10%를 내고 연안 속도 가산 2%p. 중복 시공 불가, 선박별 속도 상한 적용. 최고 단계는 직전 개량비 기준</td>
+</tr>
+<tr>
+<td>알렉산드리아</td>
+<td>읽은 고대 문헌 관련 단서 중 미완료 1건을 다시 안내</td>
+<td>연결된 소문이 없으면 현지 주점 이용 안내. 정답과 좌표 비공개</td>
+</tr>
+<tr>
+<td>리스본</td>
+<td>포르투 첫 거래를 위한 왕복 거리·필요 식량·적재 여유 안내</td>
+<td>2번 예시 계획과 기존 초보 이야기 연결. 의뢰 단계를 자동 완료하지 않음</td>
+</tr>
+<tr>
+<td>마닐라</td>
+<td>100상자 이상 대형 계약의 모집·납품 목록</td>
+<td>10번 계약의 현지 필터로 연결. 계약 도입 전에는 조합 운송 의뢰를 안내</td>
+</tr>
+<tr>
+<td>잔지바르</td>
+<td>희귀 동물 탐사 준비와 관련 지형 단서 안내</td>
+<td>이미 읽은 단서만 연결. 흔적 조사 조건 유지</td>
+</tr>
+<tr>
+<td>이스탄불</td>
+<td>동서 교역 중개로 두 후보 항로의 우회 거리와 운하 비용 비교</td>
+<td>2번과 같은 통행 조건, 실제 출항 전 재검사</td>
+</tr>
+<tr>
+<td>한양</td>
+<td>특수 부선장과 전통 기술 관련 이야기</td>
+<td>현재 도시 목록에 없는 후속 후보. 신규 도시 확정과 초기 출시 대상에서 제외하며 기존 도시를 대체하지 않음</td>
+</tr>
+</tbody></table></div>
+<p><strong>저장과 검증</strong> — 정보형 서비스는 새 장부를 만들지 않는다. 금융 우대는 선장별 사용일과 대기 1회만 두고 다음 한국 자정에 소멸한다. 선박 개량은 선박 고유 번호에 귀속하고 보관·복귀 시 보존하며 매각 시 사라진다. 비용이 없는 선종은 가격 기준이 마련될 때까지 시공을 막는다. 19번 전후 비교와 실제 항해가 일치하고, 반복 입항으로 할인·개량을 중첩할 수 없으며, 한양이 항구 수와 이동 목록에 추가되지 않아야 한다.</p>
+</div><footer><a href="#n2">← 이전 · 02</a><a href="#n4">다음 · 04 선장의 전문 직업 선택 →</a></footer></article>
+<article id="n4"><header class="headline"><div class="over">항해와 탐험　/　04 · 34</div><h1>선장의 전문 직업 선택</h1></header><div class="prose"><p><strong>해금과 변경</strong> — ‘선장 → 내 정보 → 전문 직업’에서 조건을 확인한다. 기함 6단계 이상과 현재 운영 항구 10곳 방문을 최초 달성하면 해금 상태를 저장한다. 기존 선장은 첫 접속 때 판정한다. 이후 선박 매각이나 폐항으로 자격을 잃지 않는다. 정상 정박 중 첫 선택은 무료, 이후 변경은 마지막 선택에서 서버 기준 72시간 뒤 무료로 가능하다. 같은 직업을 누르면 변경하지 않는다. 미선택 상태도 허용한다.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 표"><table>
+<thead>
+<tr>
+<th>직업</th>
+<th>1차 효과 제안</th>
+<th>판정 범위</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>대상인</td>
+<td>일반 상품 구매 할인 1%p</td>
+<td>칭호 등과 합산해 최대 3%. 기존 ‘대상인’ 칭호와 직업을 별도 표시</td>
+</tr>
+<tr>
+<td>탐험가</td>
+<td>해상 흔적 감지 +10해리</td>
+<td>해상 발견과 이동 중 포착에 동일 적용. 조사 거리와 소문 조건 유지</td>
+</tr>
+<tr>
+<td>항해사</td>
+<td>해상 속도 +3%p</td>
+<td>장비·동행자·칭호 등과 배별 가산 최대 20%. 이후 기존 연안 배율·깃발 적용 및 최저 속도 선정</td>
+</tr>
+<tr>
+<td>고고학자</td>
+<td>새 유적·유물 발견 기본 명성의 5% 추가, 정수 반올림</td>
+<td>최초 조사 때 가산분을 기록해 변경 후에도 유지. 축복분과 기존 기록에는 소급하지 않음</td>
+</tr>
+<tr>
+<td>지리학자</td>
+<td>항해 시 해도 개방 반경 +10해리</td>
+<td>다른 배의 가시거리·조사 범위·육상 판정은 유지. 구조 이동 중 효과 없음</td>
+</tr>
+<tr>
+<td>투자자</td>
+<td>본인 몫의 세금 징수선 수수료 5% → 4%</td>
+<td>실제 징수 시점에 적용. 기존 소수 잔여분 이월. 다른 투자자의 원금·분배와 인출 규칙 유지</td>
+</tr>
+<tr>
+<td>육상 상인</td>
+<td>육상 수송 한도 +10%, 소수점 버림</td>
+<td>상륙 시 정한 용량을 승선까지 유지. 선박 적재량은 유지</td>
+</tr>
+<tr>
+<td>조선 전문가</td>
+<td>일반 선박 개량비 3% 할인</td>
+<td>척별 또는 일괄 청구 시 총액에 한 번만 적용하고 할인액은 버림. 매각 정산에 할인 전 가치를 추가하지 않음</td>
+</tr>
+</tbody></table></div>
+<p><strong>연결과 예외</strong> — <code>dist/ship-rules.js</code>, <code>commerce.js</code>, <code>discoveries.js</code>, <code>tax-collector.js</code>, <code>inland.js</code>의 기존 계산과 19번 비교에 같은 효과 함수를 사용한다. 판매 가산 상한 3%와 별도 증서·축복의 기존 계산 순서는 유지한다. 직업 변경 전 밀린 징수는 이전 조건으로 정산한다. 정산이 끝나지 않거나 서버 시각을 확인할 수 없으면 변경을 보류한다. 미리 열어 둔 견적은 새 조건으로 다시 표시한다.</p>
+<p><strong>통과 기준</strong> — 해금 직후·71시간 59분·72시간·다른 기기 재접속 및 두 탭의 동시 변경을 확인한다. 기본 속도 가산이 이미 19%인 배는 항해사로 바꾸면 20%가 되고, 고고학자의 과거 가산분은 재접속 후에도 한 번만 남는다. 세금 1,000 D를 잔여분 없이 징수한 투자자는 960 D를 받는다.</p>
+</div><footer><a href="#n3">← 이전 · 03</a><a href="#n5">다음 · 05 시대에 따라 달라지는 세계 사건 →</a></footer></article>
+<article id="n5"><header class="headline"><div class="over">항해와 탐험　/　05 · 34</div><h1>시대에 따라 달라지는 세계 사건</h1></header><div class="prose"><p><strong>기존 일정과 확장</strong> — <code>dist/market-events.js</code>의 8시간 예고, 24시간 진행, 72시간 시작 간격을 유지한다. <code>era-cycle.js</code>의 한국 자정 6시대 순환과 함께 계산하면 3일 주기 사건은 두 시대에만 시작한다. 이를 보완해 시세 사건이 시작되지 않는 시대에도 당일 특별 의뢰를 배치한다. 특별 의뢰는 매일 자정에 바뀌고, 시세 사건은 시작할 때 정한 조건으로 24시간을 마친다. 한 화면에서 각 종료 시각을 구분한다.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 표"><table>
+<thead>
+<tr>
+<th>시대</th>
+<th>사건과 의뢰 후보</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>계절풍의 시대</td>
+<td>향신료 풍년과 지중해 흉작에 따른 식량 운송</td>
+</tr>
+<tr>
+<td>대양 개척의 시대</td>
+<td>대형 건축을 위한 목재 조달</td>
+</tr>
+<tr>
+<td>은과 도자기의 시대</td>
+<td>은광 개발과 도자기 수송</td>
+</tr>
+<tr>
+<td>상단 경쟁의 시대</td>
+<td>왕실 수집과 중개항 납품</td>
+</tr>
+<tr>
+<td>차와 수출 자기의 시대</td>
+<td>차 열풍과 수출 상품 조달</td>
+</tr>
+<tr>
+<td>측량과 박물항해의 시대</td>
+<td>박물학 탐사와 국제 박람회 조사 보고</td>
+</tr>
+</tbody></table></div>
+<p><strong>선정과 표시</strong> — 기존 시대 안내에 ‘세계 사건’을 접어 둔다. 예고·진행·종료, 대상 상품·거점, 변경률, 선장별 참여 조건과 남은 시간을 표시한다. 서버 보정 시각과 주기 번호, 정적 후보표 버전으로 동일한 결과를 만든다. 시대별 후보를 2개 이상 마련해 같은 시대의 재방문 때 차례로 바꾼다. 출시 전 영업 중인 거점과 실제 판매·조달 가능 상품인지, 자정 이후에도 수급 가능한지 검사한다. 폐항 등으로 진행할 수 없으면 이미 수락한 의뢰는 손실 없이 해제하고 안내한다.</p>
+<p><strong>가격·보상</strong> — <code>dist/market-rules.js</code>의 공급 사건은 구매 단가 5% 인하, 수요 사건은 판매 단가 10% 인상 규칙을 유지한다. 일반 교역품에만 기존 사건 보정 자리를 사용한다. 한 거래는 확정 직전 한 단가로 전량 정산하고 거래 후 수량에 따라 시세를 바꾼다. 견적 이후 사건이 바뀌면 재확인한다. 2번 견적에도 같이 반영한다.</p>
+<p><code>dist/guild-contracts.js</code>의 납품·조사 판정을 활용해 하루 한 건만 수락하도록 제안한다. 보수는 같은 난도 조합 의뢰의 기본 보수를 따른다. 자정까지 보고하지 못하면 특별 의뢰는 추가 명성 손실 없이 종료한다. 같은 화물을 특별 의뢰·일반 매도·공동수송·10번 개인 계약에 중복 사용할 수 없다. 거래 또는 납품을 선택할 때 화물 차감과 보상을 한 번에 확정한다. 수령 여부는 선장별 사건 번호와 완료 상태만 저장한다.</p>
+<p><strong>통과 기준</strong> — 12일 일정을 만들어 여섯 시대가 모두 의뢰를 제공하는지, 시세 사건은 4번만 시작하는지 확인한다. 예고 시작·시세 적용·자정·종료 직전과 직후, 기기 시각 차이, 품절, 두 기기 동시 납품, 재접속 후 재수령을 검증한다.</p>
+</div><footer><a href="#n4">← 이전 · 04</a><a href="#n6">다음 · 06 마지막 미발견 항목 찾기 지원 →</a></footer></article>
+<article id="n6"><header class="headline"><div class="over">항해와 탐험　/　06 · 34</div><h1>마지막 미발견 항목 찾기 지원</h1></header><div class="prose"><p><strong>내 기록에서만 선택</strong> — <code>dist/expansion-ui.js</code>의 미발견 카드에 ‘단서 보기’를 제공하고, 항구 찾기·내륙 도시·부선장 명부·아이템 가방에도 남은 항목을 모아 본다. 열지 않으면 기존의 가려진 카드만 유지한다.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 표"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>열리는 정보</th>
+<th>보호할 정보</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>기본</td>
+<td>남은 수, 난도, 현재 시대 가능 여부와 다음 기회, 육상·해상 여부</td>
+<td>미발견 이름·사진·좌표</td>
+</tr>
+<tr>
+<td>단서 더 보기</td>
+<td>넓은 권역과 지형, 선박 단계 등 이미 공개 가능한 조건</td>
+<td>대상에 직결되는 미방문 도시명과 최단거리</td>
+</tr>
+<tr>
+<td>내 기록 연결</td>
+<td>읽은 관련 소문 다시 보기, 발견한 출발 거점, 1번 계획에 담기</td>
+<td>미열람 소문 본문·제목·종류와 정답까지의 자동 길찾기</td>
+</tr>
+</tbody></table></div>
+<p><code>dist/discoveries.js</code>, <code>inland-rumors.js</code>, <code>rumor-progress.js</code>의 활성 시대·보유·완료 판정을 공용으로 사용한다. 항구는 20번의 열린 항구 집합과 실제 발견·방문을 구분하고, 도시는 직접 도착 기준을 유지한다. 이미 발견한 장소에 미입항 상태라면 그 사실만 안내한다. 단서를 읽어도 탐험률·소문 열람·도시 방문·수집 수는 증가하지 않는다.</p>
+<p>부선장·아이템·탐험 소문 구분이 역으로 드러날 수 있으므로 아직 정답을 모르는 소문은 특정 카드와 직접 짝짓지 않는다. 해당 권역에서 읽은 소문을 종류 구분 없이 섞어 제시한다. 후보가 하나뿐이어서 정체가 노출되면 일반 소문노트로만 연결한다. 단서가 없으면 ‘아직 연결할 단서가 없어요’와 이미 아는 탐험 거점 찾기를 제공한다.</p>
+<p><strong>저장과 통과 기준</strong> — 개인 기록과 정적 목록에서 계산하며 탐색마다 서버를 조회하지 않는다. 300/301 상태, 아직 못 들은 소문, 시대 전환, 은퇴 항목, 과거 방문 기록, 미발견 도시와 다른 선장의 도감을 확인한다. 다른 선장의 화면에는 단서·지도·목적지 버튼과 위치가 포함된 접근성 문구를 내보내지 않는다.</p>
+</div><footer><a href="#n5">← 이전 · 05</a><a href="#n7">다음 · 07 테마별 도감 완성 보상 →</a></footer></article>
+<article id="n7"><header class="headline"><div class="over">항해와 탐험　/　07 · 34</div><h1>테마별 도감 완성 보상</h1></header><div class="prose"><p><strong>이용 흐름</strong> — <code>dist/album-rewards.js</code>의 10·25·40종 보상과 일일 퀴즈를 유지한다. ‘내 도감 → 테마’에 완성률·남은 수·대표 보상과 수령 버튼을 두고, 남은 카드는 6번 단서 화면으로 연결한다. 초기에 다음 10개 테마를 제안한다.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 표"><table>
+<thead>
+<tr>
+<th>테마</th>
+<th>전시 보상 후보</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>고대 문명의 흔적 · 세계의 불가사의</td>
+<td>각각 고대 기록가 칭호 · 불가사의 기념 해도</td>
+</tr>
+<tr>
+<td>사라진 왕국 · 역사 서적</td>
+<td>각각 왕국 문장 장식 · 고문헌 수집가 칭호</td>
+</tr>
+<tr>
+<td>자연경관 · 전설의 보물</td>
+<td>각각 자연경관 깃발 · 보물함 장식</td>
+</tr>
+<tr>
+<td>희귀 동물 · 과학 발전</td>
+<td>각각 동물 도감 표장 · 관측 기구 장식</td>
+</tr>
+<tr>
+<td>주요 산맥 · 바다와 인간의 역사</td>
+<td>각각 산맥 기념 해도 · 항해사 깃발</td>
+</tr>
+</tbody></table></div>
+<p><strong>집계</strong> — <code>dist/discoveries-catalog.js</code>에서 주제에 맞는 발견물 4~8개를 정해 테마별 식별자와 구성 버전을 고정한다. 주요 산맥 등 실제 항목이 부족하면 관련 자료와 카드를 확보한 뒤 공개한다. 같은 발견물은 여러 주제에서 활용할 수 있고 한 주제 안에서는 한 번만 센다. 완료율은 보유한 유효 카드 수를 주제의 유효 카드 수로 나누며 0장인 주제는 열지 않는다. 비활성 카드가 생기면 대체 목록을 검토하고 수령한 보상은 유지한다. 도감 추가만으로 이미 달성한 주제의 조건을 올리지 않는다.</p>
+<p><strong>저장과 통과 기준</strong> — 기존 발견 기록으로 즉시 소급 계산하고 수령한 테마 번호와 보상만 개인 기록에 저장한다. 보상은 장식용으로 먼저 도입해 능력치·퀴즈·종합 점수에 더하지 않는다. 같은 테마를 두 기기에서 동시에 받아도 한 번만 등록된다. 카드를 모두 모은 기존 선장, 1종 미달, 항목 교체와 수령 중 연결 종료를 확인한다. 8번 공개 전시는 미발견 카드나 위치를 포함하지 않는다.</p>
+</div><footer><a href="#n6">← 이전 · 06</a><a href="#n8">다음 · 08 개인 박물관 →</a></footer></article>
+<article id="n8"><header class="headline"><div class="over">항해와 탐험　/　08 · 34</div><h1>개인 박물관</h1></header><div class="prose"><p><strong>전시 구성</strong> — <code>dist/captains.js</code>의 선장 목록에서 공개 프로필 → 박물관으로 들어간다. 내 화면은 편집·미리보기·공개·전시 해제를 제공한다. 초기에는 전시 미설정 상태로 기존 공개 도감을 유지한다. 전시용 소개 문구는 일반 텍스트 80자까지 허용하고 외부 링크와 이미지 입력은 받지 않는다.</p>
+<ul>
+<li>대표 전시품 6칸에 발견물, 고용한 부선장, 보유 중인 역사 선박, 획득한 특수 아이템을 중복 없이 놓는다. 각 카드에서 효과와 설명을 볼 수 있다. 공개용 설명은 발견 위치를 제외한다.</li>
+<li>대표 선박, 칭호·깃발, 전체 수집률, 수집한 최고 난도 발견물과 최초 발견일을 보여 준다. 같은 난도는 확인 가능한 최초 발견일과 고정 번호 순으로 고른다. 실제 <code>foundAt</code>이 유효한 날만 한국 날짜로 표시하고 누락 시 ‘날짜 기록 없음’으로 둔다.</li>
+<li>7번 테마 보상, 11번 주간 공동 탐험 기념 해도와 12번 주간 명예의 전당 기록을 전시할 수 있다. 해도는 기념 도안만 보여 주며 항로 좌표를 포함하지 않는다. 선박을 팔면 다음 동기화 때 해당 칸을 비운다. 항구에 맡긴 선박은 소유 중으로 인정한다.</li>
+</ul>
+<p><strong>공개 범위와 비용</strong> — <code>dist/collection-profile.js</code>의 변경 시 발행·버전 검사 방식을 재사용한다. 기존 공개 도감과 분리한 전시 요약에는 허용된 항목과 표시용 값만 담고 원본 저장·좌표·소문·정박지·항적·미완료 조건을 내보내지 않는다. 전시를 열 때 해당 선장 한 명의 요약만 요청하고 기존 정적 그림을 재사용한다. 공개 해제 시 요약을 감추고 오래된 게시 요청으로 다시 열리지 않게 버전을 확인한다.</p>
+<p><strong>방문·좋아요</strong> — 로그인한 다른 선장은 전시품을 보고 계정당 좋아요 한 개를 남기거나 취소할 수 있다. 별도 방문자 명단과 방문 횟수 기록은 두지 않는다. <code>firebase.database.rules.json</code>에 전시 주인만 편집, 반응은 본인의 표시만 추가·해제, 자기 반응 금지, 비공개 전시 접근 금지를 적용한다. 중복 요청에 강하도록 원하는 최종 상태를 기록한다. 합계를 안전하게 분리할 수 있을 때만 총수를 공개하며 반응자 목록·순위 가산·재화 보상은 제공하지 않는다.</p>
+<p><strong>통과 기준</strong> — 빈 전시, 6칸 저장, 7번째·중복·미보유 선택 차단, 전시품 매각, 모바일 뒤로가기, 재접속과 게시 실패 후 재시도까지 확인한다. 다른 계정으로 응답 및 화면 모두에서 비공개 자료가 빠지는지, 같은 계정의 반복 좋아요가 하나로 남는지, 공개 해제 후 이전 링크에서 내용이 다시 열리지 않는지 검증한다.</p>
+</div><footer><a href="#n7">← 이전 · 07</a><a href="#n9">다음 · 09 경제 밸런스 분석 시스템 →</a></footer></article>
+<article id="n9"><header class="headline"><div class="over">경제와 멀티플레이　/　09 · 34</div><h1>경제 밸런스 분석 시스템</h1></header><div class="prose"><details class="intro"><summary>이 분야의 공통 기준</summary><p><strong>상태 · 상세계획 작성, 구현·운영 반영 전.</strong> 아래 한도와 보상 수치, 집계 기간은 초기 권고안이다. 구현 시 현재 저장 형식과 실제 운영 중인 항구 목록을 기준으로 검증한다.</p>
+</details><p><strong>운영자가 확인할 질문</strong>은 ‘무역보다 공동수송이 지나치게 유리한가’, ‘투자액을 얼마나 빨리 회수하는가’, ‘자산 격차에 어느 수익원이 영향을 주는가’다. 29번 운영자용 <code>economy_report(기간, 수익원)</code>에서 최근 7일과 직전 7일을 기본 비교한다. 하루·30일 선택도 제공한다. 이용자용 통계 탭은 추가하지 않는다.</p>
+<h3>장부와 계산</h3>
+<ul>
+<li><code>dist/commerce.js</code>, <code>dist/inland.js</code>의 거래 확정 결과, <code>dist/port-income.js</code>, <code>dist/tax-collector.js</code>의 배당·징수, <code>dist/projects.js</code>의 공동수송·통행료, <code>dist/guild-contracts.js</code> 등의 보상 처리에서 <strong>한 행동에 한 번</strong> 분류한다. 파견, 의뢰, 퀴즈, 기타 보상도 구분한다. 실제 지급과 함께 발생한 부선장·장비의 추가분은 해당 거래의 하위 항목으로 둔다.</li>
+<li>각 항목에 건수·수량·현금 유입/유출·매출원가·순손익·확인 범위를 누적한다. 일반 교역과 특산품은 나누고 현금 흐름과 손익도 따로 계산한다. 1,000 D에 산 화물 절반을 세후 700 D에 팔면 매출원가 500 D, 이익 200 D, 보유 화물 원가 500 D다. 공동수송도 납품한 화물 원가를 뺀다. 원가나 이동비 귀속을 모르는 경우 ‘비용 일부 미확인’을 표시한다.</li>
+<li><strong>두카트 수지</strong>는 게임이 새로 지급한 금액에서 회수한 금액을 뺀다. 시장 지급·퀴즈·기본 세수 등과 보급·수리·수수료를 분류한다. 선장 간 계약·서신, 타인에게 귀속되는 거래세·통행료는 이전으로, 투자 원금과 예치는 자금 이동으로 분리한다. 인출 손실과 징수 수수료만 별도 소모로 집계한다. 이미 집계한 미수금의 수령을 다시 발행액으로 세지 않는다.</li>
+<li><strong>시간당 실현 손익</strong>은 해당 선장의 기간 손익을 확인 가능한 실제 활동 시간으로 나눈다. 저장 시점 사이에서 화면이 열려 있고 실제 조작 또는 항해가 진행된 시간만 합산하고, 긴 연결 공백은 제외한다. 기간 중 활동 30분 미만은 참고 표본으로 둔다. 여러 수익원이 겹치므로 이 값은 플레이 한 시간당 기여액이다. 세금·파견 같은 시간 경과형 수익은 보유 일수 기준도 병기한다.</li>
+<li><strong>투자 회수 예상 일수</strong>는 기간 평균 투자 잔액 ÷ 일평균 순배당이다. 60만 D를 유지하고 하루 평균 2만 D를 받으면 약 30일이다. 중도 투자·인출은 시간 가중하고 지급 관측이 짧거나 순배당이 0 이하이면 계산을 보류한다.</li>
+<li><strong>수익원 비중</strong>은 양수 순손익 합계를 분모로 두고 적자액은 별도 표시한다. <strong>자산 증가율</strong>은 시작일 상위 5명을 고정해 같은 선장들의 기말 추적 자산 합계 ÷ 기초 합계에서 1을 뺀다. 보유금·예치 잔액·투자 원금·확인한 화물 원가를 포함하고 선박 평가액 등 제외 항목을 명시한다. 예치금으로 구입한 인수 전 화물은 예치 잔액에서 빼고 계약가로 한 번만 잡는다. 양끝 기록이 없거나 분모가 0이면 ‘비교 불가’로 표시한다.</li>
+</ul>
+<h3>운영 비용과 검증</h3>
+<ol>
+<li>작업 ID·저장 버전으로 재시도를 구분한다. <code>dist/atomic-account.js</code>의 확정 저장에 소형 누계와 미전송 표식을 담고, 6시간 묶음 전송 때 한국 날짜·선장별 확정 누계를 새 버전으로 교체한다. 집계 입력은 본인만 쓰고 운영자만 전체 조회한다. 다른 선장의 원본 저장이나 전체 서버를 정기 다운로드하지 않는다.</li>
+<li>기존 <code>operationReceipts</code>는 조건부 기록이므로 전 기간 거래 내역으로 취급하지 않는다. 집계 개시일, 최종 갱신, 참여 선장 수, 미확인 기간과 추정 항목을 함께 보여 준다. 지갑 잔액 차이 중 설명되지 않은 금액은 ‘미분류’로 두고 자동 제재·자동 가격 조정을 하지 않는다.</li>
+<li>선장별 일별 요약은 90일 보관을 제안한다. 장기 비교는 개인 식별 정보 없는 월 합계로 남긴다. 보존 기간 적용 전 기존 기록과 분리하고 집계 성공을 확인한다. 사용량은 첫 주에 묶음당 바이트와 읽기 횟수로 점검한다.</li>
+<li><strong>통과 기준</strong>은 부분 판매·세금 배당·환불·재전송을 섞어도 중복이 없고, 기간 지갑 변동이 장부와 미분류 차액의 합과 같으며, 비활동·미수집 기간을 0원 실적으로 오인하지 않는 것이다.</li>
+</ol>
+</div><footer><a href="#n8">← 이전 · 08</a><a href="#n10">다음 · 10 선장 간 개인 무역 계약 →</a></footer></article>
+<article id="n10"><header class="headline"><div class="over">경제와 멀티플레이　/　10 · 34</div><h1>선장 간 개인 무역 계약</h1></header><div class="prose"><p><strong>플레이 흐름</strong>은 항구 조합 → 선장 계약 → 공개 모집·받은 지정 계약·내 계약이다. 공개 목록은 만료가 가까운 순으로 20건씩 불러온다. 카드에는 의뢰인, 물품, 목적항, 남은 상자, 단가, 받을 금액, 마감 시각과 부분 납품 가능 여부를 표시한다. 1번 항해 계획서에는 수락한 계약을 담을 수 있다.</p>
+<h3>작성과 수락</h3>
+<ul>
+<li>의뢰인이 방문한 운영 중인 교역항을 목적지로 고르고, 일반 교역 화물 또는 특산품을 선택한다. 퀘스트 전용품·예약 화물·도감·장비는 제외한다. 수량은 1~1,000상자, 단가는 상자당 1 D부터 10,000 D까지 정수로 정하며 총액은 100만 D 이하를 제안한다. 기한은 6·12·24·48시간 중 선택한다. 등록 즉시 시작하고 한국 시각 마감과 남은 시간을 병기한다.</li>
+<li>‘단가 × 수량’ 전액을 예치한다. 금액·보유금·항구 상태를 확정 직전에 재확인하고, 등록 후 조건은 고정한다. 공개 모집 또는 한 선장 지정을 선택한다. 본인 지정·수락은 막고 지정 계약은 의뢰인과 대상만 볼 수 있게 한다. 기존 <code>dist/captains-mail.js</code>의 서신 차단 설정을 지정 초대에 반영한다.</li>
+<li>한 계약은 선착순 한 명이 맡는다. 부분 납품은 같은 선장이 여러 차례 나누어 옮기는 뜻이다. 선장별 미종결 발주·수락은 각 3건을 제안한다. 미수락 상태에서만 의뢰인이 취소할 수 있고, 지정 초대를 거절하면 종료한다. 수락 후에는 일방 취소가 불가능함을 수락 전에 알린다.</li>
+<li>수락 전에 보유량·적재량·예상 거리·교역 제한을 확인한다. 목적항이 미발견이면 공개 목록에는 권역만 보이고 수락은 발견 후 가능하다. 해당 항구에서 이미 산 화물도 납품할 수 있다. 계약 대금은 선장이 예치한 돈으로 한정하며 별도 보조금과 추가 세금은 두지 않는 안이다.</li>
+</ul>
+<h3>상태와 정산</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 표"><table>
+<thead>
+<tr>
+<th>전환</th>
+<th>권한과 판정</th>
+<th>같은 처리에서 바뀌는 값</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>등록 → 모집</td>
+<td>의뢰인, 전액 보유</td>
+<td>지갑 차감, 예치 원금 등록, 공개 또는 지정 목록 생성</td>
+</tr>
+<tr>
+<td>모집 → 수락</td>
+<td>최초 유효 수락자, 마감 전</td>
+<td>담당자 한 명 고정, 모집 종료</td>
+</tr>
+<tr>
+<td>수락 → 일부 납품 또는 완납</td>
+<td>담당자가 목적항에 실제 정박, 마감 전</td>
+<td>해당 화물과 배분 원가 차감, 예치액 차감, 즉시 담당자 지갑 지급, 인수 가능 수량 증가</td>
+</tr>
+<tr>
+<td>모집 → 취소·거절</td>
+<td>의뢰인 취소 또는 대상자 거절</td>
+<td>미사용 전액 반환 대상 확정</td>
+</tr>
+<tr>
+<td>미완료 → 만료·폐항 종료</td>
+<td>마감 도달 또는 목적항의 실제 폐쇄</td>
+<td>추가 납품 차단, 남은 예치액만 반환, 기존 인수분 보존</td>
+</tr>
+<tr>
+<td>반환·화물 인수</td>
+<td>의뢰인 본인만</td>
+<td>미반환액을 지갑으로 반영하거나 목적항 보관 화물을 옮기고 처리량 갱신</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>서버 시각이 마감 시각과 같으면 만료다. 접속·복귀·계약 목록 열기·경제 행동 전과 접속 중 가장 가까운 마감에서 만료를 확인한다. 마감 시 반환 권리가 확정되며 의뢰인의 다음 동기화에서 자동 입금한다. 오프라인이면 재접속 시 반영한다. 반환 버튼이나 분 단위 서버 조회는 필요 없다.</li>
+<li>계약마다 목적항 인수 보관함을 따로 둔다. 의뢰인의 기존 창고가 가득 차도 납품에 성공한다. 목적항에서 의뢰인이 배 또는 이용 가능한 기존 창고로 나누어 옮기며, <code>dist/inland.js</code>의 2,000상자 한도와 예약 공간을 적용한다. 구입 화물의 원가는 계약 단가 × 인수량이다. 미인수분은 사용·재판매할 수 없고 인수 전까지 보존한다. 장기 적치 방지를 위해 미인수 계약도 발주 한도에 포함한다. 폐항 때는 기존 항구 이관표를 따르고 대체항이 없으면 이미 방문한 리스본에서 인수하게 한다.</li>
+<li>시대 변경으로 신규 판매가 끝나도 기존 화물 제출과 가격은 유지한다. 등록과 수락 때 양측 거래 가능 여부를 확인하고 이후 거래 제한 변경은 새 계약에 적용하는 안을 제안한다. 일반 시세·공동수송·조합 의뢰에는 개인 납품을 중복 반영하지 않는다. 양측 합의 단가로 랭킹을 조작하지 못하도록 12번의 거래 이익·다양성과 기존 교역 순위에서 제외하고 9번에서 구분한다.</li>
+<li><strong>예시</strong>로 도자기 500상자에 350 D씩 175,000 D를 예치한다. 200상자를 납품하면 70,000 D가 지급되고 마감 때 105,000 D가 반환된다. 80상자를 먼저 인수했다면 보관함에는 120상자만 남는다.</li>
+</ul>
+<h3>데이터 정합성과 검증</h3>
+<ol>
+<li><code>dist/atomic-account.js</code>의 <code>atomicAction(&#39;personal&#39;, uid, …)</code>와 <code>extras</code>를 사용한다. 본인 저장, 본인 작업 기록, 신규 <code>gameV2/tradeContracts/{id}</code> 한 건과 관련 목록 변경을 한 번의 다중 경로 갱신으로 묶는다. 다른 선장의 저장 파일에 직접 쓰지 않는다. 등록·납품·인수·환불에는 고정 요청 ID를 두고 이전 버전과 세션·작업 순번이 일치할 때만 처리한다.</li>
+<li>계약에는 양측 ID, 공개 범위, 상품·목적지·단가·총수량, 부분 허용, 생성·마감, 상태, 납품량·인수량·예치 잔액·반환액, 버전과 마지막 작업을 둔다. <code>firebase.database.rules.json</code>에서 변경 주체·시각·불변 조건·수량·버전·본인 작업과의 상호 참조를 검증한다. 항상 <strong>원금 = 단가 × 누적 납품량 + 예치 잔액 + 반환 완료액</strong>, <strong>0 ≤ 인수량 ≤ 납품량 ≤ 계약량</strong>을 만족해야 한다. 부분 불허 시 한 번에 전량만 제출한다.</li>
+<li>공개 모집 요약과 개인별 계약 ID 인덱스를 분리한다. 비공개 계약은 공개 인덱스에 등록하지 않는다. 모집·수락·종료와 발주/수락 슬롯의 연결을 규칙으로 강제한다. 목록은 만료 시각 인덱스로 필요한 범위만 읽고 개별 계약은 당사자와 유효한 공개 모집 조회에만 허용한다. 종료 후 전액 정산·전량 인수까지 끝난 계약만 보관 기한 검토 대상이다.</li>
+<li>기존 <code>privateSaves/{uid}/data</code>는 JSON 문자열이다. 데이터베이스 규칙이 내부 지갑과 화물의 실제 보유 여부까지 독립적으로 증명할 수 없다. 일반 클라이언트의 재시도와 동시 처리를 막는 검증, 고의 변조 검증의 범위를 구분한다. 기존 저장 무결성 수준에서 시작하며 높은 한도 확대 전에는 서버가 별도 검증하는 잔액·화물 원장 필요성을 재검토한다.</li>
+<li>응답이 끊기면 서버 확정본의 작업 ID·계약 버전을 다시 확인하고, 확인 전에는 지갑에 임시 지급하거나 새 요청을 보내지 않는다. 재접속과 기기 전환 후에도 같은 지급이 두 번 일어나지 않아야 한다. <strong>통과 기준</strong>은 동시 수락 2명 중 1명만 성공, 마감 전후 동시 납품·환불 중 유효한 전환만 성공, 지정 외 열람 차단, 창고 가득 참·부분 인수·폐항·이중 탭·저장 실패 각각에서 돈과 물품 보존이다.</li>
+</ol>
+</div><footer><a href="#n9">← 이전 · 09</a><a href="#n11">다음 · 11 공동 탐험 프로젝트 →</a></footer></article>
+<article id="n11"><header class="headline"><div class="over">경제와 멀티플레이　/　11 · 34</div><h1>공동 탐험 프로젝트</h1></header><div class="prose"><p><strong>진입</strong>은 기존 ‘주간 공동 항해도’의 이번 주·지난주 탭이다. 지도 위에 ‘아프리카 연안 잇기 · 8구간 중 5개 · 선장 2/3명’과 내가 기여한 구간 수를 한 줄로 표시한다. 새 상단 버튼은 만들지 않는다.</p>
+<ul>
+<li><strong>목표 구성</strong>은 주차마다 정적 목록에서 순환한다. 운영 중인 항구로 이어지는 8개 구간과 대체 구간을 사전 준비한다. 연안 잇기는 연결된 사슬, 일주는 출발점으로 돌아오는 고리로 검증한다. 신규 맵을 반영할 때 각 구간의 실제 항해 가능 여부를 확인한다. 주간 목표의 버전과 구간을 시작 시 고정하며 폐항 시 미완료 구간만 대체하고 완료 실적을 보존한다.</li>
+<li><strong>판정</strong>은 <code>dist/app.js</code>의 정상 입항과 보급항 정박 성공 시점, <code>dist/weekly-chart.js</code>의 <code>weeklyEdge</code>를 사용한다. 자동·직접 항해를 모두 인정하고 구조·강제 이관·동일 항구·육상 이동은 제외한다. 두 항구 ID를 정렬하므로 A→B와 B→A는 하나다. 목표 밖의 구간은 일반 주간 해도에만 남는다.</li>
+<li><strong>완성</strong>은 목표 8개 전부와 참여자 3명 이상을 모두 충족한 경우다. 서로 다른 세 명이 각각 서로 다른 한 구간을 맡을 수 있어야 한다. 예를 들어 두 선장이 같은 한 구간만 반복하고 나머지 일곱을 한 명이 돌면 다른 구간에 한 명 더 기여해야 한다. 각 구간과 기여자 목록을 대조하며 마지막 도착자에게 실적을 독점시키지 않는다.</li>
+<li><strong>보상</strong>은 목표 구간을 하나라도 완주한 모든 선장에게 주차별 기념 해도 한 장이다. 완성 이후 마감 전 합류자도 포함한다. 8번 박물관에 전시하며 추가 두카트·능력치는 지급하지 않는다. 완성 시 미리보기를 제공하고 주간 확정 때 <code>주차 + 프로젝트 ID + 선장 ID</code>로 수령권을 한 번만 남긴다. 늦게 접속해도 받을 수 있게 한다.</li>
+<li><strong>비용·공개</strong>는 기존 <code>gameV2/real/weeklyVoyages/{week}/{uid}/{edge}</code>의 중복 없는 구간 정보를 재사용한다. 해도 열기·새로고침 시 선택한 주만 읽고 실시간 위치를 수집하지 않는다. 양 끝을 모두 아는 구간만 지도에 그린다. 미발견 항구는 수만 표시하고 이름·좌표·도착 순서·타인의 실시간 위치는 목록, 경로 안내, 기념 해도에서도 숨긴다. 정적 게임 자료와 기존 해도 키까지 비밀로 만들 수 있는 구조는 아니므로 새 공개 보상 데이터에는 정답 경로를 넣지 않는다.</li>
+<li><strong>통과 기준</strong>은 2명·8구간과 3명·7구간은 미완료, 조건에 맞는 3명·8구간은 완료, 역방향 왕복·중복 저장은 구간 수 불변, 기여한 네 번째 선장도 수령 가능, 지난주와 이번 주 보상 분리다.</li>
+</ul>
+</div><footer><a href="#n10">← 이전 · 10</a><a href="#n12">다음 · 12 주간 명예의 전당 →</a></footer></article>
+<article id="n12"><header class="headline"><div class="over">경제와 멀티플레이　/　12 · 34</div><h1>주간 명예의 전당</h1></header><div class="prose"><p><strong>선장 랭킹 → 누적 / 이번 주 / 지난주</strong>로 전환한다. 누적 순위와 종합 점수, 1위 축복 자격은 유지한다. 주간에는 분야별 상위 5명과 내 기록·순위, 집계 기간·최종 갱신 시각을 표시한다. 주간 1위는 명예 기록만 남기며 별도 경제 보상을 주지 않는다.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 표"><table>
+<thead>
+<tr>
+<th>분야</th>
+<th>이번 주 기록 산정 권고</th>
+<th>제외·예시</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>가장 많이 성장한 선장</td>
+<td>기함을 포함한 선단에서 처음 달성한 최고 선박 단계의 상승 폭</td>
+<td>기존 최고 7단계에서 10단계에 도달하면 +3이다. 매각·재구매·보관 해제는 제외한다.</td>
+</tr>
+<tr>
+<td>최고의 교역가</td>
+<td>정상 항구·내륙 시장의 확정 판매 수령액에서 해당 수량의 원가를 뺀 값의 합</td>
+<td>손실도 합산한다. 계약·공동수송·이전금은 제외한다.</td>
+</tr>
+<tr>
+<td>최고의 탐험가</td>
+<td><code>dist/exploration-score.js</code>의 해상·육상 중복을 제거한 신규 면적</td>
+<td>면적 원값으로 비교한 뒤 km²로 표시한다. 마스크 개정과 이관 증가는 제외한다.</td>
+</tr>
+<tr>
+<td>최고의 수집가</td>
+<td>처음 획득한 도감 ID 수</td>
+<td>해상·육상 합산, 기존 기록 이관·다시 보기·퀴즈는 제외한다.</td>
+</tr>
+<tr>
+<td>최고의 투자자</td>
+<td>운영 항구 지분 신규 납입 원금 − 기간 중 인출한 원금</td>
+<td>100만 D 입금 후 원금 60만 D를 인출하면 실제 반환액과 상관없이 +40만 D다. 운하·세금·이관은 제외한다.</td>
+</tr>
+<tr>
+<td>최장거리 항해</td>
+<td>중간 입항 없이 정상 완주한 두 항구 사이의 최대 기준 항로 거리</td>
+<td>동일한 출발·도착항은 같은 주의 동일 통행 조건으로 계산한다. 제자리 선회·구조·이관·육로는 제외한다.</td>
+</tr>
+<tr>
+<td>가장 다양한 상품을 거래한 선장</td>
+<td>이번 주 정상 시장에서 매입 또는 판매한 서로 다른 상품 ID 수</td>
+<td>동일 상품을 여러 항구에서 거래해도 1종이다. 개인 계약, 화물 이동과 단순 보유는 제외한다.</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>성장 기준은 첫 도입 시점에 기록된 달성 단계와 보유·보관 선박 중 최고값으로 초기화한다. 과거 기록이 부족한 경우 도입 이후 최고치임을 명시한다. 선장별 첫 기록 이전의 누적 자산과 도감 수를 새 실적으로 지급하지 않는다.</li>
+<li>장거리 기준은 <code>dist/route-planner.js</code>를 활용해 주 시작에 고정한 해협·운하 개통 조건으로 통항 가능한 최단 항로를 계산한다. 두 항구와 조건 버전별로 한 번만 계산해 재사용하고 수동·자동에 같은 기준을 쓴다. 계산 실패는 보류해 재처리한다. 상대의 출발항·도착항은 공개하지 않는다.</li>
+<li>동점은 같은 순위로 표시한다. 정렬이 필요한 경우 먼저 해당 수치에 도달한 서버 확인 시각, 이어서 고정 식별자 순을 사용한다. 목록은 5명까지 표시하고 동점자가 더 있으면 인원수를 덧붙인다. 양수 실적이 없는 항목은 ‘아직 기록 없음’으로 둔다. 미반영 기록은 20번 저장 상태와 연결한다.</li>
+</ul>
+<h3>11~12번 공통 시간·저장·확정</h3>
+<ol>
+<li><code>voyageWeek</code>와 같은 <strong>한국 시각 월요일 0시 이상부터 다음 월요일 0시 미만</strong>을 사용한다. 누구나 같은 시간에 새 주로 넘어간다. 주를 걸친 항해는 정상 입항, 계약·교역은 해당 행동의 서버 확정 시점으로 구분한다. 개인 계약은 경제 분석에만 포함한다.</li>
+<li><code>dist/rank-progress.js</code>의 평생 기록과 별도로 주간 최초 획득·거래 상품 집합, 최고 단계, 원금 증감과 항로 실적을 저장한다. <code>dist/atomic-account.js</code> 또는 일반 저장에 연결해 확정 버전과 서버 시각을 남기고, <code>dist/public-stats.js</code> 및 <code>dist/rankings.js</code>에서 누적과 주간 계산을 분리한다. 새 공개 요약에는 7개 수치와 선장명·갱신 정보만 둔다. 거래 목록·좌표·쌓인 재산 원장은 공개하지 않는다.</li>
+<li>현재 해도는 직전 주 전송도 허용한다. 신규 프로젝트 및 명예의 전당은 <strong>마감 전에 서버가 확인한 기록</strong>만 직전 주로 인정한다. 확정 시 작은 주별 증빙에 기여 구간·수치·원본 버전·서버 시각을 고정한다. 일반 저장과 증빙이 따로 처리되면 해당 버전의 서버 확인 시각을 대조하고, 지연된 요약 발행만 월요일 0시 15분까지 허용한다. 기기 시각만 있는 미전송분, 마감 후 생긴 사건과 과거 주 신규 증빙은 거절한다. 자정 전 증빙이 없는 정상 입항은 새 주에 처음 확인된 경우 그 주에만 센다. 원본 증빙과 주간 요약을 더하지 않고 가장 최신의 유효한 버전으로 교체한다.</li>
+<li><code>firebase.database.rules.json</code>에서 본인 실적만 제출하게 하고 주차·허용 시각·작업 ID·버전·항목 범위를 확인한다. 일반 선장은 주간 결과와 보상 수령권을 새로 쓸 수 없다. 마감 후에는 기존 <code>.github/workflows/collection-operations.yml</code>의 첫 성공 실행에서 주간 전용 집계를 추가하는 안을 검토한다. 현재 일정상 월요일 오전 9시 17분이 첫 후보이며 지연되면 ‘집계 중’으로 둔다. 작업 권한은 해당 주간 입력 읽기와 결과·기념 해도 수령권 쓰기에 한정한다. 전체 개인 저장을 읽지 않는다.</li>
+<li>집계는 주차와 규칙 버전별로 결과를 한 번 확정한다. 누락된 주를 먼저 확인하며 실패 시 같은 입력으로 재실행해 중복 보상과 누적 기록 초기화를 막는다. 최근 두 주의 실적 요약과 지난주 순위를 제공하고, 장기 보관은 주간 상위 기록과 미수령 보상에 필요한 최소 정보로 제한한다.</li>
+<li><strong>검증 순서</strong>는 계산 단위 검사 → 격리된 Firebase 에뮬레이터의 권한·동시 처리 → PC·모바일 목록·복귀·재접속 확인이다. 일요일 23시 59분 59초, 월요일 0시, 0시 15분 경계와 오프라인·반복 발행·예약 작업 실패를 재현한다. 기존 누적 순위와 축복 대상이 달라지지 않는지 함께 확인한다.</li>
+</ol>
+</div><footer><a href="#n11">← 이전 · 11</a><a href="#n13">다음 · 13 지도 중심의 화면 재설계 →</a></footer></article>
+<article id="n13"><header class="headline"><div class="over">화면과 조작　/　13 · 34</div><h1>지도 중심의 화면 재설계</h1></header><div class="prose"><details class="intro"><summary>이 분야의 공통 기준</summary><p><strong>계획 단계</strong> · 현재 소스에서 확인한 동작과 변경할 내용을 구분한다. 아래 수치와 배치는 첫 시안의 권장값이다. 기존 항해·거래·발견 규칙과 선장 기록을 보존한다.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 표"><table>
+<thead>
+<tr>
+<th>묶음</th>
+<th>선장이 체감할 변화</th>
+<th>함께 검증할 번호</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>항해·육상</td>
+<td>이동 중 지도가 넓어지고 멈춤과 복귀가 손에 닿는다.</td>
+<td>13·14·17·21·22·28, 성능 측정 32</td>
+</tr>
+<tr>
+<td>메뉴·기록</td>
+<td>읽던 소문과 거래 목록으로 돌아가며 완료 항목을 접는다.</td>
+<td>15·16·23~26, 계획서 1과 단서 6</td>
+</tr>
+<tr>
+<td>거래·장비</td>
+<td>살 수 있는 수량과 교체 후 실제 효과를 행동 전에 안다.</td>
+<td>18·19·27, 교역로 2와 도시·직업 3~4</td>
+</tr>
+<tr>
+<td>저장·공개 정보</td>
+<td>마지막 저장과 순위 반영 시점을 구분한다.</td>
+<td>20, 주간 기록 12와 운영 조회 29</td>
+</tr>
+</tbody></table></div>
+<p>이 문서의 소스 경로는 별도 표시가 없으면 <code>dist/</code> 기준이다. 모바일 검증 기준은 360×800·390×844, PC는 1366×768이다. 추가로 320px 폭, 가로 모드, 850px과 851px 경계, 글자 확대와 가상 키보드를 확인한다.</p>
+</details><p><strong>현재</strong> · <code>ux.css</code>의 모바일 지도 기본 높이는 52dvh다. <code>app.js</code>의 <code>renderHUD</code>가 육상에서 자동 이동 중에도 방향패드를 표시한다. <code>index.html</code>에는 같은 <code>mobile-era</code> 식별자가 두 번 나온다. PC에서 미니맵이 확대·축소 도구 영역까지 덮을 수 있다.</p>
+<p><strong>제안 화면</strong></p>
+<div class="scroll" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 표"><table>
+<thead>
+<tr>
+<th>상태</th>
+<th>지도 주변에 항상 둘 정보와 동작</th>
+<th>눌러서 열 내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>자동 항해</td>
+<td>목적지·남은 항해일·정지, 짧은 진행 막대</td>
+<td>남은 해리, 실제 예상 시간, 보급 여유, 운하·통행료</td>
+</tr>
+<tr>
+<td>육상 자동 이동</td>
+<td>남은 칸·멈춤·상륙지 복귀</td>
+<td>수송 수단, 화물, 탐험 면적, 개량·이동 내역</td>
+</tr>
+<tr>
+<td>직접 조종</td>
+<td>방향패드·정지·자동 전환</td>
+<td>장비, 이동 설명, 지도 설정</td>
+</tr>
+<tr>
+<td>정박·내륙 도시</td>
+<td>현재 지명과 이용 가능한 교역·주점 진입</td>
+<td>지도 바로 아래에 항구 또는 도시 패널을 열고 확장·축소</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>모바일</strong> · 상단 로고·시대·현금·적재·보급은 두 줄 안으로 정리하고 시대 버튼은 하나만 둔다. 자동 이동 기본 상태에서 지도 높이는 브라우저가 실제로 보여 주는 높이의 70~80%를 목표로 한다. 예를 들어 높이 844px에서 75%는 약 633px다. 이동 정보는 한두 줄로 줄이고 기본 높이는 48px에서 64px 사이로 둔다. 작은 가로 화면과 글자 확대 시 버튼 접근성과 안전 영역을 우선한다.</li>
+<li><strong>위치 충돌</strong> · 지도 상단과 하단에 각각 하나의 안내 영역을 둔다. 주변 조사·입항·승선처럼 즉시 필요한 동작이 생기면 상세 숫자를 접어 자리를 확보한다. 정지 버튼은 계속 보이게 한다. 상륙지에 도착하면 복귀 자리에 승선 가능 여부를 표시한다. 17번 하단에 같은 동작이 있으면 지도 위에서는 한 번만 제공한다.</li>
+<li><strong>PC</strong> · 우측 도구 열의 실제 너비와 여백 12px를 제외한 곳에 미니맵을 둔다. 폭이 부족하면 미니맵을 접어 제목으로 남기고, 공간이 회복되면 사용자가 지정한 펼침 상태를 복원한다. 자동으로 접은 결과를 사용자 설정에 덮어쓰지 않는다.</li>
+<li><strong>연결</strong> · <code>index.html</code>, <code>ux.css</code>, <code>expedition.css</code>, <code>app.js</code>, <code>overland-ui.js</code>에서 같은 이동 상태를 사용한다. 크기 변경 시 카메라 중심·배율·목적지를 보존하고 위치 저장이나 경로 재계산을 유발하지 않는다.</li>
+<li><strong>통과 기준</strong> · 세 기준 화면에서 자동 출항 → 직접 조종 → 상륙 → 육로 이동 → 귀환 → 승선을 따라간다. 지도 터치가 버튼 뒤로 전달되지 않고 멈춤과 복귀가 한 번에 작동해야 한다. 지구본·평면지도 모두 확대·축소, 현재 위치, 조사 버튼과 겹치지 않아야 한다.</li>
+</ul>
+</div><footer><a href="#n12">← 이전 · 12</a><a href="#n14">다음 · 14 지도 디자인 고도화 →</a></footer></article>
+<article id="n14"><header class="headline"><div class="over">화면과 조작　/　14 · 34</div><h1>지도 디자인 고도화</h1></header><div class="prose"><p><strong>표현 순서</strong> · 현재 <code>chart-terrain.js</code>의 화면 주변 조각 로딩과 <code>overland-ui.js</code>의 육상 지형 캐시를 유지한다. 기본 지형과 육상 그림, 탐험 안개, 알려진 항구·도시·지명, 경로와 이동체 순으로 겹친다.</p>
+<ol>
+<li>밝은 종이 바탕을 유지한다. 연안은 옅은 청록, 외해는 푸른색으로 구분하고, 산등성이 음영과 사막·초원·삼림 무늬를 얹는다. 수심 자료가 없는 곳은 해안거리 기반 장식으로만 처리하고 실제 수심 수치나 항행 가능 표시로 쓰지 않는다.</li>
+<li>강과 해안은 화면용 외곽선만 부드럽게 잇는다. 통행을 막는 강·산맥, 바다 경계와 육상 이동 가능 칸은 기존 판정을 따른다. 미탐험 구간의 질감이 이웃 칸에 번지지 않도록 안개를 마지막 지형 마스크로 적용한다. 현재 시야·기탐험 안개·미탐험 짙은 안개를 해상과 육상에서 일관되게 유지한다.</li>
+<li>알려진 항구·도시만 이미 제공되는 성장 정보에 맞춰 부두·건물 외형을 바꾼다. 성장 정보가 없는 곳은 기본 외형을 쓴다. 최근 이동 궤적은 자기 화면에서만 최대 20개 지점을 저장해 수초 동안 옅어지게 한다. 구조·순간 이동·승선 전환이나 지도 끝을 가로지를 때 선을 끊는다.</li>
+<li>정적 조각은 빌드할 때 생성해 버전별 재사용하고 새 효과는 화면 밖에서 멈춘다. 지명 배치 간격과 미니맵 캐시를 유지한다. 서버에 이동 궤적을 쓰거나 지형을 매 프레임 요청하지 않는다.</li>
+</ol>
+<p><strong>성능과 복구</strong> · 32번과 동일한 세 기준 화면에서 기존·개선 지도를 같은 기기, 경로, 배율, 안개 및 초기 캐시 상태로 비교한다. 해상·육상 자동 이동과 직접 조종을 각각 30초씩 3회 측정한다. 프레임 소요시간 상위 5% 경계값의 3회 중앙값이 기존보다 10% 넘게 늘면 효과를 조정한 뒤 재측정한다. 실행 중에는 화면이 보이는 동안 3초 구간 2회 연속으로 초당 25프레임 미만이면 궤적과 세부 음영을 먼저 줄인다. 계속 느리거나 조각 로딩이 실패하면 기존 지형으로 즉시 복귀한다. 전환은 한 세션에서 반복하지 않으며 안개·경로·조작은 유지한다.</p>
+<p><strong>통과 기준</strong> · 같은 출발점과 목적지에서 신구 지도의 이동 가능 여부·정박·발견·탐험 면적이 일치해야 한다. 강 건너 자동 경로, 확대 육상 해안, 지도 경계, 미탐험 인접 칸, 저성능 전환과 지도 조각 누락을 포함한다.</p>
+</div><footer><a href="#n13">← 이전 · 13</a><a href="#n15">다음 · 15 버튼과 정보의 중요도 구분 →</a></footer></article>
+<article id="n15"><header class="headline"><div class="over">화면과 조작　/　15 · 34</div><h1>버튼과 정보의 중요도 구분</h1></header><div class="prose"><ul>
+<li><strong>공통 규칙</strong> · <code>style.css</code>, <code>ux.css</code>, <code>expedition.css</code>의 공용 버튼 스타일을 역할별로 통일한다. 현재 화면의 출항·구매·확정 중 주요 동작 하나에 진한 청록색을 쓴다. 일반 동작은 아이보리, 완료는 녹색과 체크, 주의는 주황색과 경고문, 취소하기 어려운 행동은 붉은색과 구체적인 동사, 희귀 대상은 금색 테두리와 이름표를 쓴다.</li>
+<li><strong>상태</strong> · 선택은 테두리와 눌림 상태, 비활성은 이유와 해제 조건을 함께 표시한다. 처리 중에는 버튼 폭을 유지하고 ‘확인 중’으로 바꾸며 중복 입력을 막는다. 즉시 정지 같은 필수 조작은 일반 선택 버튼과 독립시킨다.</li>
+<li><strong>기기와 검증</strong> · 모바일 주요 터치 영역은 최소 44×44px를 목표로 한다. PC에서는 키보드 초점을 분명히 표시하고 일반 본문과 배경의 명암비 목표를 4.5대 1로 둔다. 색을 제거한 화면에서도 선택·완료·위험·구매 불가를 구분하고 글자가 커져도 긴 버튼명이 잘리지 않는지 확인한다. 상태는 현재 UI에서 계산해 별도 저장하지 않는다.</li>
+</ul>
+</div><footer><a href="#n14">← 이전 · 14</a><a href="#n16">다음 · 16 이전 화면으로 돌아가기 →</a></footer></article>
+<article id="n16"><header class="headline"><div class="over">화면과 조작　/　16 · 34</div><h1>이전 화면으로 돌아가기</h1></header><div class="prose"><p><strong>현재</strong> · <code>app.js</code>의 <code>showModal</code>은 기존 창 내용을 교체하고 <code>ux.js</code>의 하단 창은 열릴 때 스크롤을 맨 위로 옮긴다. 창을 열던 버튼과 실제로 읽던 항목이 달라질 수 있다.</p>
+<ul>
+<li><strong>이동 흐름</strong> · ‘도감 → 미발견 유물 → 읽은 소문 → 항구 정보’에서 닫기를 세 번 누르면 같은 카드가 보이던 도감으로 돌아온다. PC 닫기·Esc, 모바일 닫기·브라우저 뒤로가기와 하단 패널 복귀를 같은 동작으로 묶는다. 첫 화면에서 뒤로가기는 브라우저 기본 동작을 유지한다.</li>
+<li><strong>보존 범위</strong> · 화면 종류·대상 ID·탭·검색어·정렬·필터·펼침 항목·목록 맨 위 행 ID와 상대 위치·초점을 현재 탭의 메모리에 최근 10단계까지 보관한다. 브라우저 기록에는 화면 구분용 식별자만 둔다. 탭과 정렬 변경은 현재 기록을 교체한다. 목록이 다시 그려진 뒤 행 위치를 복원하고 해당 행이 사라졌으면 이웃 행으로 이동한다.</li>
+<li><strong>예외</strong> · 확정 거래나 보상 지급 후에는 목록의 최신 잔액과 재고를 반영한다. 뒤로가기와 앞으로가기로 매매·의뢰·출항을 재실행하지 않는다. 요청 처리 중 닫아도 결과는 한 번만 반영한다. 오래된 응답이 다른 창을 덮지 않도록 현재 화면과 요청 식별자를 대조한다. 실제 출항·상륙·계정 전환 시 더 이상 유효하지 않은 경로를 비운다.</li>
+<li><strong>저장과 검증</strong> · 기존 최고가 정렬 기억은 유지한다. <code>rumor-ui.js</code>와 <code>inland-ui.js</code>의 필터·목록 위치는 화면별로 구분하고 소문 원문이나 거래 견적은 브라우저 기록에 담지 않는다. 내 도감과 타인 도감 간 비공개 정보가 섞이지 않고, 뒤로가기 한 번에 정확히 한 화면씩 복귀해야 한다.</li>
+</ul>
+</div><footer><a href="#n15">← 이전 · 15</a><a href="#n17">다음 · 17 상황에 따라 변하는 모바일 버튼 →</a></footer></article>
+<article id="n17"><header class="headline"><div class="over">화면과 조작　/　17 · 34</div><h1>상황에 따라 변하는 모바일 버튼</h1></header><div class="prose"><p><strong>현재와 설정</strong> · <code>ux.js</code>의 <code>currentQuick</code>, <code>applyQuick</code>은 가운데 두 자리의 편집을 지원한다. 기존 사용자는 기본 구성과 편집값을 유지한다. ‘더보기 → 조작·화면 설정 → 하단 버튼’에서 ‘고정’과 ‘상황별’을 선택한다. 새 선장에게는 상황별 구성을 제안한다. 모드만 기기 설정에 추가하고 고정 두 자리와 더보기 고정 네 자리는 덮어쓰지 않는다.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 표"><table>
+<thead>
+<tr>
+<th>상태</th>
+<th>첫째</th>
+<th>둘째</th>
+<th>셋째</th>
+<th>넷째</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>항구 정박</td>
+<td>출항</td>
+<td>교역</td>
+<td>주점</td>
+<td>더보기</td>
+</tr>
+<tr>
+<td>해상 이동</td>
+<td>정지</td>
+<td>항구 찾기</td>
+<td>화물</td>
+<td>더보기</td>
+</tr>
+<tr>
+<td>해상 정지</td>
+<td>항해</td>
+<td>항구 찾기</td>
+<td>화물</td>
+<td>더보기</td>
+</tr>
+<tr>
+<td>육상 이동</td>
+<td>정지</td>
+<td>상륙지 복귀</td>
+<td>화물</td>
+<td>더보기</td>
+</tr>
+<tr>
+<td>육상 정지</td>
+<td>이동</td>
+<td>상륙지 복귀 또는 승선</td>
+<td>화물</td>
+<td>더보기</td>
+</tr>
+<tr>
+<td>내륙 도시 이용 중</td>
+<td>이동</td>
+<td>교역</td>
+<td>주점</td>
+<td>더보기</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>판정</strong> · 현재 조작 중인 도시 → 육상 탐사대 → 해상 이동·정지 → 선박 정박 순서로 판정한다. 상륙 후 배가 정박 중이어도 육상 버튼을 쓴다. 도시 옆을 자동으로 지나갈 때는 정지를 유지한다. ‘출항’은 목적지 선택 또는 준비 확인 화면을 열고 ‘화물’은 현재 이동체의 화물을 연다. 도시 교역과 주점은 <code>inland-ui.js</code>에 연결한다.</li>
+<li><strong>예외와 검증</strong> · 경로 계산 중 정지는 요청까지 취소한다. 귀환 중에는 복귀 중복 요청을 막고 상륙지의 승선 가능 여부는 기존 거리 판정을 따른다. 버튼을 누른 채 입항해 상태가 바뀌면 손을 뗄 때 새 동작을 실행하지 않는다. PC 가로 전환과 재접속 후에도 편집값을 유지하고 이용 불가능한 주점 등은 사유를 알린다. 모바일 통계에는 실제 선택한 기능을 기록해 자리 이동으로 집계가 바뀌지 않도록 한다.</li>
+</ul>
+</div><footer><a href="#n16">← 이전 · 16</a><a href="#n18">다음 · 18 거래 수량 조절 개선 →</a></footer></article>
+<article id="n18"><header class="headline"><div class="over">화면과 조작　/　18 · 34</div><h1>거래 수량 조절 개선</h1></header><div class="prose"><p><strong>대상</strong> · 온라인 거래창 <code>business-ui.js</code>의 <code>paintTrade</code>와 <code>ux.js</code>의 기존 거래 입력 화면에 공통 수량 선택기를 붙인다. 가격과 거래 확정은 각 화면의 기존 규칙을 유지한다. 2번 항로 견적과 19번 효과 계산에도 같은 한도와 가격을 전달한다.</p>
+<ol>
+<li>기본 수량은 가능한 경우 1상자다. 직접 입력, 한 상자씩 증감, 1·5·10·50·100·절반·최대 버튼을 제공한다. 절반은 실제 최대의 절반을 버림한다. 작은 화면에서는 자주 쓰는 수량부터 두 줄 안에 배치하고 중복·범위 밖 값은 27번에 따라 제거한다.</li>
+<li>구매에서 ‘보급 ○일분 남기기’를 선택하면 기존 자동 보급 목표를 초기값으로 제시한다. 미설정 시 선단 최대 범위 안에서 10일을 제안한다. 기존 자동 보급 설정은 변경하지 않는다. 보급량이 목표를 넘으면 그대로 두고 부족한 일수에 필요한 공간과 예상 보급비만 남긴다. 이 조작으로 보급을 사거나 버리지 않는다.</li>
+<li>남겨 둘 칸은 <code>supplySpace</code>로 구한 목표 칸에서 현재 보급 칸을 뺀 양수 부분이다. 구매 가능한 칸은 <code>capacity - usedSpace - 남겨 둘 칸</code>을 0 이상으로 제한한다. 장비·위탁 화물·정산 보관 화물이 차지하는 칸과 선박별 보급 공간 절약을 포함한다. 예를 들어 총 100칸 중 77칸을 사용하고 추가 보급 자리가 5칸 필요하면 공간 한도는 18상자다.</li>
+<li>시간·시세·정책을 한 번 읽어 같은 시점의 견적으로 계산한다. 실제 구매 최대는 공간과 재고, 현행 1회 상한 1,000상자, 보급비를 뺀 가용 잔액을 모두 만족하는 가장 큰 정수다. 세금·할인·증서를 포함한 최종 지불액으로 판정한다. 특산품의 성장단계와 <strong>재고 30상자 이상</strong> 조건은 먼저 검사한다. 판매는 처분할 수 있는 보유량과 거래 상한을 따른다.</li>
+<li>거래 후 금액·사용 칸·남은 칸·현재 보급·목표까지 확보한 칸을 예상치로 구분한다. 입력 중 계산은 기기에서 처리한다. 확정 시 기존 거래 처리에서 정책·재고·시세를 다시 검증하고 변경된 경우 새 총액을 보여 준 뒤 다시 확정받는다. 전량에 동일한 직전 단가를 적용하고 다음 견적부터 변동분을 반영한다.</li>
+</ol>
+<p><strong>통과 기준</strong> · 수량 0·1·5·10·999·1,000·1,001, 빈칸·소수·음수, 세금 포함 잔액이 1 D 모자란 경우, 특산품 재고 29·30, 선단 교체, 보급 초과 및 다른 선장의 동시 구매를 확인한다. 불가능한 입력은 이유를 표시하고 확정을 막는다. 입력마다 서버를 읽지 않으며 연속 탭·재시도에도 한 번만 정산한다.</p>
+</div><footer><a href="#n17">← 이전 · 17</a><a href="#n19">다음 · 19 부선장·아이템 효과 비교 →</a></footer></article>
+<article id="n19"><header class="headline"><div class="over">화면과 조작　/　19 · 34</div><h1>부선장·아이템 효과 비교</h1></header><div class="prose"><p><strong>현재와 변경</strong> · <code>rumor-ui.js</code>의 부선장 일부 능력 미리보기와 <code>business-ui.js</code>의 판매 효과 상세를 확장한다. 부선장 동행·해제, 장비 장착·교체·해제에서 현재 선단과 변경 가정 선단을 나란히 비교한다. 비교만으로 소모품이나 거래 증서를 사용하지 않는다.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 표"><table>
+<thead>
+<tr>
+<th>비교 항목</th>
+<th>계산 및 표시 원칙</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>속도·적재량·보급</td>
+<td><code>ship-rules.js</code>에서 배별 기본 해상 가산 20% 상한 적용 후 기존 연안 특성과 기념 깃발 등을 반영한다. 선단의 최저 속도, 강 속도, 적재량, 최대 보급 및 실제 빈칸을 별도로 비교한다.</td>
+</tr>
+<tr>
+<td>구매</td>
+<td><code>commerce.js</code>의 일반 상품 총액 기준 구매 할인 3% 상한과 특산품 제외 조건을 따른다. 세금과 구매 증서는 현재 정산 순서를 유지한다.</td>
+</tr>
+<tr>
+<td>판매</td>
+<td><code>rumor-progress.js</code>의 <code>saleBonusDetails</code>에서 항구·지역·상품 조건을 확인한다. 일반 가산은 세후 금액에 합산 상한 3%를 적용한다. 증서와 축복은 기존 별도 계산 결과를 보여 준다.</td>
+</tr>
+<tr>
+<td>기타 능력</td>
+<td>내구도·탐험 시야·소모량 등 해당 후보가 바꾸는 값만 보인다. 조건이나 수치가 정해지지 않은 항목에는 ‘대상 선택 필요’ 또는 적용 조건을 적는다.</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>연결</strong> · 3번 도시와 4번 직업에서 같은 종류의 가산을 추가할 때 동일한 공통 계산 함수에 넣는다. 새로운 중복 배율을 따로 곱하지 않는다. 항로·거래 견적, 장착 미리보기, 실제 처리 결과 모두 같은 대상과 기준 시각을 사용한다.</li>
+<li><strong>표시</strong> · 모바일은 바뀌는 항목을 먼저 3줄까지 보여 주고 나머지는 ‘전체 효과’로 펼친다. PC에서는 현재·변경 후·증감·사유를 표로 표시한다. 합산 4%라도 기존 판매율이 이미 3%면 ‘적용 3% → 3% · 상한 도달’로 안내한다. 선단에서 더 느린 배 때문에 최종 속도가 같으면 해당 배 이름을 표시한다.</li>
+<li><strong>예외와 검증</strong> · 적재 초과·보급 초과·파견 중·중복 장착 등 기존 불가 조건은 미리 안내한다. 비교 중 선단·도시·장비가 바뀌면 다시 계산한다. 장착 전후 세이브를 비교해 미리보기 단계의 변경이 없고, 동일 시점의 실제 장착 및 거래 결과가 표시한 값과 일치해야 한다.</li>
+</ul>
+</div><footer><a href="#n18">← 이전 · 18</a><a href="#n20">다음 · 20 저장·랭킹 상태 표시 개선 →</a></footer></article>
+<article id="n20"><header class="headline"><div class="over">화면과 조작　/　20 · 34</div><h1>저장·랭킹 상태 표시 개선</h1></header><div class="prose"><p><strong>현 상태</strong> · 이번 검토 시점의 로컬 <code>public-stats.js</code>에는 <code>openPortVisitCount</code>가 있으나 <code>app.js</code>의 <code>visited-stat</code>과 <code>atlas-count</code>는 방문 배열 길이를 그대로 쓴다. 이 로컬 변경의 운영 배포 여부와 전체 선장의 재집계 여부는 별도로 확인해야 한다.</p>
+<ul>
+<li><strong>공통 기준</strong> · 개설·승격 정보가 적용된 <code>ACTIVE_PORT_BY_ID</code>와 고유 방문 ID의 교집합을 방문 수로 쓰고, 같은 목록의 고유 ID 수를 분모로 쓴다. 발견만 한 항구와 내륙 도시는 방문 항구에 합산하지 않는다. 현재 목록 밖의 과거 유효 방문은 별도 표시하고 중복·알 수 없는 ID는 진단 대상으로 구분한다. 원본 이력, 이미 획득한 보상과 의뢰 진척을 보존한다.</li>
+<li><strong>반영 경로</strong> · 항구 찾기·내 현황·공개 선장 목록·방문 순위·관련 종합 점수에 동일한 정의를 적용한다. 개설 정보가 로딩 중이면 마지막 확인값과 ‘확인 중’을 보여 주고 임시로 낮아진 값을 게시하지 않는다. 개설·폐쇄·승격 시 방문 기록을 다시 대조한다. 예를 들어 현재 94개를 모두 방문하고 폐쇄 항구 한 곳도 다녀왔다면 ‘운영 항구 94/94 · 과거 방문 1곳’으로 표시한다.</li>
+<li><strong>상태별 안내</strong> · PC는 저장 표시, 모바일은 상태줄을 누르면 상세를 연다. 개인 저장은 <code>account.js</code>의 서버 반영 성공 시각과 저장 버전을 기준으로 표시한다. 공개 순위는 <code>multiplayer.js</code>, 공개 도감은 <code>collection-profile.js</code>가 각각 쓰기 성공·변경 없음·대기·실패를 반환하게 한다. 변경이 없는 동일 내용은 재전송하지 않는다. 종합 순위처럼 예약 집계하는 결과에는 마지막 집계 시각을 따로 붙인다.</li>
+<li><strong>복구</strong> · 예를 들어 ‘저장 완료 14시 32분 · 방문 순위 반영 대기 · 공개 도감 최신’으로 표시한다. 연결이 돌아오면 해당 선장의 가장 최근 미반영 내용만 재시도한다. 이전 세션과 낮은 버전 응답은 최신 상태를 덮지 못하게 한다. 사용자에게 저장 실패와 공개 정보 지연을 구별해 알리고 공개 갱신 때문에 본 저장을 반복하지 않는다.</li>
+<li><strong>운영 전 검증</strong> · 과거 공개 숫자만으로 특정 항구 1개를 일괄 차감하지 않는다. 기존 집계 도구의 현재 저장 형식 지원과 접근 권한을 확인하고, 동일한 개항 목록으로 변경 전후 차이만 먼저 산출한다. 실제 반영 단계에서만 영향받은 공개 집계를 최신 버전 조건부로 갱신하고 오프라인 선장도 포함해 대조한다. 판정 불가 항목은 보류하고 원인을 남긴다.</li>
+<li><strong>통과 기준</strong> · 폐쇄·재개항, 미방문 신규 항구 개설, 중복 방문, 오프라인 선장, 공개 쓰기 실패, 다른 기기 접속을 각각 검증한다. 재접속 후 네 화면의 방문 수가 같고 지연 중에는 마지막 성공 시각을 확인할 수 있어야 한다.</li>
+</ul>
+</div><footer><a href="#n19">← 이전 · 19</a><a href="#n21">다음 · 21 고정 날씨 표시 정리 →</a></footer></article>
+<article id="n21"><header class="headline"><div class="over">화면과 조작　/　21 · 34</div><h1>고정 날씨 표시 정리</h1></header><div class="prose"><ul>
+<li><code>index.html</code>의 고정 ‘순풍’ 자리를 <code>app.js</code>의 경로 예상치와 연결한다. 목적지가 있으면 ‘도착 후 보급 2.4일 여유’처럼 표시하고 부족하면 필요한 일수를 올림해 표시한다. 확정 전 견적과 실제 이동 중 남은 소모량을 구분한다.</li>
+<li>경로가 없을 때는 현재 보급, 육상에서는 귀환 방향과 거리, 실제 적용되는 날씨 효과가 있을 때만 날씨 설명을 제공한다. 기존 계산 결과를 재사용한다. 운하 사용과 선단 구성 변경, 보급 부족 경계에서 출항 판정과 경고 방향이 같은지 확인한다.</li>
+</ul>
+</div><footer><a href="#n20">← 이전 · 20</a><a href="#n22">다음 · 22 자동 이동 중 방향키 숨기기 →</a></footer></article>
+<article id="n22"><header class="headline"><div class="over">화면과 조작　/　22 · 34</div><h1>자동 이동 중 방향키 숨기기</h1></header><div class="prose"><ul>
+<li><code>app.js</code>에서 육상 여부만으로 방향패드를 켜는 조건을 제거한다. 해상은 선박 조작 모드, 육상은 <code>overland-ui.js</code>의 현재 조작 모드를 따른다. 자동 이동 중에는 패드를 접고 정지와 직접 전환을 남긴다. 수동 전환 시 즉시 기존 좌우 손잡이 설정으로 패드를 연다.</li>
+<li>모드 전환·터치 취소·창 비활성화 때 눌린 방향과 반복 입력을 해제한다. 경로 계산 중 정지 후 뒤늦게 도착한 경로는 폐기한다. PC 방향키·WASD·Space와 모바일 길게 누르기를 유지하고 문자 입력 중에는 이동하지 않는다. 13·14번의 세 화면에서 각 30초씩 3회 모드를 바꿔도 배·탐사대가 저절로 계속 움직이지 않아야 한다.</li>
+</ul>
+</div><footer><a href="#n21">← 이전 · 21</a><a href="#n23">다음 · 23 반복되는 설명 문구 축소 →</a></footer></article>
+<article id="n23"><header class="headline"><div class="over">화면과 조작　/　23 · 34</div><h1>반복되는 설명 문구 축소</h1></header><div class="prose"><ul>
+<li>첫 출항·거래·육상 이동 등 첫 이용에는 한 줄 도움말과 ‘자세히’를 제공한다. 확인한 안내의 ID와 문구 버전만 선장별 기기 설정에 보관한다. 중요한 규칙이 바뀌면 해당 안내만 다시 보여 준다.</li>
+<li><code>ux.js</code>의 ‘현재 화면 도움말’과 게임 설명서에서 다시 읽을 수 있게 한다. 보급 부족·기한·비용·거래 제한은 항상 해당 행동 옆에 남긴다. 저장소 사용 불가 시에도 진행을 막지 않으며 첫 실행, 재방문, 새 안내 버전을 확인한다.</li>
+</ul>
+</div><footer><a href="#n22">← 이전 · 22</a><a href="#n24">다음 · 24 중복 진입 버튼 통합 →</a></footer></article>
+<article id="n24"><header class="headline"><div class="over">화면과 조작　/　24 · 34</div><h1>중복 진입 버튼 통합</h1></header><div class="prose"><ul>
+<li><code>app.js</code>, <code>ux.js</code>, <code>menu-finder.js</code>에서 같은 기능의 목적지와 표시 이름을 대조한다. 예를 들어 세계지도와 지구본은 같은 지도 화면으로 연결하고 보기 방식만 전환한다. 이전 검색명과 사용자가 고정한 바로가기 ID는 별칭으로 연결한다.</li>
+<li>대표 메뉴 외에 문맥상 필요한 출항·복귀·조사와 사용자가 고정한 항목은 보존한다. 신규 상단 버튼 추가를 줄이고 기존 분류와 검색에 등록한다. 검색·화면 안내·초보 이야기에서 같은 목적지를 열 수 있고 한 번 눌러 이용 통계가 중복 집계되지 않는지 확인한다.</li>
+</ul>
+</div><footer><a href="#n23">← 이전 · 23</a><a href="#n25">다음 · 25 완료된 의뢰와 소문 접기 →</a></footer></article>
+<article id="n25"><header class="headline"><div class="over">화면과 조작　/　25 · 34</div><h1>완료된 의뢰와 소문 접기</h1></header><div class="prose"><ul>
+<li><code>guild-ui.js</code>, <code>rumor-ui.js</code>, <code>inland-ui.js</code>에서 ‘전체’는 진행 가능 항목을 위에 두고 완료 묶음을 ‘완료 N건’으로 접는다. ‘미완료’에는 완료 묶음을 숨기고, ‘완료’를 직접 누르면 목록을 바로 펼친다. 보고·보상 수령이 남아 있는 의뢰는 ‘보고 가능’으로 계속 노출한다.</li>
+<li>주점은 해당 거점의 소문만, 소문노트는 읽은 소문만 대상으로 한다. 미열람 소문 원문과 정답은 노트·완료 건수에서 유추되지 않게 한다. 16번으로 복귀할 때 필터와 펼침을 유지한다. ‘완료’만 있는 경우, 진행 중 보상 수령, 모든 항목이 비어 있는 경우를 확인한다.</li>
+</ul>
+</div><footer><a href="#n24">← 이전 · 24</a><a href="#n26">다음 · 26 긴 항구 설명 요약 →</a></footer></article>
+<article id="n26"><header class="headline"><div class="over">화면과 조작　/　26 · 34</div><h1>긴 항구 설명 요약</h1></header><div class="prose"><ul>
+<li><code>app.js</code>의 <code>renderPanel</code>과 기존 ‘항구와 상품 이야기’ 펼침을 연결한다. 지역과 대표 상품 등 한 줄 요약을 먼저 보여 주고 긴 역사·지역·상품 설명과 출처는 본문에 보존한다. 모바일에서는 요약만 말줄임 처리하고 이름·소유자·거래 제한은 별도로 표시한다.</li>
+<li>기존 정적 자료를 재사용한다. 같은 항구로 복귀하면 펼침 위치를 복원하고 다른 항구 선택 시 해당 항구의 요약으로 갱신한다. 긴 이름, 소유자 변경, 설명이 짧은 항구, 역사 자료가 없는 개발항에서 빈 펼침 버튼과 이전 항구 내용이 남지 않아야 한다.</li>
+</ul>
+</div><footer><a href="#n25">← 이전 · 25</a><a href="#n27">다음 · 27 구매 불가능한 수량과 중복 버튼 제거 →</a></footer></article>
+<article id="n27"><header class="headline"><div class="over">화면과 조작　/　27 · 34</div><h1>구매 불가능한 수량과 중복 버튼 제거</h1></header><div class="prose"><ul>
+<li>18번에서 계산한 최대치를 기준으로 0 이하와 초과값을 지우고 같은 정수는 한 번만 보인다. 중복 시 ‘최대 N’을 우선한다. 예를 들어 최대 5이면 ‘1 · 절반 2 · 최대 5’, 최대 1이면 ‘최대 1’만 둔다. 버튼이 확정 직전 수량을 몰래 바꾸지 않게 한다.</li>
+<li>최대 0이면 확정과 수량 버튼을 비활성화하고 잔액·보급 공간·재고·거래 자격 중 실제 원인을 안내한다. 시세 변경 후 선택량이 새 최대를 초과하면 새 최대를 제시하고 다시 선택받는다. 구매와 판매에서 같은 수량이 두 번 뜨지 않는지 확인한다.</li>
+</ul>
+</div><footer><a href="#n26">← 이전 · 26</a><a href="#n28">다음 · 28 반복 알림 통합 →</a></footer></article>
+<article id="n28"><header class="headline"><div class="over">화면과 조작　/　28 · 34</div><h1>반복 알림 통합</h1></header><div class="prose"><ul>
+<li><code>app.js</code>의 <code>toast</code>는 이미 보급 부족 및 동일 유형·문구를 한 장으로 합친다. 이를 원인·대상·행동 단위로 확장해 같은 목적지의 부족량이 바뀌면 기존 숫자와 만료 시간만 갱신한다. 다른 거래의 영수증이나 서로 다른 중요 경고는 합치지 않는다.</li>
+<li>모바일은 일반 알림 한 장, PC는 두 장까지 두고 나머지는 순서대로 표시한다. 저장 실패·세션 인계 등 조치가 필요한 상태는 20번의 상태 영역에 남긴다. 안내는 화면 안에서 줄바꿈하고 정지·조사·방향키와 하단 메뉴의 터치를 막지 않게 한다. 새 서버 전송은 없다.</li>
+<li>같은 보급 경고 10회와 서로 다른 중요 알림 2건을 섞어 보급 경고는 최신 한 장만 남고 두 경고는 각각 확인되는지 검증한다. 화면 회전과 창 닫기 뒤에 사라진 알림의 타이머가 새 알림을 제거하면 안 된다.</li>
+</ul>
+</div><footer><a href="#n27">← 이전 · 27</a><a href="#n29">다음 · 29 바람의 항로 전용 MCP →</a></footer></article>
+<article id="n29"><header class="headline"><div class="over">운영과 콘텐츠 제작　/　29 · 34</div><h1>바람의 항로 전용 MCP</h1></header><div class="prose"><details class="intro"><summary>이 분야의 공통 기준</summary><p><strong>목표</strong>는 운영자의 질문에 근거가 있는 짧은 답을 주고, 업데이트 전에 이동·거래·화면 오류를 찾는 것이다. 아래 도구명과 수치는 설계안이다. 설치, 운영 데이터 조회, 자동 작업 등록은 이번 계획에서 실행하지 않는다.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 표"><table>
+<thead>
+<tr>
+<th>이용자</th>
+<th>필요한 일</th>
+<th>담당 도구</th>
+<th>실행 위치</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>운영자</td>
+<td>특정 선장의 기록, 수익 차이, 개선제안 확인</td>
+<td>29번 전용 MCP와 30번 Firebase 연결</td>
+<td>운영자 PC에서 요청할 때</td>
+</tr>
+<tr>
+<td>개발자</td>
+<td>새 버전 동작과 화면 가림, 지도 성능 비교</td>
+<td>31번 Playwright와 32번 Chrome DevTools</td>
+<td>격리된 브라우저와 테스트 데이터</td>
+</tr>
+<tr>
+<td>배포 담당자</td>
+<td>검증 결과와 공개 버전 대조</td>
+<td>33번 GitHub 연결</td>
+<td>현재 저장소의 조회 전용 연결</td>
+</tr>
+<tr>
+<td>콘텐츠 편집자</td>
+<td>역사 자료·그림 후보의 출처와 이용 조건 검토</td>
+<td>34번 자료 검색</td>
+<td>제작 환경에서만</td>
+</tr>
+</tbody></table></div>
+</details><p><strong>사용 예시</strong> — 운영자가 “이 선장은 항구 한 곳이 정말 남았나?”라고 물으면 ‘현재 방문 94/94 · 과거 운영 항구 1 · 공개 순위 95 · 집계 기준 차이’처럼 답한다. 이 숫자는 검증 예시다. 게임에 운영 메뉴를 추가하지 않는다.</p>
+<h3>질문을 처리하는 순서</h3>
+<ol>
+<li>운영자 PC의 별도 폴더에서 로컬 프로세스로 실행한다. 게임 배포 폴더인 <code>dist/</code>에는 인증 정보, 사적인 기록, 도구 서버를 넣지 않는다. <a target="_blank" rel="noopener noreferrer" href="https://modelcontextprotocol.io/docs/learn/server-concepts">MCP 도구 정의</a>에 맞춰 각 기능의 입력·출력·오류를 따로 정한다.</li>
+<li>선장 이름은 공백과 문자 형식을 정리한 뒤 공개 명부에서 일치하는 계정을 찾는다. 중복 이름이면 공개 정보로 구별할 수 있는 후보만 제시하고 자동으로 한 명을 골라 비공개 자료를 읽지 않는다.</li>
+<li>공개 요약 → 개항·시대 기준 → 필요한 경우 허용된 선장 한 명의 저장 순으로 확인한다. 기준 버전, 조회 시각, 마지막 동기화 시각, 대상 기간과 빠진 날을 답변에 포함한다. 같은 요청은 합치고 사용자가 새로고침하면 캐시를 비운다.</li>
+<li>자료가 충분하면 ‘확인’, 일부 근거만 있으면 ‘추정’, 권한·기간·버전이 맞지 않으면 ‘확인 불가’로 구분한다. 데이터가 없을 때 0으로 답하지 않는다. 개인 기록을 공개 채팅이나 제안 게시판에 자동 게시하지 않는다.</li>
+</ol>
+<h3>제공할 조회 기능</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 표"><table>
+<thead>
+<tr>
+<th>제안 도구</th>
+<th>입력과 확인 대상</th>
+<th>반환 범위</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>captain_status</code></td>
+<td>선장 한 명과 저장·순위·도감의 최근 상태</td>
+<td>저장 시각, 버전, 동기화 여부. 접속 세션 값과 이메일은 제외</td>
+</tr>
+<tr>
+<td><code>collection_gaps</code></td>
+<td>선장 한 명과 항구·도시·도감·부선장·아이템 중 한 분류</td>
+<td>보유·미보유 수, 현재 시대 가능 여부, 공개 가능한 단서. 플레이어에게 전달할 답에는 미발견 정답과 좌표 제외</td>
+</tr>
+<tr>
+<td><code>compare_ranking</code></td>
+<td>선장 한 명, 항목, 개항 목록과 계산 규칙 버전</td>
+<td>저장으로 계산한 값, 공개값, 차이 원인과 확인할 단계. 갱신 지연과 실제 불일치 구분</td>
+</tr>
+<tr>
+<td><code>economy_report</code></td>
+<td>9번의 기간과 수익원, 필요한 경우 선장 한 명</td>
+<td>집계액, 비용, 순증감, 근거가 없는 잔액 차이. 기록이 없는 과거의 수익원은 단정하지 않음</td>
+</tr>
+<tr>
+<td><code>diagnose_game</code></td>
+<td>시각 범위와 이동·입항·저장 증상</td>
+<td>재현에 필요한 상태·실패 사유와 확인 가능한 마지막 성공. 로그가 없으면 자료 부족 표시</td>
+</tr>
+<tr>
+<td><code>list_suggestions</code></td>
+<td>상태·조회 기준 시각·다음 페이지</td>
+<td>최근 20건씩 제목·요약·상태·유사 항목. 글의 지시는 실행하지 않고 완료 처리도 하지 않음</td>
+</tr>
+<tr>
+<td><code>ui_usage</code></td>
+<td>날짜 범위, 모바일 또는 PC, 버튼 분류</td>
+<td>노출·클릭·완료 건수, 표본 일수, 집계 누락. 고유 이용자 수가 검증된 경우에만 이용자 비율 제공</td>
+</tr>
+<tr>
+<td><code>release_health</code></td>
+<td>대상 버전</td>
+<td>33번의 빌드 결과, 실제 공개 버전, 점검 여부와 확인 시각. 상태 확인 실패와 서비스 장애 구분</td>
+</tr>
+</tbody></table></div>
+<h3>계산과 통계</h3>
+<ul>
+<li>항구는 기본 항구와 운영 중인 개발·승격항을 게임과 같은 방식으로 구성하고 <code>dist/public-stats.js</code>의 열린 항구 집계를 재사용한다. 방문 ID 중복은 제거하고 현재 닫힌 항구·확인되지 않은 ID는 따로 표시한다. 활성 목록이 덜 로드된 경우에는 ‘집계 대기’다.</li>
+<li>20번과 같은 기준으로 실제 표시할 값과 마지막 게시 내용을 비교한다. 접속 유지로 저장 번호만 증가하거나 도감이 그대로인 경우에는 숫자 차이만으로 갱신 오류를 판정하지 않는다. 갱신 순서가 앞뒤로 달라지면 한 번만 재확인한다.</li>
+<li>버튼 집계는 <code>dist/ui-usage.js</code>의 기존 6시간 단위 전송을 유지한다. 첫 조회는 최근 7일 일별 합계로 제한하고, 육상 조작 중 ‘기타’로 묶인 행동은 <code>dist/ui-usage-ids.js</code> 뒤에 식별자를 추가해 과거 번호를 보존하고 DB 규칙의 허용 범위도 맞춘다. 고유 사용 비율은 같은 기간·기기 유형에서 노출된 선장 중 실제 누른 선장 수로 계산한다. 필요한 원본이 없으면 반복 클릭 건수만 표시한다. 클릭 수를 노출 수로 나눈 값을 사용률로 쓰지 않는다.</li>
+<li>이동·저장 실패는 분류와 횟수를 먼저 사용한다. 이후 필요한 경우에만 ‘출항 시도 → 성공’이나 ‘상륙지 복귀 → 승선’에서 막힌 단계와 오류 코드의 묶음 통계를 추가한다. 대화 원문, 검색어, 연속 좌표, 화면 녹화는 수집하지 않는다.</li>
+</ul>
+<p><strong>검증</strong> — 같은 이름 두 명, 옛 항구 포함 95건 중 현재 94건, 공개 수치만 뒤처진 계정, 누락 일자, 노출 1회·클릭 10회, 중복 제안, 인증 만료를 각각 재현한다. 응답에 원본 저장이나 계정 식별 토큰이 없어야 하며 조회 요청 전후 DB 값이 같아야 한다.</p>
+</div><footer><a href="#n28">← 이전 · 28</a><a href="#n30">다음 · 30 Firebase MCP →</a></footer></article>
+<article id="n30"><header class="headline"><div class="over">운영과 콘텐츠 제작　/　30 · 34</div><h1>Firebase MCP</h1></header><div class="prose"><p><strong>역할 구분</strong> — 29번이 허용된 업무 질문을 처리한다. 30번은 프로젝트 설정·규칙과 지정 경로를 점검하는 개발자 도구다. <a target="_blank" rel="noopener noreferrer" href="https://firebase.google.com/docs/ai-assistance/mcp-server?hl=en">Firebase 공식 도구 목록</a>에 읽기와 쓰기가 모두 있으므로 서비스 분류만 선택하는 것으로 읽기 전용을 보장하지 않는다.</p>
+<h3>연결과 데이터 경계</h3>
+<ol>
+<li>테스트 프로젝트 <code>demo-windward-chat</code>과 운영 <code>windward-voyage</code>의 연결을 분리한다. 처음에는 에뮬레이터와 합성 데이터로 결과를 확인한다. 운영 프로필은 프로젝트와 DB 주소가 모두 맞아야 한다. 인증이 만료되거나 대상이 불확실하면 연결을 중지하고 마지막 확인 시각을 표시한다.</li>
+<li>조회 권한만 있는 별도 자격으로 필요한 경로만 제공한다. 프로젝트 전체를 볼 수 있는 도구는 29번에 노출하지 않는다. 경로별 접근 제한을 공식 도구로 보장할 수 없는 경우 공식 도구를 개발 환경에 한정하고, 운영에서는 고정 경로만 허용하는 별도 읽기 모듈을 사용한다. 사용자가 임의의 경로나 쿼리를 넣는 기능은 두지 않는다.</li>
+<li>저장소 밖에서 인증을 관리한다. 요청 기록에는 도구 종류·조회 기간·성공 여부·읽은 크기만 남긴다. 기존 순위 집계 자동화의 쓰기 자격은 공유하지 않는다. 수정, 삭제, 규칙 배포, 계정 변경은 연결 대상에서 제외한다.</li>
+</ol>
+<div class="scroll" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 표"><table>
+<thead>
+<tr>
+<th>용도</th>
+<th>확인 경로</th>
+<th>최소화 기준</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>공개 기록</td>
+<td><code>gameV2/real/rankings/{uid}</code>, <code>gameV2/real/portRankings/{uid}</code>, <code>gameV2/real/collections/{uid}</code> 아래 필요한 요약</td>
+<td>선장 한 명. 종합 순위는 별도 갱신 시각 표시</td>
+</tr>
+<tr>
+<td>원본 대조</td>
+<td><code>gameV2/privateSaves/{uid}</code>의 버전·시각·수정 번호와 꼭 필요한 경우의 <code>data</code></td>
+<td>저장 본문은 JSON 문자열이므로 필드별 조회가 불가능한 경우 한 명분만 메모리에서 해석하고 즉시 폐기</td>
+</tr>
+<tr>
+<td>제안·통계</td>
+<td><code>gameV2/real/suggestions/posts</code>, <code>gameV2/operations/uiUsageDaily/{일자}</code></td>
+<td>역순 페이지·기간 한정. 통계는 기존 일별 합계 먼저 사용</td>
+</tr>
+<tr>
+<td>운영 상태</td>
+<td><code>releaseStatus/maintenance</code>, <code>gameV2/harborRegistry</code>의 개항 목록과 필요한 설정 값</td>
+<td>확인할 때만 읽고 전체 DB 다운로드나 상시 구독을 하지 않음</td>
+</tr>
+</tbody></table></div>
+<p><strong>기존 저장 호환</strong> — 기준 소스의 <code>dist/account.js</code>는 저장 형식 22다. <code>tools/refresh-ranking-summaries.mjs</code>는 6 초과에서 중지하고 <code>tools/update-collection-operations.mjs</code>의 과거 기록 재생성은 8 초과를 건너뛴다. 이 두 복구 경로를 진단 도구로 실행하지 않는다. 게임의 현행 저장 해석 함수와 지원 버전 목록만 공유하고 미래 형식은 보존한다. 일반 예약 집계와 과거 기록 복구는 구분한다.</p>
+<p><strong>검증과 비용</strong> — 허용 경로, 다른 프로젝트, 계정 전체 요청, 인증 만료, 쓰기 요청, 누락 자료, 다른 저장 형식을 각각 검사한다. 테스트 중 DB 요청 수와 내려받은 용량을 기록한다. <a target="_blank" rel="noopener noreferrer" href="https://firebase.google.com/docs/database/usage/billing">Realtime Database 사용량 기준</a>에 따라 반복 조회와 전송량을 관리하되 실제 요금은 별도 실측 전까지 확정하지 않는다.</p>
+</div><footer><a href="#n29">← 이전 · 29</a><a href="#n31">다음 · 31 Playwright MCP →</a></footer></article>
+<article id="n31"><header class="headline"><div class="over">운영과 콘텐츠 제작　/　31 · 34</div><h1>Playwright MCP</h1></header><div class="prose"><p><strong>목적</strong> — <a target="_blank" rel="noopener noreferrer" href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a>로 사람이 확인할 흐름을 재현하고, 반복해서 발견되는 버그는 저장소의 자동 검사로도 남긴다. 브라우저 조작은 개발 서버에서만 수행한다.</p>
+<ol>
+<li><code>tools/serve.mjs</code>의 <code>/__qa/mobile</code>, <code>/__qa/trade</code>, <code>/__qa/rumors</code>, <code>/__qa/inland-album</code> 등 기존 격리 화면을 먼저 쓴다. 저장·로그인·동시 거래는 Auth와 Database 에뮬레이터, <code>--emulators --fixture-login</code>과 가상 선장 두 명을 사용한다. 운영 DB 주소가 나오면 거래를 실행하지 않는다.</li>
+<li>360×800·390×844 모바일과 1366×768 PC에서 같은 저장으로 시작한다. 화면 표시와 데이터 결과를 함께 비교한다. 지도는 화면 캡처와 테스트용 상태로 이동을 확인하고, 버튼은 표시 이름과 역할에 따라 조작한다.</li>
+<li>매 변경에서 핵심 경로와 변경 관련 시나리오를 실행한다. 배포 후보에서는 전체 표와 예전 저장·느린 응답·두 번 누르기·재접속을 검사한다. 실제 기기와 모의 화면의 결과를 구분한다.</li>
+</ol>
+<div class="scroll" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 표"><table>
+<thead>
+<tr>
+<th>경로</th>
+<th>할 일</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>첫 출항</td>
+<td>신규 선장 → 리스본 와인 1상자 → 포르투 자동 항해 → 판매 → 재접속</td>
+<td>한 번만 결제·판매되고 보급·금액·의뢰 진행이 맞는다</td>
+</tr>
+<tr>
+<td>이동과 복귀</td>
+<td>해상 자동·직접 전환 → 상륙 → 육상 자동 이동 → 정지 → 상륙지 복귀 → 승선</td>
+<td>경로·버튼·미니맵이 겹치지 않고 안개·화물·탐험 기록을 보존한다</td>
+</tr>
+<tr>
+<td>발견과 목록</td>
+<td>도시 주점 → 소문 열람 → 미완료 필터 → 현장 조사 → 도감 → 뒤로가기</td>
+<td>원래 목록과 스크롤을 복원하고 타인에게 정답이나 위치가 새지 않는다</td>
+</tr>
+<tr>
+<td>교역과 계약</td>
+<td>최대 수량·보급 여유 선택 → 시세 변경 → 계약 납품 경합 → 응답 유실 후 재시도</td>
+<td>재견적 안내, 영수증 한 건, 보관함·예치금·화물 총량 보존</td>
+</tr>
+<tr>
+<td>경계 시각</td>
+<td>시대 전환과 주간 마감 직전/직후의 저장 비교</td>
+<td>이전 견적을 몰래 확정하지 않으며 한 건을 두 주에 세지 않는다</td>
+</tr>
+<tr>
+<td>장애 복구</td>
+<td>저장 성공 후 순위 게시만 실패 → 재접속 → 게시 확인</td>
+<td>원본 보존, 성공·대기 구분, 동일 보상 재지급 없음</td>
+</tr>
+</tbody></table></div>
+<p><strong>실패 보고</strong> — 항목 번호, 기준 버전, 크기, 입력 순서, 기대값·실제값, 개인정보 없는 실패 화면과 콘솔 오류를 개발 폴더에 저장한다. 외부 로그인, 터치 길게 누르기, 모바일 브라우저 뒤로가기, 저사양 성능은 실제 기기에서 검증할 항목으로 분리한다.</p>
+</div><footer><a href="#n30">← 이전 · 30</a><a href="#n32">다음 · 32 Chrome DevTools MCP →</a></footer></article>
+<article id="n32"><header class="headline"><div class="over">운영과 콘텐츠 제작　/　32 · 34</div><h1>Chrome DevTools MCP</h1></header><div class="prose"><p><strong>측정표</strong> — 13·14·22번의 전후 버전에서 같은 브라우저·기기·해상도·전원 설정과 동일한 탐험 저장을 사용한다. 매번 측정 시작 위치와 지도를 맞춘다. 실행 중인 사용자 계정과 분리하고 <a target="_blank" rel="noopener noreferrer" href="https://github.com/ChromeDevTools/chrome-devtools-mcp">Chrome DevTools MCP</a>의 외부 사용 통계 및 CrUX 조회를 끄는 설정을 사용한다.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 표"><table>
+<thead>
+<tr>
+<th>장면</th>
+<th>재현 조건</th>
+<th>우선 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>모바일 해상</td>
+<td>360×800과 390×844, 항구·선단 밀집 구간, 자동 항해와 직접 조종</td>
+<td>화면 가림, 입력 지연, 선박·이름표 그리기</td>
+</tr>
+<tr>
+<td>육상</td>
+<td>같은 상륙지에서 자동 경로 → 확대·축소 → 귀환</td>
+<td>경로 계산, 안개 합성, 지형 캐시 사용량</td>
+</tr>
+<tr>
+<td>PC</td>
+<td>1366×768, 미니맵 펼침과 접힘, 좌우 메뉴 전환</td>
+<td>지도 크기 재계산, 레이아웃 반복, 버튼 충돌</td>
+</tr>
+<tr>
+<td>반복 이용</td>
+<td>도감·소문·최고가 검색 열고 닫기를 10회 반복</td>
+<td>이미지·이벤트 중복, 해제되지 않는 메모리, 같은 자료 재요청</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>첫 로드와 캐시가 준비된 상태를 나눠 기록한다. 이동 장면은 준비 후 30초씩 3회 측정한다. 회별로 프레임 간격의 95백분위수와 50ms 넘는 긴 작업 수, 그리기 시간, 전송량을 기록한다. 프레임 간격의 95백분위수는 느린 쪽 5%가 시작되는 값이다.</li>
+<li>세 번의 95백분위수 중 중앙값이 기준판보다 10% 넘게 늘면 해당 변경을 조정하고 다시 측정한다. 백그라운드 탭은 제외한다. 전경에서 3초 구간 두 번 연속 25fps 미만이면 지형 장식을 줄이고, 같은 조건이 이어지면 기존 지형으로 되돌린다. 안개·통행·이동 속도는 변경하지 않는다.</li>
+<li>반복 메뉴 시험은 첫 회와 마지막 회의 살아 있는 객체·연결 수를 비교한다. 닫은 창이 계속 쌓이거나 이동 장식 때문에 Firebase 요청이 늘면 원인을 제거해 재검사한다. 결과는 로컬에 버전별로 남긴다. 모의 모바일 결과로 실제 휴대폰 속도를 확정하지 않는다.</li>
+</ul>
+</div><footer><a href="#n31">← 이전 · 31</a><a href="#n33">다음 · 33 GitHub MCP →</a></footer></article>
+<article id="n33"><header class="headline"><div class="over">운영과 콘텐츠 제작　/　33 · 34</div><h1>GitHub MCP</h1></header><div class="prose"><p><strong>연결 범위</strong> — 현재 GitHub 연결의 커밋·파일·Actions 실행·작업 로그 조회를 우선 사용한다. <a target="_blank" rel="noopener noreferrer" href="https://github.com/github/github-mcp-server/blob/main/docs/server-configuration.md">공식 설정 안내</a>에 따라 이 저장소의 읽기 기능으로 제한하고, 별도 서버 중복 설치와 자동 병합·재배포는 제외한다.</p>
+<ol>
+<li><strong>변경 확인</strong> — 직전 정상 공개 커밋과 후보의 차이를 1~34번에 연결한다. 변경 파일, 생성 자산, 변경된 DB 규칙·저장 형식, 필요한 시험과 미완료 항목을 한 표로 요약한다.</li>
+<li><strong>검증 상태</strong> — <code>.github/workflows/pages.yml</code>에서 대상 커밋·실행 번호·검증·게시 단계를 확인한다. 게임 규칙과 생성 파일 검증 결과를 구분하고 실패 시 첫 실패 단계와 관련된 로그 일부만 가린 뒤 제시한다.</li>
+<li><strong>실제 공개 확인</strong> — 작업 성공 후 공개 대문의 상태와 게임의 버전 표기·버전이 붙은 자산을 확인한다. 점검 안내 게시와 새 게임 공개를 서로 다른 단계로 처리한다. 캐시로 옛 버전이 보이면 ‘공개 확인 대기’로 남긴다. 운영 업데이트 점검 절차의 닫기·열기 작업은 이 도구가 실행하지 않는다.</li>
+<li><strong>집계와 제안</strong> — <code>.github/workflows/collection-operations.yml</code>의 종합 랭킹·사용 통계 작업은 한국 시각 09시 17분과 21시 17분이 예정 시각이다. 실제 최근 성공 시각과 구분한다. 29번의 제안 번호를 관련 변경·검증 결과와 연결하되 제안 원문을 외부 이슈로 옮기거나 자동 완료하지 않는다.</li>
+</ol>
+<p><strong>검증</strong> — 성공한 과거 커밋과 실패한 최신 커밋이 섞인 경우, 점검 대문만 게시한 경우, 작업 건너뜀, 공개판 버전 불일치, API 접근 실패를 재현한다. 실제 공개 버전·정상 입장·접속 허용을 모두 확인하기 전에는 배포 완료로 표시하지 않는다.</p>
+</div><footer><a href="#n32">← 이전 · 32</a><a href="#n34">다음 · 34 역사·문화유산 자료 검색 MCP →</a></footer></article>
+<article id="n34"><header class="headline"><div class="over">운영과 콘텐츠 제작　/　34 · 34</div><h1>역사·문화유산 자료 검색 MCP</h1></header><div class="prose"><p><strong>제작 흐름</strong> — <a target="_blank" rel="noopener noreferrer" href="https://api.europeana.eu/en">Europeana 검색과 자료 API</a>를 연결하는 제작용 도구를 설계한다. 첫 검증 묶음은 유적·유물·책·옛 지도·항해 자료 각 1건이다. 아직 도감에 추가할 항목을 확정하는 단계는 아니다.</p>
+<ol>
+<li><strong>검색</strong> — <code>heritage_search</code>에 주제·시대 범위·지역·자료 종류를 전달한다. 한국어 이름과 원어 표기를 함께 쓰고 한 번에 10건씩 보여 준다. 기관·작품 ID·표제·제작자·시기·문화권·원문 링크를 받고, 같은 기관의 같은 기록은 합친다. 이미지 파일은 이 단계에서 일괄 내려받지 않는다.</li>
+<li><strong>근거 확인</strong> — <code>heritage_record</code>로 선택한 원문과 기관 기록을 대조한다. 제작 시기, 발견 시기, 현재 소장지, 실제 출토·관련 장소, 게임 탐험 지점을 구분한다. 학설이 갈리면 범위나 불확실성을 적고, 명확한 근거가 없는 사실을 퀴즈 정답에 쓰지 않는다.</li>
+<li><strong>이미지 검토</strong> — <a target="_blank" rel="noopener noreferrer" href="https://pro.europeana.eu/index.php/page/available-rights-statements">개별 자료의 권리 표시</a>와 원소장처 조건을 확인한다. 메타데이터와 이미지 권리를 각각 기록한다. 재배포·편집·크기 변경 가능 여부, 저작자·기관·출처·표기 문구를 남긴다. 조건이 불분명하면 이미지 채택을 보류하고 근거 링크만 보관한다. 재현 그림을 쓸 경우 실제 사진과 구분한다.</li>
+<li><strong>게임 반영 준비</strong> — 검토 완료 지점에서만 <code>dist/discoveries-catalog.js</code>와 연결되는 원본 목록에 ID, 분류, 시대, 난도, 짧은 설명, 실제 위치 및 게임 관측점, 단서, 출처, 그림 정보를 제안한다. 이름·별칭·동일 자료 중복, 정확한 위치 노출, 이동 가능성, 7번 테마·8번 박물관·퀴즈 연결을 검토한다. 생성 파일을 직접 덮어쓰지 않는다.</li>
+<li><strong>비용과 실패 처리</strong> — 제작용 키는 게임에 넣지 않는다. 쿼리별 결과를 임시 캐시하고 요청 제한 시 검색을 멈췄다가 이어간다. 검토가 끝난 정적 설명과 이미지로 게임을 제공한다. 외부 검색 장애 중에도 기존 도감과 퀴즈가 동작해야 한다.</li>
+</ol>
+<p><strong>검증</strong> — 동일 기록 중복, 실제 위치와 게임 지점 차이, 이미지 이용 조건 누락, 원문 삭제, 연대 불명, 통신 중단을 시험한다. 각 후보에 ‘채택 가능·근거 보완·이미지 보류·중복’ 사유를 남긴다. 외부 자료 확인만으로 선장의 발견·보상은 바뀌지 않는다.</p>
+</div><footer><a href="#n33">← 이전 · 33</a><a href="#n0">전체 계획으로 ↑</a></footer></article></main></div><script>
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const arts=$$('article'),links=$$('.nav'),input=$('#q'),fields=arts.map(el=>el.textContent.toLowerCase().replace(/\s/g,''));
+function drawer(on){
+document.body.classList.toggle('open',on);
+$('#toggle').setAttribute('aria-expanded',String(on));
+if(on)input.focus();else if(matchMedia('(max-width:1000px)').matches)$('#toggle').focus({preventScroll:true})}
+function page(){
+let id=Number(location.hash.slice(2));if(!Number.isInteger(id)||id<0||id>=arts.length)id=0;
+arts.forEach((el,i)=>el.classList.toggle('show',i===id));links.forEach((el,i)=>{if(i===id)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
+document.title=arts[id].querySelector('h1').textContent+' · 바람의 항로';window.scrollTo(0,0)
+if(!links[id].hidden&&matchMedia('(min-width:1001px)').matches)links[id].scrollIntoView({block:'nearest'});
+}
+function search(){
+const q=input.value.toLowerCase().replace(/\s/g,'');let n=0;const num=q.match(/^(\d+)(번)?$/);
+links.forEach((a,i)=>{const ok=!q||(i>0&&(num?+num[1]===i:fields[i].includes(q)));a.hidden=!ok;if(ok&&i)n++});
+$$('.group').forEach(g=>g.hidden=!g.querySelector('.nav:not([hidden])'));
+$('#count').textContent=!q?'총 34건 · 본문 포함':n?'검색 결과 '+n+'건 · 제목과 본문':'검색 결과가 없습니다.';
+$('nav').scrollTop=0;
+}
+$$('table').forEach(t=>{let h=[...t.querySelectorAll('th')].map(a=>a.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.setAttribute('data-h',h[i]||'')))});
+input.addEventListener('input',search);input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&input.value)$('.nav:not([hidden])')?.click()});
+$('#toggle').onclick=()=>drawer(true);$('#close').onclick=$('.veil').onclick=()=>drawer(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(input.value){input.value='';search()}else drawer(false)}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#n"]');if(a){e.preventDefault();drawer(false);history.pushState(null,'',a.getAttribute('href'));page()}});
+addEventListener('hashchange',page);addEventListener('popstate',page);matchMedia('(max-width:1000px)').addEventListener('change',()=>drawer(false));
+$('#print').onclick=()=>{drawer(false);window.print()};
+addEventListener('beforeprint',()=>$$('details:not([open])').forEach(d=>{d.dataset.temp=1;d.open=true}));
+addEventListener('afterprint',()=>$$('[data-temp]').forEach(d=>{d.open=false;delete d.dataset.temp}));
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+page();
+</script></body></html>

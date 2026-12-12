@@ -1,10 +1,12 @@
-import {shortestInlandRoute} from './inland-route.js?v=2026.11.21-inland-discovery-hubs';
-import {FieldTerrain,startField,returnField,walkField,fieldNear,fieldDistance} from './overland.js?v=2026.11.21-inland-discovery-hubs';
-import {INLAND_CITIES,INLAND_TIERS,inlandVehicle,inlandWarehouse,inlandAvailable,knownTown,settleInlandVisit,fieldPace,fieldCargo,fieldLoad,fieldTransfer,boardFieldCargo,upgradeInlandVehicle} from './inland.js?v=2026.11.21-inland-discovery-hubs';
-import {landTileSeen,landExplorationArea} from './land-exploration.js?v=2026.11.21-inland-discovery-hubs';
-import {DISCOVERIES} from './discoveries-catalog.js?v=2026.11.21-inland-discovery-hubs';
-import {inspectFieldDiscovery} from './discoveries.js?v=2026.11.21-inland-discovery-hubs';
-import {GOODS,PORT_BY_ID} from './data.js?v=2026.11.21-inland-discovery-hubs';
+import {litCellColor} from './chart-detail34.js?v=2026.12.13-voyage';
+import {progressGoal} from './plan34.js?v=2026.12.13-voyage';
+import {shortestInlandRoute} from './inland-route.js?v=2026.12.13-voyage';
+import {FieldTerrain,startField,returnField,walkField,fieldNear,fieldDistance} from './overland.js?v=2026.12.13-voyage';
+import {INLAND_CITIES,INLAND_TIERS,inlandVehicle,inlandWarehouse,inlandAvailable,knownTown,settleInlandVisit,fieldPace,fieldCargo,fieldLoad,fieldTransfer,boardFieldCargo,upgradeInlandVehicle} from './inland.js?v=2026.12.13-voyage';
+import {landTileSeen,landExplorationArea} from './land-exploration.js?v=2026.12.13-voyage';
+import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.13-voyage';
+import {inspectFieldDiscovery} from './discoveries.js?v=2026.12.13-voyage';
+import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.13-voyage';
 
 let terrainPromise;
 function loadTerrain(){
@@ -36,6 +38,7 @@ export function createFieldUI(api){
   status.textContent=message;
   status.hidden=!message;
   panel.querySelector('#field-route-stop').hidden=!route&&!planning;
+  api.onFieldChange?.();
   if(!routeLine)return;
   routeLine.style.display=route?'':'none';
   routeEnd.style.display=route?'':'none';
@@ -67,7 +70,7 @@ export function createFieldUI(api){
   const terrainLayer=api.terrainLayer(),siteLayer=api.siteLayer();
   if(!raster){
    canvas=document.createElement('canvas');
-   raster=svg('image',{preserveAspectRatio:'none',style:'image-rendering:pixelated'});
+   raster=svg('image',{preserveAspectRatio:'none',style:'image-rendering:auto'});
    terrainLayer.append(raster);
    routeLine=svg('polyline',{id:'field-route-line',class:'field-route','vector-effect':'non-scaling-stroke',style:'display:none'});
    routeEnd=svg('circle',{class:'field-route-end','vector-effect':'non-scaling-stroke',style:'display:none'});
@@ -110,7 +113,7 @@ export function createFieldUI(api){
   delete f.town;
   for(const {town,cell} of towns){
    if(!fieldNear(f,terrain,cell,2))continue;
-   nearTown=town;f.town=town.id;
+   nearTown=town;f.town=town.id;progressGoal(game,'town',town.id,1,api.now());
    const first=!knownTown(game,town.id);game.inland.towns??={};
    const record=game.inland.towns[town.id]??={at:api.now(),port:null};
    if(f.port&&!record.routes?.includes(f.port)){
@@ -135,6 +138,7 @@ export function createFieldUI(api){
   panel.querySelector('#field-bear').textContent=atLanding?'상륙지':bearing+'쪽 상륙지 · '+Math.ceil(fieldDistance(f.cell,f.origin))+'칸';
   const landArea=Math.round(landExplorationArea(game.inland).walked/1000000);
   panel.querySelector('#field-area').textContent='밝힌 육지 '+fmt(landArea)+' km²';
+  api.onFieldChange?.();
  }
  function setGoal(point){
   if(terrain)return planRoute(terrain.cell(point));
@@ -142,10 +146,12 @@ export function createFieldUI(api){
  async function planRoute(destination,returning=false){
   const current=field();
   if(!terrain||!current||!api.ready())return;
+  if(returning&&(route?.returning||planning?.returning))return;
   api.stop();
   setMode('auto');
   if(terrain.kind(...destination)!==1){api.toast('이동할 수 있는 육지를 선택하세요.');return;}
   const request=new AbortController();
+  request.returning=returning;
   planning=request;showRoute(returning?'상륙지로 돌아가는 길 계산 중…':'육상 경로 계산 중…');
   const path=await shortestInlandRoute(terrain,current.cell,destination,request.signal);
   if(planning!==request)return;
@@ -210,7 +216,8 @@ export function createFieldUI(api){
   const x0=left-2,x1=right+2;
   const y0=top-2,y1=bottom+2;
   const sea=api.seaExploration();
-  const key=[x0,x1,y0,y1,...f.cell,scale,sea.revision].join('|');
+  const detailed=!api.detailLevel?.();
+  const key=[x0,x1,y0,y1,...f.cell,scale,sea.revision,detailed].join('|');
   const chart=api.game().inland.chart;
   if(key===terrainKey&&chart===terrainChart&&sea===seaChart)return;
   terrainKey=key;terrainChart=chart;seaChart=sea;
@@ -229,7 +236,10 @@ export function createFieldUI(api){
    const cell=[wrappedX,y];
    const dx=Math.abs(wrappedX-f.cell[0]);
    const inSight=Math.hypot(Math.min(dx,terrain.width-dx),y-f.cell[1])<=8;
-   if(inSight||landTileSeen(inland,cell))context.fillStyle=litTerrain[terrain.kind(...cell)];
+   if(inSight||landTileSeen(inland,cell)){
+    const kind=terrain.kind(...cell);
+    context.fillStyle=detailed?litCellColor(kind,wrappedX,y,terrain,inSight):litTerrain[kind];
+   }
    else{
     const position=terrain.geo(cell);
     const onSeaChart=position[1]>-60&&position[1]<=80;
@@ -293,7 +303,13 @@ export function createFieldUI(api){
   },()=>{updateSites();api.repaint();vehicleMenu();}));
  }
  function cargoMenu(city=null){
-  if(city?field()?.town!==city:!atOrigin())return;
+  if(!field()||city&&field().town!==city)return;
+  if(!city&&!atOrigin()){
+    const game=api.game(),carried=fieldCargo(game);
+    const contents=Object.entries(carried).filter(([,entry])=>entry.qty>0).map(([id,entry])=>'<p>'+(GOODS[id]?.name||'화물')+' · '+fmt(entry.qty)+'상자</p>').join('');
+    api.modal('육상 화물','적재 '+fmt(fieldLoad(game))+'/'+fmt(inlandVehicle(game).load)+'상자',(contents||'<p>휴대한 화물이 없어요.</p>')+'<p>상륙지 또는 도시에 도착하면 화물을 옮길 수 있어요.</p>','small');
+    return;
+  }
   const game=api.game(),carried=fieldCargo(game),other=city?inlandWarehouse(game,city):game.cargo;
   const label=city?'도시 창고':'선단 화물창';
   const rows=(cargo,toField)=>Object.entries(cargo).filter(([id,item])=>item.qty&&(!city||!toField||inlandAvailable(game,city,id)>0)).map(([id,item])=>
@@ -321,5 +337,5 @@ export function createFieldUI(api){
  };
  panel.querySelector('#field-vehicle').onclick=vehicleMenu;
  panel.querySelector('#field-transfer').onclick=()=>cargoMenu();
- return {open,point,tick,draw,park,setGoal,setMode,mode:()=>controlMode,cargoMenu,updateSites};
+ return {open,goTown:id=>{const town=towns.find(x=>x.town.id===id);if(town&&field()&&knownTown(api.game(),id))return planRoute(town.cell);api.toast('상륙 후 발견한 도시로만 이동할 수 있어요.');},point,tick,draw,park,setGoal,setMode,mode:()=>controlMode,moving:()=>!!(route||planning),cargoMenu,updateSites};
 }

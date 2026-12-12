@@ -1,16 +1,16 @@
-import {markNovice,ownsOrOwnedPort} from './novice.js?v=2026.11.21-inland-discovery-hubs';
-import {recoverEnrollmentCache} from './enrollment.js?v=2026.11.21-inland-discovery-hubs';
-import {mergeDefense,restoreNavigation} from './defense-core.js?v=2026.11.21-inland-discovery-hubs';
-import {refreshDefense,publishDefense} from './defense-account.js?v=2026.11.21-inland-discovery-hubs';
-import {FIREBASE_CONFIG} from './firebase-config.js?v=2026.11.21-inland-discovery-hubs';
-import {initialState,parseSavedGame} from './engine.js?v=2026.11.21-inland-discovery-hubs';
-import {applyRaftStart} from './raft-start.js?v=2026.11.21-inland-discovery-hubs';
-import {installAtomicAccount} from './atomic-account.js?v=2026.11.21-inland-discovery-hubs';
+import {markNovice,ownsOrOwnedPort} from './novice.js?v=2026.12.13-voyage';
+import {recoverEnrollmentCache} from './enrollment.js?v=2026.12.13-voyage';
+import {mergeDefense,restoreNavigation} from './defense-core.js?v=2026.12.13-voyage';
+import {refreshDefense,publishDefense} from './defense-account.js?v=2026.12.13-voyage';
+import {FIREBASE_CONFIG} from './firebase-config.js?v=2026.12.13-voyage';
+import {initialState,parseSavedGame} from './engine.js?v=2026.12.13-voyage';
+import {applyRaftStart} from './raft-start.js?v=2026.12.13-voyage';
+import {installAtomicAccount} from './atomic-account.js?v=2026.12.13-voyage';
 
 export const GAME_ROOT = 'gameV2';
 export const REAL_WORLD_ROOT = GAME_ROOT + '/real';
 export const localSaveKey = uid => 'windward-account-v4:' + uid;
-const SAVE_SCHEMA_VERSION = 22;
+const SAVE_SCHEMA_VERSION = 23;
 
 export function accountName(value) {
   const name = String(value || '').normalize('NFKC').trim();
@@ -234,7 +234,8 @@ export class CaptainAccount {
     const game = this.readGame();
     if (!game) return;
     if(this.defenseEnabled&&markNovice(game,this.record.noviceGraduated)!==this.record.noviceGraduated)this.dirty=true;
-    const data = this.dirty ? JSON.stringify(game) : this.record.data;
+    const summary = this.tracker34?.prepare(game);
+    const data = summary ? JSON.stringify({...game,ledger34:summary}) : this.dirty ? JSON.stringify(game) : this.record.data;
     const expected = this.revision;
     try {
       const result = await this.sdk.runTransaction(this.ref, current => {
@@ -255,6 +256,7 @@ export class CaptainAccount {
       this.revision = this.record.revision;
       this.lastFlush = Date.now();
       const current = this.readGame();
+      if(summary)current.ledger34=summary;
       this.dirty = JSON.stringify(current) !== data;
       this.cache(current, this.dirty);
       this.onStatus('클라우드 저장 완료');

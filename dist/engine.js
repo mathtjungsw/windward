@@ -1,19 +1,20 @@
-import {Heap} from './navigation-heap.js?v=2026.11.21-inland-discovery-hubs';
-import {blessingBonus,blessingBoundary,blessingNow,blessingRate} from './blessings.js?v=2026.11.21-inland-discovery-hubs';
-import {inlandBlocksSailing} from './inland.js?v=2026.11.21-inland-discovery-hubs';
-import {HISTORICAL_BY_ID,historicalProgress,shipyardRecord,shipyardTrade} from './historical-ships.js?v=2026.11.21-inland-discovery-hubs';
-import {COARSE_CONNECTIONS} from './chart-waterways.js?v=2026.11.21-inland-discovery-hubs';
-import {regionalFactor} from './regional-economy.js?v=2026.11.21-inland-discovery-hubs';
-import {recordTrade} from './rank-progress.js?v=2026.11.21-inland-discovery-hubs';
-import { PORTS, PORT_BY_ID, GOODS, LEGACY_PORTS } from './data.js?v=2026.11.21-inland-discovery-hubs';
-import {ship,shipTier,fleetCount,fleetShips,syncFleet,fleetCapacity,upgradeCost,additionalShipCost,supplySpace,supplyUnits,fleetMaxHP,shipCostBasis,fleetLimit,vesselSpec,vesselSeaSpeed,ACTIVE_SECONDS_PER_DAY,SHIPS,storedShips,highestOwnedTier} from './ship-rules.js?v=2026.11.21-inland-discovery-hubs';
-import {parseState} from './save-game.js?v=2026.11.21-inland-discovery-hubs';
-import {gunWeight} from './cannons.js?v=2026.11.21-inland-discovery-hubs';
-import {activeOfficer,gearOnShip,recordContractArrival,supplyDiscount,couponAmount,consumeCoupon,addOfficerExperience,appendItemRecord} from './rumor-progress.js?v=2026.11.21-inland-discovery-hubs';
-import {ITEM_BY_ID} from './rumor-catalog.js?v=2026.11.21-inland-discovery-hubs';
-import {pendingCanal,refundCanalTolls} from './canal-reservations.js?v=2026.11.21-inland-discovery-hubs';
-import {charterCargo} from './guild-contracts.js?v=2026.11.21-inland-discovery-hubs';
-export {ship,supplySpace,ACTIVE_SECONDS_PER_DAY} from './ship-rules.js?v=2026.11.21-inland-discovery-hubs';
+import {vesselBill} from './careers34.js?v=2026.12.13-voyage';
+import {Heap} from './navigation-heap.js?v=2026.12.13-voyage';
+import {blessingBonus,blessingBoundary,blessingNow,blessingRate} from './blessings.js?v=2026.12.13-voyage';
+import {inlandBlocksSailing} from './inland.js?v=2026.12.13-voyage';
+import {HISTORICAL_BY_ID,historicalProgress,shipyardRecord,shipyardTrade} from './historical-ships.js?v=2026.12.13-voyage';
+import {COARSE_CONNECTIONS} from './chart-waterways.js?v=2026.12.13-voyage';
+import {regionalFactor} from './regional-economy.js?v=2026.12.13-voyage';
+import {recordTrade} from './rank-progress.js?v=2026.12.13-voyage';
+import { PORTS, PORT_BY_ID, GOODS, LEGACY_PORTS } from './data.js?v=2026.12.13-voyage';
+import {ship,shipTier,fleetCount,fleetShips,syncFleet,fleetCapacity,upgradeCost,additionalShipCost,supplySpace,supplyUnits,fleetMaxHP,shipCostBasis,fleetLimit,vesselSpec,vesselSeaSpeed,ACTIVE_SECONDS_PER_DAY,SHIPS,storedShips,highestOwnedTier} from './ship-rules.js?v=2026.12.13-voyage';
+import {parseState} from './save-game.js?v=2026.12.13-voyage';
+import {gunWeight} from './cannons.js?v=2026.12.13-voyage';
+import {activeOfficer,gearOnShip,recordContractArrival,supplyDiscount,couponAmount,consumeCoupon,addOfficerExperience,appendItemRecord} from './rumor-progress.js?v=2026.12.13-voyage';
+import {ITEM_BY_ID} from './rumor-catalog.js?v=2026.12.13-voyage';
+import {pendingCanal,refundCanalTolls} from './canal-reservations.js?v=2026.12.13-voyage';
+import {charterCargo} from './guild-contracts.js?v=2026.12.13-voyage';
+export {ship,supplySpace,ACTIVE_SECONDS_PER_DAY} from './ship-rules.js?v=2026.12.13-voyage';
 
 export const SAVE_KEY='windward-save-v1';
 export const START_DATE=Date.UTC(1522,3,6);
@@ -103,7 +104,7 @@ export function maxBuyQuantity(s,id,targetFood=s.food){
  return Math.max(0,Math.min(room,Math.floor(cash/price(s.port,id,s.day))));
 }
 export function upgradeShip(s,id=null){
- const rows=fleetShips(s).map(p=>({...p})),target=id?rows.find(p=>p.id===id):rows.find(p=>p.id===s.flagshipId)||rows[0],all=!id&&rows.every(p=>p.tier===target.tier),cost=all?upgradeCost(s):SHIPS[target?.tier]?.upgrade;
+ const rows=fleetShips(s).map(p=>({...p})),target=id?rows.find(p=>p.id===id):rows.find(p=>p.id===s.flagshipId)||rows[0],all=!id&&rows.every(p=>p.tier===target.tier),cost=all?upgradeCost(s):vesselBill(s,SHIPS[target?.tier]?.upgrade);
  if(!tradingPort(s)||cost==null||s.money<cost)return {ok:false,error:cost==null?'최대 개량 상태예요.':'개량할 항구와 두카트를 확인하세요.'};
  const upgrading=all?rows:[target];
  s.money-=cost;
@@ -167,6 +168,7 @@ export function sellShip(s,id,expectedPrice){
  const quote=quoteShipSale(s,id);
  if(expectedPrice!==quote.price)throw Error('배의 상태가 바뀌었어요. 매각 견적을 다시 확인하세요.');
  Object.assign(s,quote.next,{money:s.money+quote.price});
+ if(s.coastalRefits34)s.coastalRefits34=s.coastalRefits34.filter(ref=>ref!==id);
  return {ok:true,price:quote.price,message:vesselSpec(quote.vessel).name+' 매각 · '+quote.price.toLocaleString('ko-KR')+' D'};
 }
 export function quoteShipStorage(s,id){

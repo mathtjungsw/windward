@@ -1,4 +1,4 @@
-import {visibleSeaActivities,SEA_SITES,SEA_TYPES} from './sea-activities.js?v=2026.11.21-inland-discovery-hubs';
+import {visibleSeaActivities,SEA_SITES,SEA_TYPES} from './sea-activities.js?v=2026.12.13-voyage';
 
 export function createSeaActivityUI(api){
   let pending=false, timer, signature='';

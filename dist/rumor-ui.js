@@ -1,16 +1,18 @@
-import {officerPortrait} from './officer-portrait.js?v=2026.11.21-inland-discovery-hubs';
-import {RUMOR_BY_ID} from './discoveries-catalog.js?v=2026.11.21-inland-discovery-hubs';
-import {collectionArt} from './art.js?v=2026.11.21-inland-discovery-hubs';
-import {PORT_BY_ID} from './data.js?v=2026.11.21-inland-discovery-hubs';
-import {DISCOVERIES} from './discoveries-catalog.js?v=2026.11.21-inland-discovery-hubs';
-import {OFFICERS, ITEMS} from './rumor-catalog.js?v=2026.11.21-inland-discovery-hubs';
-import {OFFICER_HISTORY} from './officer-history.js?v=2026.11.21-inland-discovery-hubs';
-import {officerSnapshot,officerCombatEffect} from './officer-combat.js?v=2026.11.21-inland-discovery-hubs';
-import {rumorNote,rumorsAtTavern,readContractRumor,portEncounters,gearOnShip,equippedGear,isConsumable,itemLimit,activeCoupon,rumorRequirement,contractStatus,contractDescription,appendItemRecord,officerLevel} from './rumor-progress.js?v=2026.11.21-inland-discovery-hubs';
+import {groupedRows} from './finished34.js?v=2026.12.13-voyage';
+import {officerPortrait} from './officer-portrait.js?v=2026.12.13-voyage';
+import {RUMOR_BY_ID} from './discoveries-catalog.js?v=2026.12.13-voyage';
+import {collectionArt} from './art.js?v=2026.12.13-voyage';
+import {PORT_BY_ID} from './data.js?v=2026.12.13-voyage';
+import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.13-voyage';
+import {OFFICERS, ITEMS} from './rumor-catalog.js?v=2026.12.13-voyage';
+import {OFFICER_HISTORY} from './officer-history.js?v=2026.12.13-voyage';
+import {equipmentComparison,comparisonMarkup} from './compare34.js?v=2026.12.13-voyage';
+import {officerSnapshot,officerCombatEffect} from './officer-combat.js?v=2026.12.13-voyage';
+import {rumorNote,rumorsAtTavern,readContractRumor,portEncounters,gearOnShip,equippedGear,isConsumable,itemLimit,activeCoupon,rumorRequirement,contractStatus,contractDescription,appendItemRecord,officerLevel} from './rumor-progress.js?v=2026.12.13-voyage';
 
-import {readRumor} from './discoveries.js?v=2026.11.21-inland-discovery-hubs';
-import {fleetDisplayShips,vesselSpec,ship,fleetMaxHP} from './ship-rules.js?v=2026.11.21-inland-discovery-hubs';
-import {eraAvailable} from './era-cycle.js?v=2026.11.21-inland-discovery-hubs';
+import {readRumor} from './discoveries.js?v=2026.12.13-voyage';
+import {fleetDisplayShips,vesselSpec} from './ship-rules.js?v=2026.12.13-voyage';
+import {eraAvailable} from './era-cycle.js?v=2026.12.13-voyage';
 
 const labels={all:'전체',pending:'미완료',complete:'완료'};
 const inFilter=(filter,complete)=>filter==='all'||(filter==='complete')===!!complete;
@@ -41,12 +43,12 @@ export function createRumorUI(api){
     if(!entries.some(entry=>entry.id===tavernOpen))tavernOpen=null;
     const section=document.createElement('section');
     section.className='rumor-panel';
-    const rows=entries.map((entry,i)=>{
+    const rows=groupedRows(entries,tavernFilter,entry=>notes.get(entry.id)?.complete,(entry,i)=>{
       const note=notes.get(entry.id),open=tavernOpen===entry.id;
       if(!inFilter(tavernFilter,note?.complete))return '';
       return `<article class="tavern-rumor">${button(`소문 ${i+1}${note?.complete?' · 완료':note?' · 다시 보기':''}`,`data-tavern-rumor="${entry.id}" aria-expanded="${open}"`)}
         ${open?`<p class="tavern-rumor-text">${escape(entry.text)}${note&&!eraAvailable(entry,api.now?.())?'<small> · 이전에 들은 소문 · 현재는 해당 시대 아님</small>':''}</p>`:''}</article>`;
-    }).join('');
+    },!!root.querySelector('.rumor-panel .resolved-list[open]'));
     section.innerHTML=`<h3>소문</h3><nav class="expansion-tabs rumor-note-tabs" aria-label="주점 소문 필터">${filterButtons('tavern',tavernFilter)}</nav>
       ${rows||(tavernFilter==='pending'&&entries.length?'<p>이 항구의 소문을 모두 마쳤어요.</p><button data-tavern-filter="complete">완료한 소문 보기</button>':`<p>${emptyMessage[tavernFilter]}</p>`)}`;
     const encounters=portEncounters(game);
@@ -94,13 +96,13 @@ export function createRumorUI(api){
     api.modal('소문노트','주점에서 읽은 이야기',`<nav class="expansion-tabs rumor-note-tabs" aria-label="소문 노트 필터">${filterButtons('note','all')}</nav><div class="rumor-note-list"></div>`,'medium');
     const root=document.querySelector('#modal-content'),list=root.querySelector('.rumor-note-list');
     function paint(filter){
-      const open=new Set([...list.querySelectorAll('details[open]')].map(el=>el.parentElement.dataset.noteEntry));
+      const open=new Set([...list.querySelectorAll('[data-note-entry] details[open]')].map(el=>el.parentElement.dataset.noteEntry));
       const notes=rumorNote(get()).filter(note=>inFilter(filter,note.complete));
-      const rows=notes.map(note=>`<article class="rumor-note-row" data-note-entry="${note.id}"><details${open.has(note.id)?' open':''}><summary>${escape(headline(note.text))}
+      const rows=groupedRows(notes,filter,note=>note.complete,note=>`<article class="rumor-note-row" data-note-entry="${note.id}"><details${open.has(note.id)?' open':''}><summary>${escape(headline(note.text))}
       <small>${escape(note.sourceName||portName(note.port))} ${note.complete?'<strong class="rumor-complete">✓ 완료</strong>':''}</small>
-      </summary><p>${escape(note.text)}</p></details></article>`).join('');
+      </summary><p>${escape(note.text)}</p></details></article>`,!!list.querySelector('.resolved-list[open]'));
       list.innerHTML=rows||`<p>${filter==='all'?'아직 읽은 소문이 없어요.':emptyMessage[filter]}</p>`;
-      list.querySelectorAll('summary').forEach(summary=>{
+      list.querySelectorAll('[data-note-entry] summary').forEach(summary=>{
        summary.addEventListener('click',()=>{
         if(!summary.parentElement.open)api.onReread?.();
        });
@@ -154,24 +156,43 @@ export function createRumorUI(api){
     const profile=!entry.type?OFFICER_HISTORY[entry.id]:null;
     const portrait=officerPortrait(entry.id);
     const history=profile?`<div class="officer-history">${portrait}<div><strong>${escape(profile[0])}</strong><p>${escape(profile[1])} · ${escape(profile[2])}</p><a href="${escape(profile[3])}" target="_blank" rel="noopener noreferrer">역사 자료</a>${portrait?'<small> · 게임 삽화</small>':''}</div></div><details><summary>합류 이야기 · 창작</summary><p>${escape(entry.story)}</p></details>`:'';
-    let preview='';
-    if(profile&&status.owned){
-      const candidate={...s,rumorProgress:{...s.rumorProgress,active:equipped?null:entry.id}},before=ship(s),after=ship(candidate);
-      const stats=officerCombatEffect(officerSnapshot(candidate,api.nav?.())),fmtChange=(a,b)=>Number(a.toFixed(1))+' → '+Number(b.toFixed(1));
-      preview=`<p>${equipped?'동행 해제':'동행 변경'} 시 해상 속도 ${fmtChange(before.speed,after.speed)}해리/일 · 강 ${fmtChange(before.riverSpeed,after.riverSpeed)}해리/일 · 최대 내구도 ${fleetMaxHP(s)} → ${fleetMaxHP(candidate)}${stats.accuracy?' · 조건 충족 시 명중 +'+stats.accuracy+'%p':''}${stats.reload?' · 재장전 −'+Math.round(stats.reload*100)+'%':''}</p>`;
-    }
     const gear=entry.type==='trade'||entry.type==='explore'?equippedGear(s,entry.type):[];
-    const replacement=!equipped&&gear.length===3;
-    const itemActions=!status.owned?'':entry.record?button('기록 펼치기','id="item-record-open"'):entry.id==='I052'&&api.onCanals?button('운하 지정하기','id="item-designate-canal"'):location?`<p>${escape(location)}에서 적용돼요.</p>`:inBag?button('사용 · '+status.owned+'개 보유',`data-rumor-action="use" ${canUse&&!pending?'':'disabled'}`):replacement?`<p>교체할 장비를 선택하세요.</p>${gear.map(item=>button(escape(item.name)+' 교체',`data-rumor-action="equip" data-replace-id="${item.id}" ${s.port&&!pending?'':'disabled'}`)).join('')}`:button(equipped?'해제':entry.type==='ship'?'기함에 장착':entry.type?'장착':'동행',`data-rumor-action="equip" ${s.port&&!pending?'':'disabled'}`);
+    const replacement=!equipped&&gear.length===3,eligible=status.owned&&(!entry.type||['trade','explore','flag','ship'].includes(entry.type));
+    const at=api.now?.()??Date.now(),previews=new Map();
+    function previewFor(replaceId){
+      const view=equipmentComparison(s,entry,replaceId,api.salePreview,at);
+      previews.set(replaceId,view);return view;
+    }
+    const view=eligible&&!replacement?previewFor():null;
+    let preview=view?comparisonMarkup(view,equipped?'해제 후 변화':entry.type?'장착 후 변화':'동행 변경 후 변화'):'';
+    if(profile&&view&&!view.error){
+      const candidate={...s,rumorProgress:{...s.rumorProgress,active:equipped?null:entry.id}};
+      const stats=officerCombatEffect(officerSnapshot(candidate,api.nav?.()));
+      if(stats.accuracy||stats.reload)preview+='<p>조건 충족 시 '+[stats.accuracy?'명중 +'+stats.accuracy+'%p':'',stats.reload?'재장전 −'+Math.round(stats.reload*100)+'%':''].filter(Boolean).join(' · ')+'</p>';
+    }
+    function choice(item){
+      const plan=previewFor(item.id);
+      return '<div class="replace-choice">'+comparisonMarkup(plan,item.name+' 교체 시')+
+        button(escape(item.name)+' 교체','data-rumor-action="equip" data-replace-id="'+item.id+'" '+(!plan.error&&s.port&&!pending?'':'disabled'))+'</div>';
+    }
+    const itemActions=!status.owned?'':entry.record?button('기록 펼치기','id="item-record-open"'):entry.id==='I052'&&api.onCanals?button('운하 지정하기','id="item-designate-canal"'):location?`<p>${escape(location)}에서 적용돼요.</p>`:inBag?button('사용 · '+status.owned+'개 보유',`data-rumor-action="use" ${canUse&&!pending?'':'disabled'}`):replacement?`<p>교체할 장비를 선택하세요.</p>${gear.map(choice).join('')}`:button(equipped?'해제':entry.type==='ship'?'기함에 장착':entry.type?'장착':'동행',`data-rumor-action="equip" ${!view?.error&&s.port&&!pending?'':'disabled'}`);
     const active=s.rumorProgress?.distanceGear?.[entry.id],voucher=s.rumorProgress?.vouchers?.[entry.tradeMode]===entry.id;
     api.modal(entry.name,entry.type?'특수 아이템':'부선장 합류',
-      `${history}${entry.type&&status.owned?`<img class="discovery-hero" src="${collectionArt(entry.id,true)}" alt="${escape(entry.name)}">`: ''}<p><strong>${escape(entry.effect)}</strong></p>${statusLine}${preview}<p>첫 소문 · ${escape(portName(entry.tavern))} · 선박 ${req.stage}단계${req.ports?' · 방문 '+req.ports+'곳':''}</p><p>담당자 · ${escape(portName(entry.port))}</p><p>${escape(contractDescription(entry))}</p>${entry.minStage?'<p>이 의뢰에 필요한 선박 · '+entry.minStage+'단계 이상</p>':''}${step}${status.requirements.map(req=>`<p>${escape(req.text)} · ${Math.min(req.current,req.total)}/${req.total}</p>`).join('')}${entry.coupon&&activeCoupon(s,entry.coupon)?.id===entry.id||voucher?'<p>다음 해당 행동에 적용 대기 중</p>':''}${active?`<p>적용 중 · 남은 ${Math.ceil(active)}해리</p>`:''}<div class="dialog-actions">${button(actionText[action],`data-rumor-action="${action}" ${canAdvance?'':'disabled'}`)}${itemActions}${!entry.type&&api.depart&&s.knownPorts?.includes(entry.port)&&s.port!==entry.port?button('관련 항구로 항해','id="officer-depart"'):''}</div>`,'medium');
+      `${history}${entry.type&&status.owned?`<img class="discovery-hero" src="${collectionArt(entry.id,true)}" alt="${escape(entry.name)}">`: ''}<p><strong>${escape(entry.effect)}</strong></p>${statusLine}${preview}<p>첫 소문 · ${escape(portName(entry.tavern))} · 선박 ${req.stage}단계${req.ports?' · 방문 '+req.ports+'곳':''}</p><p>담당자 · ${escape(portName(entry.port))}</p><p>${escape(contractDescription(entry))}</p>${entry.minStage?'<p>이 의뢰에 필요한 선박 · '+entry.minStage+'단계 이상</p>':''}${step}${status.requirements.map(req=>`<p>${escape(req.text)} · ${Math.min(req.current,req.total)}/${req.total}</p>`).join('')}${entry.coupon&&activeCoupon(s,entry.coupon)?.id===entry.id||voucher?'<p>다음 해당 행동에 적용 대기 중</p>':''}${active?`<p>적용 중 · 남은 ${Math.ceil(active)}해리</p>`:''}${replacement?itemActions:''}<div class="dialog-actions">${status.owned>=itemLimit(entry)?'':button(actionText[action],`data-rumor-action="${action}" ${canAdvance?'':'disabled'}`)}${replacement?'':itemActions}${!entry.type&&api.depart&&s.knownPorts?.includes(entry.port)&&s.port!==entry.port?button('관련 항구로 항해','id="officer-depart"'):''}</div>`,'medium');
     const root=document.querySelector('#modal-content');
+    if(matchMedia('(min-width:851px)').matches)root.querySelectorAll('.all-effects').forEach(section=>section.open=true);
     root.querySelector('#item-designate-canal')?.addEventListener('click',()=>api.onCanals());
     root.querySelector('#item-record-open')?.addEventListener('click',()=>showRecord(entry));
     root.querySelector('#officer-depart')?.addEventListener('click',()=>api.depart(entry.port));
     root.querySelectorAll('[data-rumor-action]').forEach(el=>{el.onclick=async()=>{
       if(pending)return;
+      if(el.dataset.rumorAction==='equip'){
+        const key=el.dataset.replaceId,prior=previews.get(key);
+        if(prior&&JSON.stringify(equipmentComparison(get(),entry,key,api.salePreview,at))!==JSON.stringify(prior)){
+          api.toast('선단이나 효과가 바뀌었어요. 새 수치를 확인해 주세요.');
+          showContract(entry);return;
+        }
+      }
       pending=true;
       root.querySelectorAll('[data-rumor-action]').forEach(b=>b.disabled=true);
       try{await api.action(entry.id,el.dataset.rumorAction,el.dataset.replaceId);}
