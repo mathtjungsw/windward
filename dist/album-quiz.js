@@ -1,5 +1,6 @@
-import {DISCOVERIES,DISCOVERY_BY_ID,DISCOVERY_KINDS} from './discoveries-catalog.js?v=2026.12.13-voyage';
-import {discoveryStats} from './discoveries.js?v=2026.12.13-voyage';
+import {init as init20,ledger} from './legacy20.js?v=2026.12.18-legacy';
+import {DISCOVERIES,DISCOVERY_BY_ID,DISCOVERY_KINDS} from './discoveries-catalog.js?v=2026.12.18-legacy';
+import {discoveryStats} from './discoveries.js?v=2026.12.18-legacy';
 
 export const QUIZ_KINDS={all:'전체 도감',...DISCOVERY_KINDS};
 const DAY=86400000, KST=9*3600000;
@@ -69,6 +70,7 @@ export function answerQuiz(game,kind,questionId,choice,now){
  record.answer=choice;record.answeredAt=now;
  record.paid=choice===record.correct?record.reward:0;
  game.money+=record.paid;
+ const a20=init20(game);a20.answers=(a20.answers||0)+1;a20.streak=record.paid?(a20.streak||0)+1:0;a20.best=Math.max(a20.best||0,a20.streak);if(record.paid){a20.correct=(a20.correct||0)+1;a20.quizMoney=(a20.quizMoney||0)+record.paid;ledger(game,now,'보상',record.paid)}
  return {ok:true,quiet:true,record};
 }
 export function quizCommit(uid,kind,step){

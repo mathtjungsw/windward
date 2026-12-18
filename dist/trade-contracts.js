@@ -1,7 +1,7 @@
-import {ACTIVE_PORT_BY_ID,GOODS,PORT_BY_ID} from './data.js?v=2026.12.13-voyage';
-import {capacity,usedSpace} from './engine.js?v=2026.12.13-voyage';
-import {inlandFree} from './inland.js?v=2026.12.13-voyage';
-import {permitted} from './commerce.js?v=2026.12.13-voyage';
+import {ACTIVE_PORT_BY_ID,GOODS,PORT_BY_ID} from './data.js?v=2026.12.18-legacy';
+import {capacity,usedSpace} from './engine.js?v=2026.12.18-legacy';
+import {inlandFree} from './inland.js?v=2026.12.18-legacy';
+import {permitted} from './commerce.js?v=2026.12.18-legacy';
 
 const HOUR=3600000;
 export const CONTRACT_HOURS=[6,12,24,48];

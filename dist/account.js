@@ -1,16 +1,17 @@
-import {markNovice,ownsOrOwnedPort} from './novice.js?v=2026.12.13-voyage';
-import {recoverEnrollmentCache} from './enrollment.js?v=2026.12.13-voyage';
-import {mergeDefense,restoreNavigation} from './defense-core.js?v=2026.12.13-voyage';
-import {refreshDefense,publishDefense} from './defense-account.js?v=2026.12.13-voyage';
-import {FIREBASE_CONFIG} from './firebase-config.js?v=2026.12.13-voyage';
-import {initialState,parseSavedGame} from './engine.js?v=2026.12.13-voyage';
-import {applyRaftStart} from './raft-start.js?v=2026.12.13-voyage';
-import {installAtomicAccount} from './atomic-account.js?v=2026.12.13-voyage';
+import {balance20} from './legacy20.js?v=2026.12.18-legacy';
+import {markNovice,ownsOrOwnedPort} from './novice.js?v=2026.12.18-legacy';
+import {recoverEnrollmentCache} from './enrollment.js?v=2026.12.18-legacy';
+import {mergeDefense,restoreNavigation} from './defense-core.js?v=2026.12.18-legacy';
+import {refreshDefense,publishDefense} from './defense-account.js?v=2026.12.18-legacy';
+import {FIREBASE_CONFIG} from './firebase-config.js?v=2026.12.18-legacy';
+import {initialState,parseSavedGame} from './engine.js?v=2026.12.18-legacy';
+import {applyRaftStart} from './raft-start.js?v=2026.12.18-legacy';
+import {installAtomicAccount} from './atomic-account.js?v=2026.12.18-legacy';
 
 export const GAME_ROOT = 'gameV2';
 export const REAL_WORLD_ROOT = GAME_ROOT + '/real';
 export const localSaveKey = uid => 'windward-account-v4:' + uid;
-const SAVE_SCHEMA_VERSION = 23;
+const SAVE_SCHEMA_VERSION = 24;
 
 export function accountName(value) {
   const name = String(value || '').normalize('NFKC').trim();
@@ -234,6 +235,7 @@ export class CaptainAccount {
     const game = this.readGame();
     if (!game) return;
     if(this.defenseEnabled&&markNovice(game,this.record.noviceGraduated)!==this.record.noviceGraduated)this.dirty=true;
+    if(this.dirty)balance20(game,Date.now()+(this.serverOffset||0));
     const summary = this.tracker34?.prepare(game);
     const data = summary ? JSON.stringify({...game,ledger34:summary}) : this.dirty ? JSON.stringify(game) : this.record.data;
     const expected = this.revision;

@@ -1,12 +1,12 @@
-import {activeTitle} from './title-effects.js?v=2026.12.13-voyage';
-import {ISLAND_PORT_IDS} from './island-ports.js?v=2026.12.13-voyage';
-import {ACTIVE_PORT_BY_ID,GOODS} from './data.js?v=2026.12.13-voyage';
-import {Exploration} from './voyage-core.js?v=2026.12.13-voyage';
-import {explorationStats} from './exploration-score.js?v=2026.12.13-voyage';
-import {discoveryStats} from './discoveries.js?v=2026.12.13-voyage';
-import {shipTier,fleetCount,fleetShips} from './ship-rules.js?v=2026.12.13-voyage';
-import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.13-voyage';
-import {ITEMS,OFFICERS} from './rumor-catalog.js?v=2026.12.13-voyage';
+import {activeTitle} from './title-effects.js?v=2026.12.18-legacy';
+import {ISLAND_PORT_IDS} from './island-ports.js?v=2026.12.18-legacy';
+import {ACTIVE_PORT_BY_ID,GOODS} from './data.js?v=2026.12.18-legacy';
+import {Exploration} from './voyage-core.js?v=2026.12.18-legacy';
+import {explorationStats} from './exploration-score.js?v=2026.12.18-legacy';
+import {discoveryStats} from './discoveries.js?v=2026.12.18-legacy';
+import {shipTier,fleetCount,fleetShips} from './ship-rules.js?v=2026.12.18-legacy';
+import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.18-legacy';
+import {ITEMS,OFFICERS} from './rumor-catalog.js?v=2026.12.18-legacy';
 export function collectionRankStats(game){
  const progress=game.rumorProgress,acquired=new Set(progress?.acquiredItems||[]),officers=new Set(progress?.officers||[]);
  return {shoreCompleted:game.shoreProgress?.count||0,rareFinds:DISCOVERIES.filter(d=>d.tier>=3&&game.discoveries?.[d.id]).length,

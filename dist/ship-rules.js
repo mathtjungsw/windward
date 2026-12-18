@@ -1,7 +1,7 @@
-import {career,vesselBill,coastalRefit} from './careers34.js?v=2026.12.13-voyage';
-import {titleEffect} from './title-effects.js?v=2026.12.13-voyage';
-import {HISTORICAL_BY_ID} from './historical-ships.js?v=2026.12.13-voyage';
-import {activeOfficer,gearOnShip,extraCapacity} from './rumor-progress.js?v=2026.12.13-voyage';
+import {career,vesselBill,coastalRefit} from './careers34.js?v=2026.12.18-legacy';
+import {titleEffect} from './title-effects.js?v=2026.12.18-legacy';
+import {HISTORICAL_BY_ID} from './historical-ships.js?v=2026.12.18-legacy';
+import {activeOfficer,gearOnShip,extraCapacity} from './rumor-progress.js?v=2026.12.18-legacy';
 
 export const ACTIVE_SECONDS_PER_DAY=2;
 const rows=[

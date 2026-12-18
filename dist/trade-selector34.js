@@ -1,5 +1,5 @@
-import {capacity,usedSpace,supplyCost,autoSupplyDays} from './engine.js?v=2026.12.13-voyage';
-import {ship,supplySpace} from './ship-rules.js?v=2026.12.13-voyage';
+import {capacity,usedSpace,supplyCost,autoSupplyDays} from './engine.js?v=2026.12.18-legacy';
+import {ship,supplySpace} from './ship-rules.js?v=2026.12.18-legacy';
 
 const fmt=n=>Math.round(n).toLocaleString('ko-KR');
 export function quantityOptions(max){

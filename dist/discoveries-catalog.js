@@ -1,8 +1,8 @@
-import {FIELD_DISCOVERIES} from './field-discoveries.js?v=2026.12.13-voyage';
+import {FIELD_DISCOVERIES} from './field-discoveries.js?v=2026.12.18-legacy';
 // Static discovery stories and game observation points.
-import {NEW_DISCOVERIES} from './discoveries-expansion.js?v=2026.12.13-voyage';
-import {LIBRARY_DISCOVERIES} from './discoveries-library.js?v=2026.12.13-voyage';
-import {ERA_DISCOVERIES} from './era-discoveries.js?v=2026.12.13-voyage';
+import {NEW_DISCOVERIES} from './discoveries-expansion.js?v=2026.12.18-legacy';
+import {LIBRARY_DISCOVERIES} from './discoveries-library.js?v=2026.12.18-legacy';
+import {ERA_DISCOVERIES} from './era-discoveries.js?v=2026.12.18-legacy';
 export const DISCOVERY_CATALOG_VERSION='2026.11.15-era-preview';
 export const RETIRED_DISCOVERY_FAME={'ruin-itsukushima':400};
 const source=(label,url)=>({label,url});

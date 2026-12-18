@@ -1,15 +1,15 @@
-import {createViewTrail,quickKeys,applyQuickKeys} from './navigation34.js?v=2026.12.13-voyage';
-import {quantityPad,tradeLimit,tradeReserve} from './trade-selector34.js?v=2026.12.13-voyage';
-import {SHIPS,shipTier,fleetCount,fleetLimit,upgradeCost} from './ship-rules.js?v=2026.12.13-voyage';
-import {shipArtPath} from './art.js?v=2026.12.13-voyage';
-import {NEW_PORT_HISTORY} from './world-catalog.js?v=2026.12.13-voyage';
-import {PORTS,PORT_BY_ID,GOODS} from './data.js?v=2026.12.13-voyage';
-import {PORT_HISTORY} from './port-history.js?v=2026.12.13-voyage';
-import {RELEASE,RELEASES} from './release-notes.js?v=2026.12.13-voyage';
-import {findMenus} from './menu-finder.js?v=2026.12.13-voyage';
-import {autoSupplyDays,supplyRoom,ship,capacity,usedCargo,usedSpace,supplySpace,supplyCost,maxBuyQuantity,price,sellPrice,tradingPort,buy,sell,resupply,unloadSupply,upgradeShip,voyageEstimate,canDepart,distance,nearestHarbor,settleSupply} from './engine.js?v=2026.12.13-voyage';
-import {isTypingTarget} from './controls.js?v=2026.12.13-voyage';
-import {validCard} from './social-core.js?v=2026.12.13-voyage';
+import {createViewTrail,quickKeys,applyQuickKeys} from './navigation34.js?v=2026.12.18-legacy';
+import {quantityPad,tradeLimit,tradeReserve} from './trade-selector34.js?v=2026.12.18-legacy';
+import {SHIPS,shipTier,fleetCount,fleetLimit,upgradeCost} from './ship-rules.js?v=2026.12.18-legacy';
+import {shipArtPath} from './art.js?v=2026.12.18-legacy';
+import {NEW_PORT_HISTORY} from './world-catalog.js?v=2026.12.18-legacy';
+import {PORTS,PORT_BY_ID,GOODS} from './data.js?v=2026.12.18-legacy';
+import {PORT_HISTORY} from './port-history.js?v=2026.12.18-legacy';
+import {RELEASE,RELEASES} from './release-notes.js?v=2026.12.18-legacy';
+import {findMenus} from './menu-finder.js?v=2026.12.18-legacy';
+import {autoSupplyDays,supplyRoom,ship,capacity,usedCargo,usedSpace,supplySpace,supplyCost,maxBuyQuantity,price,sellPrice,tradingPort,buy,sell,resupply,unloadSupply,upgradeShip,voyageEstimate,canDepart,distance,nearestHarbor,settleSupply} from './engine.js?v=2026.12.18-legacy';
+import {isTypingTarget} from './controls.js?v=2026.12.18-legacy';
+import {validCard} from './social-core.js?v=2026.12.18-legacy';
 
 const $=selector=>document.querySelector(selector);
 const fmt=n=>Math.round(n).toLocaleString('ko-KR');
@@ -160,7 +160,7 @@ export function createUX(api){
     ['항해',[['plan','항해 계획서'],['atlas','항구 찾기'],['journal','항해일지'],['ship','내 배 보기'],['globe','세계지도·지구본'],['sea','해상 활동'],['guns','대포·수리'],['combat','선장 전투']]],
     ['교역·항구',[['cargo','화물'],['routes','교역로 설계'],['contracts','개인 무역 계약'],['saleSearch','내 물품 최고가 판매처'],['port','항구·보급'],['tavern','주점'],['guild','항구 조합'],['business','항구 투자·활동'],['ownedPorts','소유 항구 현황'],['projects','공동 사업']]],
     ['탐험',[['collection','발견 도감'],['note','소문노트'],['shore','상륙 탐사'],['story','항해자의 이야기'],['items','아이템 가방']]],
-    ['선장',[['captains','선장 목록'],['rank','랭킹'],['weekly','주간 명예의 전당'],['career','내 직업'],['officers','부선장 명부'],['mail','외교 서신'],['chat','채팅'],['suggestions','개선 제안 게시판']]],
+    ['선장',[['legacy20','수집과 경영'],['captains','선장 목록'],['rank','랭킹'],['weekly','주간 명예의 전당'],['career','내 직업'],['officers','부선장 명부'],['mail','외교 서신'],['chat','채팅'],['suggestions','개선 제안 게시판']]],
   ];
   const menuItems=new Map(menuGroups.flatMap(([,rows])=>rows));
   menuItems.set('map','지도에서 내 위치');
@@ -179,6 +179,7 @@ export function createUX(api){
     };
   }
   function navigate(key){
+    if(key==='legacy20'){closeSheet();document.dispatchEvent(new CustomEvent('legacy20'));return;}
     if(['map','rank','chat','globe'].includes(key))closeSheet();
     if(['plan','routes','career','themes','events','museum','clues','weekly','contracts'].includes(key)){
       document.dispatchEvent(new CustomEvent(['weekly','contracts'].includes(key)?'economy34-open':'voyages34-open',{detail:key}));return;

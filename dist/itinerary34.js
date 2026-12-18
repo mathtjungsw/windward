@@ -1,8 +1,8 @@
-import {GOODS,PORT_BY_ID,PORT_GROWTH_GOODS,harborMarket} from './data.js?v=2026.12.13-voyage';
-import {capacity,usedSpace,canDepart,ship,resupply,voyageEstimate,supplyCost} from './engine.js?v=2026.12.13-voyage';
-import {captainTradeQuote,portMarketItem,taxRate,permitted,marketKind,openTradeFacility} from './commerce.js?v=2026.12.13-voyage';
-import {eraAt} from './era-cycle.js?v=2026.12.13-voyage';
-import {regionalEvent} from './market-events.js?v=2026.12.13-voyage';
+import {GOODS,PORT_BY_ID,PORT_GROWTH_GOODS,harborMarket} from './data.js?v=2026.12.18-legacy';
+import {capacity,usedSpace,canDepart,ship,resupply,voyageEstimate,supplyCost} from './engine.js?v=2026.12.18-legacy';
+import {captainTradeQuote,portMarketItem,taxRate,permitted,marketKind,openTradeFacility} from './commerce.js?v=2026.12.18-legacy';
+import {eraAt} from './era-cycle.js?v=2026.12.18-legacy';
+import {regionalEvent} from './market-events.js?v=2026.12.18-legacy';
 const fmt=n=>Math.round(n).toLocaleString('ko-KR');
 const priceKey=(port,good)=>marketKind(port,good)+'/'+port;
 export function goods34(port,at){

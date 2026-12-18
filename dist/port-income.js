@@ -1,4 +1,4 @@
-import {equityEnabled} from './port-equity.js?v=2026.12.13-voyage';
+import {equityEnabled} from './port-equity.js?v=2026.12.18-legacy';
 const HOUR=3600000;
 const CAP_HOURS=72;
 const NEUTRAL=new Set(['lisbon','porto']);
@@ -26,7 +26,7 @@ export function dividendRate(content,portId){
   return {total,boost,rate:total?base*(1+boost):0};
 }
 function dividendRates(content,id,owner,now){
-  const {total,rate}=dividendRate(content,id);
+  const {total,rate:base20}=dividendRate(content,id);const rate=base20*(content.build20?.customs<=now?1.03:1);
   if(!total)return {};
   const rates=Object.fromEntries(assets(content).map(([uid,amount])=>[uid,rate*(amount/total)]));
   const base=equityEnabled(content)?(id.startsWith('depot-')?(content.promotion?.level>=2?1000:500):(content.development?.level>=2?1000:500)+(content.advancedSupply?500:0)):MAJOR.has(id)?3000:1000;

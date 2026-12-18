@@ -1,87 +1,89 @@
-import {createQualityMonitor,createTrail,dockMark} from './chart-detail34.js?v=2026.12.13-voyage';
-import {landFog} from './land-exploration.js?v=2026.12.13-voyage';
-import {createFieldUI} from './overland-ui.js?v=2026.12.13-voyage';
-import {reconcileTitles,refreshTitleContext} from './titles.js?v=2026.12.13-voyage';
-import {createTitleUI} from './title-ui.js?v=2026.12.13-voyage';
+import {arrive as arrive20,track as track20} from './legacy20.js?v=2026.12.18-legacy';
+import {installLegacy} from './legacy20-ui.js?v=2026.12.18-legacy';
+import {createQualityMonitor,createTrail,dockMark} from './chart-detail34.js?v=2026.12.18-legacy';
+import {landFog} from './land-exploration.js?v=2026.12.18-legacy';
+import {createFieldUI} from './overland-ui.js?v=2026.12.18-legacy';
+import {reconcileTitles,refreshTitleContext} from './titles.js?v=2026.12.18-legacy';
+import {createTitleUI} from './title-ui.js?v=2026.12.18-legacy';
 let titleUI;
-import {createCaptainsMail} from './captains-mail.js?v=2026.12.13-voyage';
-import {pirateContractAction,pirateContractTask,pirateContractIncident} from './pirate-contracts.js?v=2026.12.13-voyage';
-import {regionalEvent} from './market-events.js?v=2026.12.13-voyage';
-import {createUiUsage} from './ui-usage.js?v=2026.12.13-voyage';
-import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.13-voyage';
-import {createChartDetail} from './chart-waterways.js?v=2026.12.13-voyage';
-import {reconcileNavigation,retireCorinthRoute} from './navigation-migration.js?v=2026.12.13-voyage';
-import {ChartTerrain} from './chart-terrain.js?v=2026.12.13-voyage';
-import {SimulationClock} from './simulation-clock.js?v=2026.12.13-voyage';
-import {createRoutePlanner} from './route-planner.js?v=2026.12.13-voyage';
-import {createWeeklyChart} from './weekly-chart.js?v=2026.12.13-voyage';
-import {TAVERN_GAMES} from './tavern-games.js?v=2026.12.13-voyage';
-import {createSaleFinder} from './sale-finder.js?v=2026.12.13-voyage';
-import {createRouteLookup,fillSearchRoutes,summarizeSearchRoute} from './route-search.js?v=2026.12.13-voyage';
-import {createBlessings} from './blessings-ui.js?v=2026.12.13-voyage';
-import {noviceActive,markNovice,ownsOrOwnedPort,NOVICE_MAX_STAGE} from './novice.js?v=2026.12.13-voyage';
-import {PLACE_NAMES} from './place-names.js?v=2026.12.13-voyage';
-import {layoutChartLabels} from './chart-labels.js?v=2026.12.13-voyage';
-import {RANK_GROUPS,RANK_DEFINITIONS,RANK_BY_ID,formatRankScore} from './rank-metrics.js?v=2026.12.13-voyage';
-import {createCommunity} from './community.js?v=2026.12.13-voyage';
-import {createTaxCollector} from './tax-collector.js?v=2026.12.13-voyage';
-import {createStoryUI} from './story-ui.js?v=2026.12.13-voyage';
-import {normalizeStories,refreshStories,recordStorySailing,recordStoryView} from './story-core.js?v=2026.12.13-voyage';
-import {PIRATE_ZONES} from './combat-core.js?v=2026.12.13-voyage';
-import {wakeFollowers,orderedFleet} from './fleet-wake.js?v=2026.12.13-voyage';
-import {createCombat} from './combat-ui.js?v=2026.12.13-voyage';
-import {createBusiness} from './business-ui.js?v=2026.12.13-voyage';
-import {createAlbumQuiz} from './album-quiz-ui.js?v=2026.12.13-voyage';
-import {createInlandUI} from './inland-ui.js?v=2026.12.13-voyage';
-import {INLAND_CITIES,knownTown,townRoute,inlandBlocksSailing,inlandLocation} from './inland.js?v=2026.12.13-voyage';
-import {createExpansion} from './expansion-ui.js?v=2026.12.13-voyage';
-import {gameStats,openPortVisitCount} from './public-stats.js?v=2026.12.13-voyage';
-import {shipTier,fleetCount,fleetShips,fleetMaxHP} from './ship-rules.js?v=2026.12.13-voyage';
-import {shipGlyph} from './art.js?v=2026.12.13-voyage';
-import {inspectDiscovery,explorationAllowed,discoveryStats,hasClues} from './discoveries.js?v=2026.12.13-voyage';
-import {RELEASE} from './release-notes.js?v=2026.12.13-voyage';
-import {createUX} from './ux.js?v=2026.12.13-voyage';
-import {directionForKey,isTypingTarget} from './controls.js?v=2026.12.13-voyage';
-import {GOODS,PORTS,ALL_PORTS,ACTIVE_PORT_BY_ID,PORT_BY_ID,MISSIONS} from './data.js?v=2026.12.13-voyage';
-import {ship,supplySpace,usedSpace,resupply,unloadSupply,upgradeShip,maxBuyQuantity,canDepart,advanceVoyage,advanceManualMotion,beginRescue,recordArrival,settleSupply,ACTIVE_SECONDS_PER_DAY,START_DATE,initialState,capacity,usedCargo,dailySpeed,price,sellPrice,buy,sell,Navigator,project,unproject,positionAlong,voyageEstimate,distance,helmStep,helmToward,tradingPort} from './engine.js?v=2026.12.13-voyage';
-import {AtlasView} from './atlas-view.js?v=2026.12.13-voyage';
-import {FleetPresence} from './multiplayer.js?v=2026.12.13-voyage';
-import {PRESENCE_COLORS,shipsInSight} from './presence-core.js?v=2026.12.13-voyage';
-import {CaptainChat} from './chat.js?v=2026.12.13-voyage';
-import {rankFleet,chatText,CHAT_MAX_LENGTH} from './social-core.js?v=2026.12.13-voyage';
-import {Exploration,SIGHT_NM,DISCOVERY_NM,informationCost,informationCandidate,buyInformation,knowsPort,discoverPorts,dockAlong,leftHarbor,dockingRadius} from './voyage-core.js?v=2026.12.13-voyage';
-import {CaptainAccount,authMessage,clearLegacyStorage,localSaveKey} from './account.js?v=2026.12.13-voyage';
-import {FIREBASE_CONFIG} from './firebase-config.js?v=2026.12.13-voyage';
-import {collectionProfile,createCollectionPublisher} from './collection-profile.js?v=2026.12.13-voyage';
-import {showMenuFinder} from './menu-finder.js?v=2026.12.13-voyage';
-import {CaptainRankings} from './rankings.js?v=2026.12.13-voyage';
-import {wrapCamera,wrapPosition,wrappedMotion,mapToward,mapDistance} from './world-wrap.js?v=2026.12.13-voyage';
+import {createCaptainsMail} from './captains-mail.js?v=2026.12.18-legacy';
+import {pirateContractAction,pirateContractTask,pirateContractIncident} from './pirate-contracts.js?v=2026.12.18-legacy';
+import {regionalEvent} from './market-events.js?v=2026.12.18-legacy';
+import {createUiUsage} from './ui-usage.js?v=2026.12.18-legacy';
+import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.18-legacy';
+import {createChartDetail} from './chart-waterways.js?v=2026.12.18-legacy';
+import {reconcileNavigation,retireCorinthRoute} from './navigation-migration.js?v=2026.12.18-legacy';
+import {ChartTerrain} from './chart-terrain.js?v=2026.12.18-legacy';
+import {SimulationClock} from './simulation-clock.js?v=2026.12.18-legacy';
+import {createRoutePlanner} from './route-planner.js?v=2026.12.18-legacy';
+import {createWeeklyChart} from './weekly-chart.js?v=2026.12.18-legacy';
+import {TAVERN_GAMES} from './tavern-games.js?v=2026.12.18-legacy';
+import {createSaleFinder} from './sale-finder.js?v=2026.12.18-legacy';
+import {createRouteLookup,fillSearchRoutes,summarizeSearchRoute} from './route-search.js?v=2026.12.18-legacy';
+import {createBlessings} from './blessings-ui.js?v=2026.12.18-legacy';
+import {noviceActive,markNovice,ownsOrOwnedPort,NOVICE_MAX_STAGE} from './novice.js?v=2026.12.18-legacy';
+import {PLACE_NAMES} from './place-names.js?v=2026.12.18-legacy';
+import {layoutChartLabels} from './chart-labels.js?v=2026.12.18-legacy';
+import {RANK_GROUPS,RANK_DEFINITIONS,RANK_BY_ID,formatRankScore} from './rank-metrics.js?v=2026.12.18-legacy';
+import {createCommunity} from './community.js?v=2026.12.18-legacy';
+import {createTaxCollector} from './tax-collector.js?v=2026.12.18-legacy';
+import {createStoryUI} from './story-ui.js?v=2026.12.18-legacy';
+import {normalizeStories,refreshStories,recordStorySailing,recordStoryView} from './story-core.js?v=2026.12.18-legacy';
+import {PIRATE_ZONES} from './combat-core.js?v=2026.12.18-legacy';
+import {wakeFollowers,orderedFleet} from './fleet-wake.js?v=2026.12.18-legacy';
+import {createCombat} from './combat-ui.js?v=2026.12.18-legacy';
+import {createBusiness} from './business-ui.js?v=2026.12.18-legacy';
+import {createAlbumQuiz} from './album-quiz-ui.js?v=2026.12.18-legacy';
+import {createInlandUI} from './inland-ui.js?v=2026.12.18-legacy';
+import {INLAND_CITIES,knownTown,townRoute,inlandBlocksSailing,inlandLocation} from './inland.js?v=2026.12.18-legacy';
+import {createExpansion} from './expansion-ui.js?v=2026.12.18-legacy';
+import {gameStats,openPortVisitCount} from './public-stats.js?v=2026.12.18-legacy';
+import {shipTier,fleetCount,fleetShips,fleetMaxHP} from './ship-rules.js?v=2026.12.18-legacy';
+import {shipGlyph} from './art.js?v=2026.12.18-legacy';
+import {inspectDiscovery,explorationAllowed,discoveryStats,hasClues} from './discoveries.js?v=2026.12.18-legacy';
+import {RELEASE} from './release-notes.js?v=2026.12.18-legacy';
+import {createUX} from './ux.js?v=2026.12.18-legacy';
+import {directionForKey,isTypingTarget} from './controls.js?v=2026.12.18-legacy';
+import {GOODS,PORTS,ALL_PORTS,ACTIVE_PORT_BY_ID,PORT_BY_ID,MISSIONS} from './data.js?v=2026.12.18-legacy';
+import {ship,supplySpace,usedSpace,resupply,unloadSupply,upgradeShip,maxBuyQuantity,canDepart,advanceVoyage,advanceManualMotion,beginRescue,recordArrival,settleSupply,ACTIVE_SECONDS_PER_DAY,START_DATE,initialState,capacity,usedCargo,dailySpeed,price,sellPrice,buy,sell,Navigator,project,unproject,positionAlong,voyageEstimate,distance,helmStep,helmToward,tradingPort} from './engine.js?v=2026.12.18-legacy';
+import {AtlasView} from './atlas-view.js?v=2026.12.18-legacy';
+import {FleetPresence} from './multiplayer.js?v=2026.12.18-legacy';
+import {PRESENCE_COLORS,shipsInSight} from './presence-core.js?v=2026.12.18-legacy';
+import {CaptainChat} from './chat.js?v=2026.12.18-legacy';
+import {rankFleet,chatText,CHAT_MAX_LENGTH} from './social-core.js?v=2026.12.18-legacy';
+import {Exploration,SIGHT_NM,DISCOVERY_NM,informationCost,informationCandidate,buyInformation,knowsPort,discoverPorts,dockAlong,leftHarbor,dockingRadius} from './voyage-core.js?v=2026.12.18-legacy';
+import {CaptainAccount,authMessage,clearLegacyStorage,localSaveKey} from './account.js?v=2026.12.18-legacy';
+import {FIREBASE_CONFIG} from './firebase-config.js?v=2026.12.18-legacy';
+import {collectionProfile,createCollectionPublisher} from './collection-profile.js?v=2026.12.18-legacy';
+import {showMenuFinder} from './menu-finder.js?v=2026.12.18-legacy';
+import {CaptainRankings} from './rankings.js?v=2026.12.18-legacy';
+import {wrapCamera,wrapPosition,wrappedMotion,mapToward,mapDistance} from './world-wrap.js?v=2026.12.18-legacy';
 
-import {createSeaActivityUI} from './sea-activity-ui.js?v=2026.12.13-voyage';
-import {seaActivityAction,finishSeaRescue} from './sea-activities.js?v=2026.12.13-voyage';
-import {marketKind,portMarketItem,portDevelopment,captainTradeQuote,executeTrade,taxRate,permitted} from './commerce.js?v=2026.12.13-voyage';
-import {harborMarket,harborSupply} from './data.js?v=2026.12.13-voyage';
-import {configurePortDividends} from './port-income.js?v=2026.12.13-voyage';
-import {configureEra,ERA_PERIOD,eraAt,setEraServerOffset} from './era-cycle.js?v=2026.12.13-voyage';
-import {createGuildUI} from './guild-ui.js?v=2026.12.13-voyage';
-import {createCoastOrders} from './coast-orders-ui.js?v=2026.12.13-voyage';
-import {COASTS,visitCoast} from './coast-orders.js?v=2026.12.13-voyage';
-import {setIncomeOfficer} from './port-income.js?v=2026.12.13-voyage';
-import {ownership} from './commerce.js?v=2026.12.13-voyage';
-import {createProjectsUI} from './projects-ui.js?v=2026.12.13-voyage';
-import {createVoyages34} from './voyages34-ui.js?v=2026.12.13-voyage';
-import {installEconomy34} from './economy34-ui.js?v=2026.12.13-voyage';
-import {CANALS,PROJECT_BY_ID,projectAction,projectView,changeDepotPromotion,normalizeDepotDock,nextFreightParticipation} from './projects.js?v=2026.12.13-voyage';
-import {currentCanal,designateCanalPass,refundCanalTolls,reserveCanalTolls} from './canal-reservations.js?v=2026.12.13-voyage';
-import {availableCharters,charterAction,expireCharters} from './guild-contracts.js?v=2026.12.13-voyage';
-import {createShoreUI} from './shore-ui.js?v=2026.12.13-voyage';
-import {shoreAction} from './shore-expeditions.js?v=2026.12.13-voyage';
-import {createRumorUI} from './rumor-ui.js?v=2026.12.13-voyage';
-import {activeOfficer,performContractAction,activateCoupon,activateDistanceGear,activateTradeVoucher,explorationGear,appendItemRecord} from './rumor-progress.js?v=2026.12.13-voyage';
-import {useRepairKit} from './activities.js?v=2026.12.13-voyage';
-import {ITEM_BY_ID} from './rumor-catalog.js?v=2026.12.13-voyage';
-import {manualHelmSpeed,useEmergencySupplies,autoResupply,autoSupplyShortfall,makeRoute} from './engine.js?v=2026.12.13-voyage';
-import {visitSummary,createNotices,createPublicationStatus,publicationMarkup} from './status34.js?v=2026.12.13-voyage';
+import {createSeaActivityUI} from './sea-activity-ui.js?v=2026.12.18-legacy';
+import {seaActivityAction,finishSeaRescue} from './sea-activities.js?v=2026.12.18-legacy';
+import {marketKind,portMarketItem,portDevelopment,captainTradeQuote,executeTrade,taxRate,permitted} from './commerce.js?v=2026.12.18-legacy';
+import {harborMarket,harborSupply} from './data.js?v=2026.12.18-legacy';
+import {configurePortDividends} from './port-income.js?v=2026.12.18-legacy';
+import {configureEra,ERA_PERIOD,eraAt,setEraServerOffset} from './era-cycle.js?v=2026.12.18-legacy';
+import {createGuildUI} from './guild-ui.js?v=2026.12.18-legacy';
+import {createCoastOrders} from './coast-orders-ui.js?v=2026.12.18-legacy';
+import {COASTS,visitCoast} from './coast-orders.js?v=2026.12.18-legacy';
+import {setIncomeOfficer} from './port-income.js?v=2026.12.18-legacy';
+import {ownership} from './commerce.js?v=2026.12.18-legacy';
+import {createProjectsUI} from './projects-ui.js?v=2026.12.18-legacy';
+import {createVoyages34} from './voyages34-ui.js?v=2026.12.18-legacy';
+import {installEconomy34} from './economy34-ui.js?v=2026.12.18-legacy';
+import {CANALS,PROJECT_BY_ID,projectAction,projectView,changeDepotPromotion,normalizeDepotDock,nextFreightParticipation} from './projects.js?v=2026.12.18-legacy';
+import {currentCanal,designateCanalPass,refundCanalTolls,reserveCanalTolls} from './canal-reservations.js?v=2026.12.18-legacy';
+import {availableCharters,charterAction,expireCharters} from './guild-contracts.js?v=2026.12.18-legacy';
+import {createShoreUI} from './shore-ui.js?v=2026.12.18-legacy';
+import {shoreAction} from './shore-expeditions.js?v=2026.12.18-legacy';
+import {createRumorUI} from './rumor-ui.js?v=2026.12.18-legacy';
+import {activeOfficer,performContractAction,activateCoupon,activateDistanceGear,activateTradeVoucher,explorationGear,appendItemRecord} from './rumor-progress.js?v=2026.12.18-legacy';
+import {useRepairKit} from './activities.js?v=2026.12.18-legacy';
+import {ITEM_BY_ID} from './rumor-catalog.js?v=2026.12.18-legacy';
+import {manualHelmSpeed,useEmergencySupplies,autoResupply,autoSupplyShortfall,makeRoute} from './engine.js?v=2026.12.18-legacy';
+import {visitSummary,createNotices,createPublicationStatus,publicationMarkup} from './status34.js?v=2026.12.18-legacy';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const fmt=n=>Math.round(n).toLocaleString('ko-KR');
 const toward=name=>{const final=(name.charCodeAt(name.length-1)-0xac00)%28;return name+(final>0&&final!==8?'으로':'로');};
@@ -253,7 +255,7 @@ function exploreMove(from,to){
     const sketch=visitCoast(state,from,to,guildTime());
     if(sketch){log(sketch.name+' 해안 스케치 완성','discovery');toast(sketch.name+' 발견 · 해안선 스케치 '+Object.keys(state.coastBook.found).length+'/'+COASTS.length,'discovery');save();}
   }
-  exploration.travel(from,to,state.career34?.id==='geographer'?SIGHT_NM+10:SIGHT_NM);const found=discoverPorts(state,from,to,portPoint);if(found.length){for(const p of found){log(`${p.name}의 항구를 찾았습니다. 자동 항해 목적지가 열렸어요.`,'discovery');toast(`새 항구 정보 · ${p.name}`,'discovery');}renderPorts();renderPanel();save();}renderFog();
+  track20(state,from,to);exploration.travel(from,to,state.career34?.id==='geographer'?SIGHT_NM+10:SIGHT_NM);const found=discoverPorts(state,from,to,portPoint);if(found.length){for(const p of found){log(`${p.name}의 항구를 찾았습니다. 자동 항해 목적지가 열렸어요.`,'discovery');toast(`새 항구 정보 · ${p.name}`,'discovery');}renderPorts();renderPanel();save();}renderFog();
 }
 function showAccount(){
   showModal('선장의 항해 기록','현실서버 · 1배속',
@@ -634,7 +636,7 @@ function renderPanel(){
    portMessage.open=!!message;
   }
   $('#trade-heading').textContent=atPort?'이 항구의 교역품':'현지 시세 · 도착 후 거래 가능';
-  $('#market').innerHTML=p?harborMarket(p,guildTime()).map(id=>{
+  $('#market').innerHTML=p?(business?.market20?.(p,guildTime())||harborMarket(p,guildTime())).map(id=>{
     const g=GOODS[id],unit=business?.displayUnit(p.id,id)??price(p.id,id,state.day);
     return `<div class="market-row"><span class="good-icon" style="color:${g.color}">${g.icon}</span><div class="good-name"><strong>${g.name}</strong><small class="${p.specialty===id?'specialty':''}">${{producer:'✦ 대표 공급',local:'지역 공급',import:'수입·중계'}[harborSupply(p,id)]||''}${g.era?' · 시대 교역품':''}</small></div><div class="good-price">${unit}<small>D / 상자</small></div><button class="trade-btn" data-buy="${id}" ${atPort&&!restricted?'':'disabled'}>구매</button></div>`;
   }).join(''):'<div class="empty-cargo">가까운 항구에 들어가면<br>교역소를 이용할 수 있어요.</div>';
@@ -1219,7 +1221,7 @@ async function startVoyage(intent=navigationIntent,replacing=false,investigation
       const reservation=reserveCanalTolls(game,plan.route,prices);
       if(reservation.total!==plan.route.tollTotal)throw Error('적용할 통행권이 바뀌었어요. 항로의 새 통행료를 확인하세요.');
       if(origin)game.chartLegOrigin=origin;
-      game.voyage={...plan.route,passages:reservation.passages,target:plan.target,origin,travelled:0,foodRemaining:check.food};
+      if(game.legacy20?.challenge?.id===5)delete game.legacy20.challenge;game.voyage={...plan.route,passages:reservation.passages,target:plan.target,origin,travelled:0,foodRemaining:check.food};
       if(resumedDetour)delete game.detourTarget;
       game.controlMode='auto';game.port=null;delete game.depotDock;
       return {message:'출항 · 운하 통행료 '+reservation.total+' D 예약'};
@@ -1245,7 +1247,7 @@ function arrive(manualPort=null){
   if(v.target&&!safeReturn){const p=PORT_BY_ID[v.target];discovery=!state.visited.includes(p.id);if(discovery){state.visited.push(p.id);const reward=120+Math.floor(120*(activeOfficer(state)?.firstVisit||0));state.money+=reward;log(`${p.name} 발견! ${p.country} · ${p.sea}. 발견 보상 +${reward} D`,'discovery');toast(`✦ 새로운 항구, ${p.name}! +${reward} D`,'discovery');}else{log(`${p.name}에 입항했습니다.`);toast(`⚓ ${p.name}에 도착했습니다.`);}bell();}else if(safeReturn){log('구조가 완료됐습니다. 방문한 항구에서 다시 준비하세요.');toast('구조 완료 · 지원 보급 2일분');}else{log('목표 해역에 도착했습니다. 다음 항로를 선택하세요.');toast('목표 해역에 도착했어요. 가까운 항구로 향해보세요.');}
   if(v.target){
     if(!safeReturn)weeklyChart?.record(state.chartLegOrigin||v.origin,v.target);
-    if(!safeReturn)voyages34?.arrive(v);
+    if(!safeReturn){arrive20(state,v.target,guildTime());voyages34?.arrive(v);}else if(state.legacy20)delete state.legacy20.challenge;
     delete state.chartLegOrigin;
     if(!safeReturn&&!discovery){
       const rescue=finishSeaRescue(state,v.target);
@@ -1271,7 +1273,7 @@ async function dockAtDepot(id){
   const docked=await business.run('projects',id,(game,shared,now)=>projectAction(game,shared,account.uid,id,'dock',0,now,nav));
   if(!docked)return;
   if(state.chartLegOrigin&&(state.port===id||state.depotDock===id)){
-    weeklyChart.record(state.chartLegOrigin,id);
+    arrive20(state,id,guildTime());weeklyChart.record(state.chartLegOrigin,id);
     delete state.chartLegOrigin;
     save();
   }
@@ -1508,7 +1510,9 @@ $('#manual-pad').addEventListener('selectstart',e=>e.preventDefault());
 $('#minimap-home').onclick=centerShip;
 $('#sail-btn').onclick=startVoyage;$('#trade-tab').onclick=()=>setTab('trade');$('#ship-tab').onclick=()=>setTab('ship');
 $('#mobile-port-btn').onclick=()=>$('#port-panel').scrollIntoView({behavior:'smooth',block:'start'});
-$('#help-btn').onclick=showHelp;$('#journal-btn').onclick=showJournal;$('#atlas-btn').onclick=showAtlas;
+import {installNavigator} from './navigator-ui.js?v=2026.12.18-legacy';
+installNavigator({button:$('#help-btn'),game:()=>state,modal:showModal,point:showPointOnChart,menu:openGameMenu,guide:showGameManual,help:showHelp});
+$('#journal-btn').onclick=showJournal;$('#atlas-btn').onclick=showAtlas;
 $('#map-tab').onclick=()=>{modal.close();$('.chart').scrollIntoView({behavior:'smooth'});};
 modal.addEventListener('close',()=>{stopForUI();if(!modal.open&&!ux?.isBlocking()&&modalFocus?.isConnected)modalFocus.focus({preventScroll:true});});$('#close-modal').onclick=()=>account.economicUncertain?location.reload():ux.trail.back();modal.addEventListener('cancel',e=>{if(account.economicUncertain)e.preventDefault();});modal.addEventListener('click',e=>{if(e.target===modal&&!account.economicUncertain){const rect=modal.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)ux.trail.back();}});
 $('#pause-btn').onclick=()=>{sailingClock.reset(performance.now());paused=!paused;renderHUD();};
@@ -1564,7 +1568,11 @@ function tick(now){
  frame=requestAnimationFrame(tick);
 }
 
+document.addEventListener('click',e=>{
+ const el=e.target.closest?.('[data-open20]');if(el)document.dispatchEvent(new CustomEvent('legacy20',{detail:Number(el.dataset.open20)}));
+});
 function openGameMenu(id){
+  if(id==='legacy20'){ux.navigate(id);return true;}
   if(['globe','plan','routes','contracts','weekly','career','clues','themes','events','museum'].includes(id)){
     if(id==='globe')modal.close();
     ux.navigate(id);return true;
@@ -1840,6 +1848,9 @@ document.addEventListener('click',event=>{
  if(target.id==='port-favorite')storyUI?.view('favorites');
  if(target.dataset.view)storyUI?.view('minimap');
 });
+installLegacy({account,game:()=>state,now:guildTime,modal:showModal,toast,point:showPointOnChart,position:()=>fieldUI?.point(),
+ run:(fn,done)=>business.run('personal',account.uid,fn,done),
+ runPort:(id,fn,done)=>business.run('ports',id,fn,done)});
 voyages34=createVoyages34({
   account,game:()=>state,now:guildTime,modal:showModal,close:()=>modal.close(),toast,changed,
   depart:autoToPort,portPoint,findPortRoute,sync:()=>business.syncPorts(),

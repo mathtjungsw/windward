@@ -1,9 +1,9 @@
-import {COASTS} from './coast-sketches.js?v=2026.12.13-voyage';
-import {PORT_BY_ID} from './data.js?v=2026.12.13-voyage';
-import {mapDistance} from './world-wrap.js?v=2026.12.13-voyage';
-import {segmentDistance} from './voyage-core.js?v=2026.12.13-voyage';
+import {COASTS} from './coast-sketches.js?v=2026.12.18-legacy';
+import {PORT_BY_ID} from './data.js?v=2026.12.18-legacy';
+import {mapDistance} from './world-wrap.js?v=2026.12.18-legacy';
+import {segmentDistance} from './voyage-core.js?v=2026.12.18-legacy';
 
-import {inlandBlocksSailing,settleInlandVisit} from './inland.js?v=2026.12.13-voyage';
+import {inlandBlocksSailing,settleInlandVisit} from './inland.js?v=2026.12.18-legacy';
 
 export {COASTS};
 const coastById=new Map(COASTS.map(site=>[site.id,site]));

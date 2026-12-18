@@ -1,6 +1,6 @@
-import {landExplorationArea} from './land-exploration.js?v=2026.12.13-voyage';
-import {LAND_ADDITIONAL_AREA_M2} from './land-exploration-data.js?v=2026.12.13-voyage';
-import {EXPLORATION_MASK as mask} from './exploration-mask.js?v=2026.12.13-voyage';
+import {landExplorationArea} from './land-exploration.js?v=2026.12.18-legacy';
+import {LAND_ADDITIONAL_AREA_M2} from './land-exploration-data.js?v=2026.12.18-legacy';
+import {EXPLORATION_MASK as mask} from './exploration-mask.js?v=2026.12.18-legacy';
 const bits=Uint8Array.from(atob(mask.bits),c=>c.charCodeAt(0));
 export const SCORE_VERSION=mask.version;
 let total=0;

@@ -1,9 +1,9 @@
-import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.13-voyage';
-import {highestOwnedTier} from './ship-rules.js?v=2026.12.13-voyage';
-import {Exploration} from './voyage-core.js?v=2026.12.13-voyage';
-import {explorationStats} from './exploration-score.js?v=2026.12.13-voyage';
-import {weekAt,weekStart,weeklyProject,edgeKey,WEEKLY_FIELDS} from './weekly34.js?v=2026.12.13-voyage';
-import {CANALS} from './projects.js?v=2026.12.13-voyage';
+import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.18-legacy';
+import {highestOwnedTier} from './ship-rules.js?v=2026.12.18-legacy';
+import {Exploration} from './voyage-core.js?v=2026.12.18-legacy';
+import {explorationStats} from './exploration-score.js?v=2026.12.18-legacy';
+import {weekAt,weekStart,weeklyProject,edgeKey,WEEKLY_FIELDS} from './weekly34.js?v=2026.12.18-legacy';
+import {CANALS} from './projects.js?v=2026.12.18-legacy';
 
 export const ECONOMY_SOURCES={market:'일반 교역',special:'특산품',tax:'세금',toll:'통행료',officer:'부선장 파견',freight:'공동수송',guild:'의뢰',quiz:'퀴즈',contract:'개인 계약',capital:'투자 원금',transfer:'선장 간 이전',other:'기타 보상·비용',unknown:'미분류'};
 const DAY=86400000,PERIOD=21600000;

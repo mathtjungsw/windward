@@ -1,6 +1,6 @@
-import {eraAt} from './era-cycle.js?v=2026.12.13-voyage';
-import {DAY34,docked34,koreanDay} from './careers34.js?v=2026.12.13-voyage';
-import {GOODS,PORT_BY_ID,harborMarket} from './data.js?v=2026.12.13-voyage';
+import {eraAt} from './era-cycle.js?v=2026.12.18-legacy';
+import {DAY34,docked34,koreanDay} from './careers34.js?v=2026.12.18-legacy';
+import {GOODS,PORT_BY_ID,harborMarket} from './data.js?v=2026.12.18-legacy';
 
 // The six daily requests rotate independently from the three-day market clock.
 export const EVENTS34=[

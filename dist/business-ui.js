@@ -1,24 +1,26 @@
-import {marketForm,bindMarket} from './trade-selector34.js?v=2026.12.13-voyage';
-import {equityEnabled,withdrawableCapital,equityRegistry,equityExpansionPlan} from './port-equity.js?v=2026.12.13-voyage';
-import {initializePortEquity} from './equity-migration.js?v=2026.12.13-voyage';
-import {noviceActive} from './novice.js?v=2026.12.13-voyage';
-import {createHarborArena} from './harbor-arena.js?v=2026.12.13-voyage';
-import {extraHarborRumor,harborOfficerRole,HARBOR_ROLE_LABEL,freeRecalledOfficer} from './harbor-officers.js?v=2026.12.13-voyage';
-import {CONTESTED_PORTS,battleWindow,harborOperator,harborBattleAction,militiaAction,createHarborPractice,reconcileHarborLoss} from './harbor-battles.js?v=2026.12.13-voyage';
-import {OFFICERS} from './rumor-catalog.js?v=2026.12.13-voyage';
-import {returnReserve,reserveLoss} from './combat-core.js?v=2026.12.13-voyage';
-import {PORTS,PORT_BY_ID,GOODS,DEPOT_BY_CANDIDATE,registerDevelopedPorts} from './data.js?v=2026.12.13-voyage';
-import {DEVELOPMENT_SITES,COASTAL_ACTIVITY_SITES} from './coastal-sites.js?v=2026.12.13-voyage';
-import {mapDistance} from './world-wrap.js?v=2026.12.13-voyage';
-import {ship,fleetMaxHP,fleetShips} from './ship-rules.js?v=2026.12.13-voyage';
-import {capacity,usedSpace,tradingPort} from './engine.js?v=2026.12.13-voyage';
-import {tradeQuote,specialtyStock} from './market-rules.js?v=2026.12.13-voyage';
-import {marketKind,invest,investmentWithdrawal,withdrawInvestment,portGrowth,portMarketItem,specialtyLimit,specialtyTradePort,growthDeliveryInfo,deliverForGrowth,assignHarborOfficer,delegateTradePreview,delegateGoods,openTradeFacility,portDevelopment,setPortDevelopment,ownership,taxRate,permitted,executeTrade,captainTradeQuote,changePortPolicy,withdrawTax,withdrawBasicIncome,investmentBase,NEUTRAL_PORTS} from './commerce.js?v=2026.12.13-voyage';
-import {CANNONS,QUALITIES,cannonStats,buyCannon,equipCannon,upgradeCannon,sellCannon,gunWeight,currentHP} from './cannons.js?v=2026.12.13-voyage';
-import {openTavernGame,playTavernGame} from './tavern-games.js?v=2026.12.13-voyage';
-import {repairHull,coastalAction} from './activities.js?v=2026.12.13-voyage';
-import {advanceBasicIncome,dividendRate,dividendsEnabled,estimateBasicIncome,pendingTradeTax,setIncomeOfficer} from './port-income.js?v=2026.12.13-voyage';
-import {activeOfficer,saleBonusDetails} from './rumor-progress.js?v=2026.12.13-voyage';
+import {facilities20,market20} from './commerce.js?v=2026.12.18-legacy';
+import {init as init20} from './legacy20.js?v=2026.12.18-legacy';
+import {marketForm,bindMarket} from './trade-selector34.js?v=2026.12.18-legacy';
+import {equityEnabled,withdrawableCapital,equityRegistry,equityExpansionPlan} from './port-equity.js?v=2026.12.18-legacy';
+import {initializePortEquity} from './equity-migration.js?v=2026.12.18-legacy';
+import {noviceActive} from './novice.js?v=2026.12.18-legacy';
+import {createHarborArena} from './harbor-arena.js?v=2026.12.18-legacy';
+import {extraHarborRumor,harborOfficerRole,HARBOR_ROLE_LABEL,freeRecalledOfficer} from './harbor-officers.js?v=2026.12.18-legacy';
+import {CONTESTED_PORTS,battleWindow,harborOperator,harborBattleAction,militiaAction,createHarborPractice,reconcileHarborLoss} from './harbor-battles.js?v=2026.12.18-legacy';
+import {OFFICERS} from './rumor-catalog.js?v=2026.12.18-legacy';
+import {returnReserve,reserveLoss} from './combat-core.js?v=2026.12.18-legacy';
+import {PORTS,PORT_BY_ID,GOODS,DEPOT_BY_CANDIDATE,registerDevelopedPorts} from './data.js?v=2026.12.18-legacy';
+import {DEVELOPMENT_SITES,COASTAL_ACTIVITY_SITES} from './coastal-sites.js?v=2026.12.18-legacy';
+import {mapDistance} from './world-wrap.js?v=2026.12.18-legacy';
+import {ship,fleetMaxHP,fleetShips} from './ship-rules.js?v=2026.12.18-legacy';
+import {capacity,usedSpace,tradingPort} from './engine.js?v=2026.12.18-legacy';
+import {tradeQuote,specialtyStock} from './market-rules.js?v=2026.12.18-legacy';
+import {marketKind,invest,investmentWithdrawal,withdrawInvestment,portGrowth,portMarketItem,specialtyLimit,specialtyTradePort,growthDeliveryInfo,deliverForGrowth,assignHarborOfficer,delegateTradePreview,delegateGoods,openTradeFacility,portDevelopment,setPortDevelopment,ownership,taxRate,permitted,executeTrade,captainTradeQuote,changePortPolicy,withdrawTax,withdrawBasicIncome,investmentBase,NEUTRAL_PORTS} from './commerce.js?v=2026.12.18-legacy';
+import {CANNONS,QUALITIES,cannonStats,buyCannon,equipCannon,upgradeCannon,sellCannon,gunWeight,currentHP} from './cannons.js?v=2026.12.18-legacy';
+import {openTavernGame,playTavernGame} from './tavern-games.js?v=2026.12.18-legacy';
+import {repairHull,coastalAction} from './activities.js?v=2026.12.18-legacy';
+import {advanceBasicIncome,dividendRate,dividendsEnabled,estimateBasicIncome,pendingTradeTax,setIncomeOfficer} from './port-income.js?v=2026.12.18-legacy';
+import {activeOfficer,saleBonusDetails} from './rumor-progress.js?v=2026.12.18-legacy';
 const developmentCost=(game,level)=>Math.ceil([400000,200000,300000,160000][level]*(1-(activeOfficer(game)?.developmentDiscount||0)))-(level>0&&game.rumorProgress?.items?.I054?300:0);
 function developmentLocation(game,site,nav){
  const distance=mapDistance(game.position,site.point);
@@ -47,6 +49,7 @@ export function createBusiness(api){const account=api.account,get=api.getState,c
   stopWatch=s.onValue(s.ref(account.db,`gameV2/shared/${marketKind(portId)}/${portId}`),snap=>{
    if(version!==watchVersion)return;
    caches.set(portId,snap.val()||{revision:0,content:{}});
+   if(get()?.port===portId&&(snap.val()?.content?.build20||get().legacy20?.facilities?.[portId]))init20(get()).facilities[portId]=facilities20(snap.val()?.content||{},portId);
    if(caches.size>12)caches.delete(caches.keys().next().value);
    watchStatus='loaded';
    api.render();
@@ -514,5 +517,5 @@ if(p)bindGrowthDelivery(p,()=>showHub(true));document.querySelectorAll('[data-gr
      return captainTradeQuote(game,port,id,qty,'sell',item,at,taxRate(shared.content,account.uid,port,game));
    }catch{return;}
  }
- return {salePreview,seenGrowth:id=>caches.has(id)?portGrowth(content(id).content,id).stage:0,showTavernGame,reconcileHarborRecords,extraRumor:(game,keepId)=>extraHarborRumor(game,content(game.port).content,account.uid,now(),keepId),shipAction,trade,showTradeRequest,harborMessage,observe,tradeAccess,displayUnit,showHub,showDevelopment,showDepotMarket,showDepotTaxPolicy,showArmory,syncPorts,run,dispose:()=>{watchVersion++;stopWatch?.();stopRegistry?.();clearTimeout(registryTimer);}};
+ return {market20:(p,t)=>market20(p,t,content(p.id).content),salePreview,seenGrowth:id=>caches.has(id)?portGrowth(content(id).content,id).stage:0,showTavernGame,reconcileHarborRecords,extraRumor:(game,keepId)=>extraHarborRumor(game,content(game.port).content,account.uid,now(),keepId),shipAction,trade,showTradeRequest,harborMessage,observe,tradeAccess,displayUnit,showHub,showDevelopment,showDepotMarket,showDepotTaxPolicy,showArmory,syncPorts,run,dispose:()=>{watchVersion++;stopWatch?.();stopRegistry?.();clearTimeout(registryTimer);}};
 }

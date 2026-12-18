@@ -1,4 +1,4 @@
-import {PORT_BY_ID} from './data.js?v=2026.12.13-voyage';
+import {PORT_BY_ID} from './data.js?v=2026.12.18-legacy';
 
 export const WEEK_MS=604800000;
 export const weekAt=now=>Math.floor((now+291600000)/WEEK_MS);

@@ -1,6 +1,6 @@
-import {completedList,groupTabs,bindGroups} from './finished34.js?v=2026.12.13-voyage';
-import {PORT_BY_ID,GOODS} from './data.js?v=2026.12.13-voyage';
-import {GUILD_TYPES,guildObjective,isGuildReport,unavailableCharter} from './guild-contracts.js?v=2026.12.13-voyage';
+import {completedList,groupTabs,bindGroups} from './finished34.js?v=2026.12.18-legacy';
+import {PORT_BY_ID,GOODS} from './data.js?v=2026.12.18-legacy';
+import {GUILD_TYPES,guildObjective,isGuildReport,unavailableCharter} from './guild-contracts.js?v=2026.12.18-legacy';
 
 const escape=text=>String(text).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const clock=new Intl.DateTimeFormat('ko-KR',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Seoul'});

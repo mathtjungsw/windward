@@ -1,7 +1,8 @@
-import {feeRate34,career} from './careers34.js?v=2026.12.13-voyage';
-import {ownership} from './commerce.js?v=2026.12.13-voyage';
-import {claimBasicIncome,claimTradeTax,dividendsEnabled,estimateBasicIncome,pendingTradeTax} from './port-income.js?v=2026.12.13-voyage';
-import {PORT_BY_ID} from './data.js?v=2026.12.13-voyage';
+import {capital} from './legacy20.js?v=2026.12.18-legacy';
+import {feeRate34,career} from './careers34.js?v=2026.12.18-legacy';
+import {ownership} from './commerce.js?v=2026.12.18-legacy';
+import {claimBasicIncome,claimTradeTax,dividendsEnabled,estimateBasicIncome,pendingTradeTax} from './port-income.js?v=2026.12.18-legacy';
+import {PORT_BY_ID} from './data.js?v=2026.12.18-legacy';
 
 export const COLLECTOR_PRICE=50000;
 export const COLLECTOR_INTERVAL=30*60*1000;
@@ -72,7 +73,7 @@ export function collectPortTaxes(game,content,uid,port,dueAt,now){
  if(shared&&!income.active&&!gross&&!(content.harborOperator?.uid===uid&&content.harborOperator.until>now)){
   collector.clearedPorts=[...new Set([...(collector.clearedPorts||[]),port])];
  }
- game.money+=net;
+ game.money+=net;capital(game,port,now,2,net);
  collector.remainder=feeUnits%100;collector.visits[port]=dueAt;
  collector.gross+=gross;collector.fees+=fee;
  collector.receipts.unshift({port,at:now,scheduledAt:dueAt,gross,fee,net});

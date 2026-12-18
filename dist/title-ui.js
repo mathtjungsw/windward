@@ -1,6 +1,6 @@
-import {TITLES,activeTitle,normalizeTitles} from './title-effects.js?v=2026.12.13-voyage';
-import {titleStats,chooseTitle,reconcileTitles,refreshTitleContext} from './titles.js?v=2026.12.13-voyage';
-import {RANK_BY_ID} from './rank-metrics.js?v=2026.12.13-voyage';
+import {TITLES,activeTitle,normalizeTitles} from './title-effects.js?v=2026.12.18-legacy';
+import {titleStats,chooseTitle,reconcileTitles,refreshTitleContext} from './titles.js?v=2026.12.18-legacy';
+import {RANK_BY_ID} from './rank-metrics.js?v=2026.12.18-legacy';
 export function createTitleUI(api){
  let busy=false;
  const esc=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

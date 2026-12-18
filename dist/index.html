@@ -7,11 +7,11 @@
   <meta name="description" content="세계지도를 항해하고, 항구를 발견하고, 특산물을 거래하세요. 당신만의 항해가 시작됩니다.">
   <title>바람의 항로 — A Trader's Atlas</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313242c'/%3E%3Cpath d='M32 6 39 25 58 32 39 39 32 58 25 39 6 32 25 25Z' fill='%23d9ba78'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=2026.12.13-voyage">
-  <link rel="stylesheet" href="upgrade.css?v=2026.12.13-voyage">
-<link rel="stylesheet" href="ux.css?v=2026.12.13-voyage">
-<link rel="stylesheet" href="expedition.css?v=2026.12.13-voyage">
-  <link rel="stylesheet" href="interface34.css?v=2026.12.13-voyage">
+  <link rel="stylesheet" href="style.css?v=2026.12.18-legacy">
+  <link rel="stylesheet" href="upgrade.css?v=2026.12.18-legacy">
+<link rel="stylesheet" href="ux.css?v=2026.12.18-legacy">
+<link rel="stylesheet" href="expedition.css?v=2026.12.18-legacy">
+  <link rel="stylesheet" href="interface34.css?v=2026.12.18-legacy">
 </head>
 <body>
   <svg class="icon-defs" aria-hidden="true"><defs>
@@ -91,7 +91,7 @@
       <div class="panel-content"><div class="port-kicker"><span id="port-region">유럽 · 포르투갈</span><span class="port-badge" id="port-badge">정박 중</span></div><h1 id="port-name">리스본 <em>Lisbon</em></h1><p id="port-trade-access" class="port-trade-access" role="status" hidden></p><button id="port-trade-request" class="quiz-link" hidden>거래 재개 요청</button><details id="harbor-visit-message" hidden><summary>입항 공지</summary><p></p></details><p class="port-description" id="port-description"></p><div class="port-coordinates" id="port-coordinates"></div>
       <div id="route-box" class="route-box hidden"></div>
       <div class="panel-tabs"><button class="active" id="trade-tab">교역소</button><button id="ship-tab">선박 · 보급</button></div>
-      <section id="trade-content"><div class="trade-heading"><span id="trade-heading">이 항구의 교역품</span><span>단위: 두카트</span></div><p id="port-market-event" class="port-trade-access" hidden></p><div id="market"></div><div class="cargo-heading"><svg><use href="#i-box"/></svg><h3>내 화물창</h3><span id="cargo-count">0 / 40</span></div><p id="cargo-trade-context" class="cargo-trade-context" role="status"></p><button id="cargo-port-btn" class="cargo-port-button" hidden></button><div id="cargo-list"></div></section>
+      <section id="trade-content"><div class="trade-heading"><span id="trade-heading">이 항구의 교역품</span><span>단위: 두카트</span></div><p id="port-market-event" class="port-trade-access" hidden></p><div class="expansion-tabs"><button data-open20="1">교역품 도감</button><button data-open20="2">항구 공헌</button><button data-open20="5">내 상회</button></div><div id="market"></div><div class="cargo-heading"><svg><use href="#i-box"/></svg><h3>내 화물창</h3><span id="cargo-count">0 / 40</span></div><p id="cargo-trade-context" class="cargo-trade-context" role="status"></p><button id="cargo-port-btn" class="cargo-port-button" hidden></button><div id="cargo-list"></div></section>
       <section id="ship-content" class="hidden"></section>
       </div>
       <div class="panel-bottom"><button id="sail-btn" class="primary-button" disabled><svg><use href="#i-anchor"/></svg><span>리스본에 정박 중</span><b>→</b></button><p id="sail-hint">지도에서 다음 항구를 골라보세요.</p></div>
@@ -102,7 +102,7 @@
   <section id="chat-panel" class="chat-panel" aria-label="선장 채팅" hidden><div class="chat-heading"><div><strong>선장들의 항해 채팅</strong><small>최근 대화 50개만 남아요</small></div><button id="chat-close" aria-label="채팅창 닫기">×</button></div><div id="chat-messages" class="chat-messages" aria-label="최근 채팅 메시지"></div><button id="chat-connection">함께 항해 연결하기</button><form id="chat-form"><label for="chat-input" class="chat-input-label">메시지</label><div class="chat-compose"><textarea id="chat-input" maxlength="200" rows="2" placeholder="선장들에게 인사해 보세요" disabled></textarea><button id="chat-send" type="submit" disabled>보내기</button></div><div class="chat-meta"><span id="chat-status" role="status">함께 항해에 연결하면 대화할 수 있어요.</span><span id="chat-count">0/200</span></div></form></section>
   <div id="toast-container" aria-live="polite"></div>
   <dialog id="modal"><div class="modal-top"><span id="modal-eyebrow">SHIP'S JOURNAL</span><button id="close-modal" class="icon-btn" aria-label="창 닫기">×</button></div><h2 id="modal-title"></h2><div id="modal-content"></div></dialog>
-  <script type="module" src="app.js?v=2026.12.13-voyage"></script>
+  <script type="module" src="app.js?v=2026.12.18-legacy"></script>
 </body>
 </html>
 

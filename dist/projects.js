@@ -1,12 +1,13 @@
-import {equityEnabled,currentPortOwner,capitalTotal} from './port-equity.js?v=2026.12.13-voyage';
-import {initializePortEquity} from './equity-migration.js?v=2026.12.13-voyage';
-import {ACTIVE_PORT_BY_ID,DEPOT_SITES,FREIGHT_ORDERS} from './data.js?v=2026.12.13-voyage';
-import {fleetCount,ship} from './ship-rules.js?v=2026.12.13-voyage';
-import {mapDistance} from './world-wrap.js?v=2026.12.13-voyage';
-import {autoSupplyShortfall,supplyRoom,tradingPort} from './engine.js?v=2026.12.13-voyage';
-import {activeOfficer,addOfficerExperience} from './rumor-progress.js?v=2026.12.13-voyage';
-import {pendingCanal,canalPassDiscount} from './canal-reservations.js?v=2026.12.13-voyage';
-import {initializeBasicIncome,estimateBasicIncome,claimBasicIncome,advanceBasicIncome,pendingTradeTax,claimTradeTax} from './port-income.js?v=2026.12.13-voyage';
+import {favor as favor20,ledger as ledger20} from './legacy20.js?v=2026.12.18-legacy';
+import {equityEnabled,currentPortOwner,capitalTotal} from './port-equity.js?v=2026.12.18-legacy';
+import {initializePortEquity} from './equity-migration.js?v=2026.12.18-legacy';
+import {ACTIVE_PORT_BY_ID,DEPOT_SITES,FREIGHT_ORDERS} from './data.js?v=2026.12.18-legacy';
+import {fleetCount,ship} from './ship-rules.js?v=2026.12.18-legacy';
+import {mapDistance} from './world-wrap.js?v=2026.12.18-legacy';
+import {autoSupplyShortfall,supplyRoom,tradingPort} from './engine.js?v=2026.12.18-legacy';
+import {activeOfficer,addOfficerExperience} from './rumor-progress.js?v=2026.12.18-legacy';
+import {pendingCanal,canalPassDiscount} from './canal-reservations.js?v=2026.12.18-legacy';
+import {initializeBasicIncome,estimateBasicIncome,claimBasicIncome,advanceBasicIncome,pendingTradeTax,claimTradeTax} from './port-income.js?v=2026.12.18-legacy';
 
 const HOUR=3600000;
 const depots=DEPOT_SITES.map(site=>({id:site.id,kind:'depot',name:site.name,site,cost:300000,duration:6*HOUR}));
@@ -92,7 +93,7 @@ function freightAction(game,content,uid,project,action,requested,now){
     const reward=base+Math.floor(base*(activeOfficer(game)?.cooperativeBonus||0));
     (record.claimed??={})[uid]=true;
     if(record!==content&&Object.keys(record.deliveries).every(id=>record.claimed[id]))delete content.history[old];
-    game.money+=reward;
+    game.money+=reward;ledger20(game,now,'수송',reward);
     addOfficerExperience(game,45);
     (game.projectStats??={}).freight=(game.projectStats.freight||0)+1;
     return {message:'공동 수송 보수 '+reward.toLocaleString('ko-KR')+' D를 받았어요.',reward};
@@ -108,7 +109,7 @@ function freightAction(game,content,uid,project,action,requested,now){
   const left=cargo.qty-qty;
   if(left)game.cargo[project.good]={qty:left,cost:cargo.cost-Math.floor(cargo.cost*qty/cargo.qty)};
   else delete game.cargo[project.good];
-  (content.deliveries??={})[uid]=view.mine+qty;
+  (content.deliveries??={})[uid]=view.mine+qty;favor20(game,project.port,now,'support');
   if(view.pledged<view.mine+qty)(content.pledges??={})[uid]=view.mine+qty;
   return {message:qty+'상자를 공동 수송에 납품했어요.',qty};
 }

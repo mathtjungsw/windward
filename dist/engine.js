@@ -1,20 +1,21 @@
-import {vesselBill} from './careers34.js?v=2026.12.13-voyage';
-import {Heap} from './navigation-heap.js?v=2026.12.13-voyage';
-import {blessingBonus,blessingBoundary,blessingNow,blessingRate} from './blessings.js?v=2026.12.13-voyage';
-import {inlandBlocksSailing} from './inland.js?v=2026.12.13-voyage';
-import {HISTORICAL_BY_ID,historicalProgress,shipyardRecord,shipyardTrade} from './historical-ships.js?v=2026.12.13-voyage';
-import {COARSE_CONNECTIONS} from './chart-waterways.js?v=2026.12.13-voyage';
-import {regionalFactor} from './regional-economy.js?v=2026.12.13-voyage';
-import {recordTrade} from './rank-progress.js?v=2026.12.13-voyage';
-import { PORTS, PORT_BY_ID, GOODS, LEGACY_PORTS } from './data.js?v=2026.12.13-voyage';
-import {ship,shipTier,fleetCount,fleetShips,syncFleet,fleetCapacity,upgradeCost,additionalShipCost,supplySpace,supplyUnits,fleetMaxHP,shipCostBasis,fleetLimit,vesselSpec,vesselSeaSpeed,ACTIVE_SECONDS_PER_DAY,SHIPS,storedShips,highestOwnedTier} from './ship-rules.js?v=2026.12.13-voyage';
-import {parseState} from './save-game.js?v=2026.12.13-voyage';
-import {gunWeight} from './cannons.js?v=2026.12.13-voyage';
-import {activeOfficer,gearOnShip,recordContractArrival,supplyDiscount,couponAmount,consumeCoupon,addOfficerExperience,appendItemRecord} from './rumor-progress.js?v=2026.12.13-voyage';
-import {ITEM_BY_ID} from './rumor-catalog.js?v=2026.12.13-voyage';
-import {pendingCanal,refundCanalTolls} from './canal-reservations.js?v=2026.12.13-voyage';
-import {charterCargo} from './guild-contracts.js?v=2026.12.13-voyage';
-export {ship,supplySpace,ACTIVE_SECONDS_PER_DAY} from './ship-rules.js?v=2026.12.13-voyage';
+import {affinityDiscount} from './legacy20.js?v=2026.12.18-legacy';
+import {vesselBill} from './careers34.js?v=2026.12.18-legacy';
+import {Heap} from './navigation-heap.js?v=2026.12.18-legacy';
+import {blessingBonus,blessingBoundary,blessingNow,blessingRate} from './blessings.js?v=2026.12.18-legacy';
+import {inlandBlocksSailing} from './inland.js?v=2026.12.18-legacy';
+import {HISTORICAL_BY_ID,historicalProgress,shipyardRecord,shipyardTrade} from './historical-ships.js?v=2026.12.18-legacy';
+import {COARSE_CONNECTIONS} from './chart-waterways.js?v=2026.12.18-legacy';
+import {regionalFactor} from './regional-economy.js?v=2026.12.18-legacy';
+import {recordTrade} from './rank-progress.js?v=2026.12.18-legacy';
+import { PORTS, PORT_BY_ID, GOODS, LEGACY_PORTS } from './data.js?v=2026.12.18-legacy';
+import {ship,shipTier,fleetCount,fleetShips,syncFleet,fleetCapacity,upgradeCost,additionalShipCost,supplySpace,supplyUnits,fleetMaxHP,shipCostBasis,fleetLimit,vesselSpec,vesselSeaSpeed,ACTIVE_SECONDS_PER_DAY,SHIPS,storedShips,highestOwnedTier} from './ship-rules.js?v=2026.12.18-legacy';
+import {parseState} from './save-game.js?v=2026.12.18-legacy';
+import {gunWeight} from './cannons.js?v=2026.12.18-legacy';
+import {activeOfficer,gearOnShip,recordContractArrival,supplyDiscount,couponAmount,consumeCoupon,addOfficerExperience,appendItemRecord} from './rumor-progress.js?v=2026.12.18-legacy';
+import {ITEM_BY_ID} from './rumor-catalog.js?v=2026.12.18-legacy';
+import {pendingCanal,refundCanalTolls} from './canal-reservations.js?v=2026.12.18-legacy';
+import {charterCargo} from './guild-contracts.js?v=2026.12.18-legacy';
+export {ship,supplySpace,ACTIVE_SECONDS_PER_DAY} from './ship-rules.js?v=2026.12.18-legacy';
 
 export const SAVE_KEY='windward-save-v1';
 export const START_DATE=Date.UTC(1522,3,6);
@@ -57,7 +58,7 @@ const supplyNetCost=(s,amount)=>Math.max(0,Math.ceil(supplyValue(s,amount)-(s.su
 export function supplyCost(s,amount,at=blessingNow()){
  const price=supplyNetCost(s,amount);
  const net=price-couponAmount(s,'supply',price);
- return net-blessingBonus(net,'harvest',at);
+ return net-blessingBonus(net,'harvest',at)-Math.floor(net*affinityDiscount(s,at)/100);
 }
 function removeSupplyDiscount(s,amount){
  const total=s.blessedSupplyDiscount||0;if(!total||amount<=0)return 0;
@@ -69,7 +70,7 @@ export const supplyRoom=s=>2*(capacity(s)-usedSpace(s)+supplySpace(s))/supplyUni
 export function resupply(s,requested,at=blessingNow()){
  if(!tradingPort(s))return {ok:false,error:'항구에서 보급할 수 있어요.'};
  const amount=Math.max(0,Math.min(Number(requested)||0,ship(s).supply-s.food,supplyRoom(s)));
- const base=supplyNetCost(s,amount),coupon=couponAmount(s,'supply',base),discount=blessingBonus(base-coupon,'harvest',at),cost=base-coupon-discount;
+ const base=supplyNetCost(s,amount),coupon=couponAmount(s,'supply',base),discount=blessingBonus(base-coupon,'harvest',at)+Math.floor((base-coupon)*affinityDiscount(s,at)/100),cost=base-coupon-discount;
  if(amount<1e-8)return {ok:false,error:'보급 한도 또는 적재 공간을 확인하세요.'};if(cost>s.money)return {ok:false,error:'보급할 두카트가 부족해요.'};
  const credit=Math.min(supplyValue(s,amount),s.supplyCreditValue||0);s.supplyCreditValue=Math.max(0,(s.supplyCreditValue||0)-credit);
  if(!s.food)delete s.blessedSupplyDiscount;

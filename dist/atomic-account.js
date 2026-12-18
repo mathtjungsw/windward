@@ -1,8 +1,10 @@
-import {reconcileTitles} from './titles.js?v=2026.12.13-voyage';
-import {refreshDefense,publishDefense} from './defense-account.js?v=2026.12.13-voyage';
-import {ownershipRankChanges} from './port-rankings.js?v=2026.12.13-voyage';
-import {markNovice,ownsOrOwnedPort} from './novice.js?v=2026.12.13-voyage';
-import {blessingAt} from './blessings.js?v=2026.12.13-voyage';
+import {balance20} from './legacy20.js?v=2026.12.18-legacy';
+import {week as week20} from './legacy20.js?v=2026.12.18-legacy';
+import {reconcileTitles} from './titles.js?v=2026.12.18-legacy';
+import {refreshDefense,publishDefense} from './defense-account.js?v=2026.12.18-legacy';
+import {ownershipRankChanges} from './port-rankings.js?v=2026.12.18-legacy';
+import {markNovice,ownsOrOwnedPort} from './novice.js?v=2026.12.18-legacy';
+import {blessingAt} from './blessings.js?v=2026.12.18-legacy';
 async function bounded(task,ms=5000){let timer;try{return await Promise.race([task,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('network-timeout')),ms))]);}finally{clearTimeout(timer);}}
 // Economic writes share the same queue as autosave. Acknowledgement precedes UI state.
 export function installAtomicAccount(Type){
@@ -25,7 +27,9 @@ export function installAtomicAccount(Type){
     const ownership=kind==='ports'&&game.noviceGraduated===false?await bounded(s.get(s.ref(this.db,root+'/real/portRankings/'+this.uid))):null;
     markNovice(game,this.record.noviceGraduated,ownsOrOwnedPort(ownership?.val()));
    }
+   const cashBefore=game.money+(game.battleReserve?.money||0);
    const result=await mutate(game,content,now,before.revision||0);
+   if(game.legacy20){game.legacy20.balance??=cashBefore;balance20(game,now);}
    if(result?.ok===false)throw Error(result.error||'처리할 수 없어요.');
    if(result?.noWrite)return result;
    const summary=this.tracker34?.prepare(game,{kind,key,content,initial:before.content||{},result,uid:this.uid});
@@ -40,6 +44,10 @@ export function installAtomicAccount(Type){
    const record={...this.record,schemaVersion:this.defenseEnabled?Math.max(6,this.record.schemaVersion):5,...(this.defenseEnabled?{defenseSeq:game.defenseAck?.seq||0}:{}),...(protect?{noviceGraduated:graduated}:{}),revision,session:this.session,data:JSON.stringify(game),leaseUntil:now+90000,updatedAt:stamp,operationSequence:sequence,lastOperation:op};
    content._version=1;
    const shared={revision:before.revision+1,content,updatedAt:stamp,lastOperation:{id,uid:this.uid,sequence,saveRevision:revision}};
+   const race=game.legacy20?.race;
+   if(kind==='ports'&&result?.receipt?.type==='sell'&&race?.w===week20(now)){
+    for(const [region,score] of Object.entries(race.scores))if(score!==this.readGame()?.legacy20?.race?.scores?.[region])changes['real/race20/'+race.w+'/'+region+'/'+this.uid]={score,name:this.name||'선장'};
+   }
    const journal='windward-economic-pending:'+this.uid;try{this.storage.setItem(journal,JSON.stringify({id,sequence,revision,kind,key}));}catch{throw Error('처리 전 기기 기록을 보관할 수 없어요.');}
    let confirmed=record;
    const changes={...ownerChanges,...(result?.extras||{}),['privateSaves/'+this.uid]:record,[path]:shared};if(result?.registry)changes['harborRegistry/'+result.registry.id]=result.registry;

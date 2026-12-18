@@ -1,4 +1,4 @@
-import {FIELD_DISCOVERIES} from './field-discoveries.js?v=2026.12.13-voyage';
+import {FIELD_DISCOVERIES} from './field-discoveries.js?v=2026.12.18-legacy';
 
 // Hints follow the walkable game map. The sites are independent of historical findspots.
 const clues={

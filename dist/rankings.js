@@ -1,5 +1,5 @@
-import {rankFleet} from './social-core.js?v=2026.12.13-voyage';
-import {RANK_METRICS} from './rank-metrics.js?v=2026.12.13-voyage';
+import {rankFleet} from './social-core.js?v=2026.12.18-legacy';
+import {RANK_METRICS} from './rank-metrics.js?v=2026.12.18-legacy';
 export {RANK_METRICS};
 export class CaptainRankings{
  constructor(fleet,onChange){this.fleet=fleet;this.onChange=onChange;this.rows={};this.myRanks={};this.metric='profit';this.visible=true;}

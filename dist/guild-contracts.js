@@ -1,12 +1,14 @@
-import {titleEffect} from './title-effects.js?v=2026.12.13-voyage';
-import {blessingBonus} from './blessings.js?v=2026.12.13-voyage';
-import {shipyardReport} from './historical-ships.js?v=2026.12.13-voyage';
-import {DISCOVERIES,DISCOVERY_BY_ID} from './discoveries-catalog.js?v=2026.12.13-voyage';
-import {PIRATE_ZONES} from './pirate-catalog.js?v=2026.12.13-voyage';
-import {mapDistance} from './world-wrap.js?v=2026.12.13-voyage';
-import {PORT_BY_ID,GOODS} from './data.js?v=2026.12.13-voyage';
+import {init as init20,favor,ledger} from './legacy20.js?v=2026.12.18-legacy';
+import {eraAt as eraNow20} from './era-cycle.js?v=2026.12.18-legacy';
+import {titleEffect} from './title-effects.js?v=2026.12.18-legacy';
+import {blessingBonus} from './blessings.js?v=2026.12.18-legacy';
+import {shipyardReport} from './historical-ships.js?v=2026.12.18-legacy';
+import {DISCOVERIES,DISCOVERY_BY_ID} from './discoveries-catalog.js?v=2026.12.18-legacy';
+import {PIRATE_ZONES} from './pirate-catalog.js?v=2026.12.18-legacy';
+import {mapDistance} from './world-wrap.js?v=2026.12.18-legacy';
+import {PORT_BY_ID,GOODS} from './data.js?v=2026.12.18-legacy';
 
-import {activeOfficer,couponAmount,consumeCoupon,addOfficerExperience} from './rumor-progress.js?v=2026.12.13-voyage';
+import {activeOfficer,couponAmount,consumeCoupon,addOfficerExperience} from './rumor-progress.js?v=2026.12.18-legacy';
 
 const HOUR=3600000;
 export const GUILD_TYPES=[
@@ -187,6 +189,9 @@ export function charterAction(game,action,id,now,{findRoute,room,baseFame,findPo
   const blessing=['pirate'].includes(type.kind)?0:blessingBonus(net,'guild',now),reward=net+blessing;
   game.money+=reward;
   if(itemBonus>0)consumeCoupon(game,'guild');
+  favor(game,game.port,now,'guild');ledger(game,now,'의뢰',reward);
+  const completed20=init20(game).missions??={},era20=eraNow20(now)?.id||1;
+  completed20[era20]=Math.min(2,(completed20[era20]||0)+1);
   book.completed=Math.min(1e9,(book.completed||0)+1);
   const proofs=book.proofs??={},credit=key=>{proofs[key]=Math.min(1e9,(proofs[key]||0)+1);};
   credit(type.kind||'freight');if(type.kind==='pirate')shipyardReport(game,row.objective);

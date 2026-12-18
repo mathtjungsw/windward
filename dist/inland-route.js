@@ -1,4 +1,4 @@
-import {Heap} from './navigation-heap.js?v=2026.12.13-voyage';
+import {Heap} from './navigation-heap.js?v=2026.12.18-legacy';
 
 const CARDINAL=1000,DIAGONAL=1414;
 const steps=[

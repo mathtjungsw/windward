@@ -1,9 +1,9 @@
-import {PORTS,PORT_BY_ID} from './data.js?v=2026.12.13-voyage';
-import {distance,helmStep} from './engine.js?v=2026.12.13-voyage';
-import {wrapPosition,mapDistance} from './world-wrap.js?v=2026.12.13-voyage';
+import {PORTS,PORT_BY_ID} from './data.js?v=2026.12.18-legacy';
+import {distance,helmStep} from './engine.js?v=2026.12.18-legacy';
+import {wrapPosition,mapDistance} from './world-wrap.js?v=2026.12.18-legacy';
 
 export const SIGHT_NM=180,DISCOVERY_NM=80,INFO_PRICE=100,INFO_RANGE=600;
-import {activeOfficer} from './rumor-progress.js?v=2026.12.13-voyage';
+import {activeOfficer} from './rumor-progress.js?v=2026.12.18-legacy';
 export const informationCost=s=>Math.ceil(INFO_PRICE*(1-(activeOfficer(s)?.infoDiscount||0)));
 export const START_PORTS=['lisbon','porto','seville'];
 export const worldId=value=>value==='real'?'real':'peace';
@@ -12,7 +12,7 @@ export const knowsPort=(s,id)=>!!id&&(s.knownPorts.includes(id)||!!(PORT_BY_ID[i
 export function discoverPorts(s,from=s.position,to=s.position,point=p=>[p.lon,p.lat]){
   if(s.explorationLockedUntilSailing||['rescue','transition'].includes(s.voyage?.kind))return [];
   const found=[];
-  for(const p of PORTS)if(!knowsPort(s,p.id)&&segmentDistance(from,to,point(p)).distance<=DISCOVERY_NM){s.knownPorts.push(p.id);found.push(p);}
+  for(const p of PORTS)if(!knowsPort(s,p.id)&&segmentDistance(from,to,point(p)).distance<=DISCOVERY_NM+(s.legacy20?.facilities?.[p.id]?.light<=Date.now()?10:0)){s.knownPorts.push(p.id);found.push(p);}
   return found;
 }
 export function informationCandidate(s){

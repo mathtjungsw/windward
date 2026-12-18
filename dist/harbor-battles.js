@@ -1,7 +1,7 @@
-import {requireCombatAllowed} from './blessings.js?v=2026.12.13-voyage';
-import {ownership} from './commerce.js?v=2026.12.13-voyage';
-import {advanceBasicIncome} from './port-income.js?v=2026.12.13-voyage';
-import {noviceActive} from './novice.js?v=2026.12.13-voyage';
+import {requireCombatAllowed} from './blessings.js?v=2026.12.18-legacy';
+import {ownership} from './commerce.js?v=2026.12.18-legacy';
+import {advanceBasicIncome} from './port-income.js?v=2026.12.18-legacy';
+import {noviceActive} from './novice.js?v=2026.12.18-legacy';
 
 const HOUR=3600000, DAY=24*HOUR, WINDOW=2*HOUR;
 export const CONTESTED_PORTS=['jamestown','georgetown-ascension','sanjuan-robinson','portvila'];

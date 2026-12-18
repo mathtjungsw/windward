@@ -1,12 +1,12 @@
-import {litCellColor} from './chart-detail34.js?v=2026.12.13-voyage';
-import {progressGoal} from './plan34.js?v=2026.12.13-voyage';
-import {shortestInlandRoute} from './inland-route.js?v=2026.12.13-voyage';
-import {FieldTerrain,startField,returnField,walkField,fieldNear,fieldDistance} from './overland.js?v=2026.12.13-voyage';
-import {INLAND_CITIES,INLAND_TIERS,inlandVehicle,inlandWarehouse,inlandAvailable,knownTown,settleInlandVisit,fieldPace,fieldCargo,fieldLoad,fieldTransfer,boardFieldCargo,upgradeInlandVehicle} from './inland.js?v=2026.12.13-voyage';
-import {landTileSeen,landExplorationArea} from './land-exploration.js?v=2026.12.13-voyage';
-import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.13-voyage';
-import {inspectFieldDiscovery} from './discoveries.js?v=2026.12.13-voyage';
-import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.13-voyage';
+import {litCellColor} from './chart-detail34.js?v=2026.12.18-legacy';
+import {progressGoal} from './plan34.js?v=2026.12.18-legacy';
+import {shortestInlandRoute} from './inland-route.js?v=2026.12.18-legacy';
+import {FieldTerrain,startField,returnField,walkField,fieldNear,fieldDistance} from './overland.js?v=2026.12.18-legacy';
+import {INLAND_CITIES,INLAND_TIERS,inlandVehicle,inlandWarehouse,inlandAvailable,knownTown,settleInlandVisit,fieldPace,fieldCargo,fieldLoad,fieldTransfer,boardFieldCargo,upgradeInlandVehicle} from './inland.js?v=2026.12.18-legacy';
+import {landTileSeen,landExplorationArea} from './land-exploration.js?v=2026.12.18-legacy';
+import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.18-legacy';
+import {inspectFieldDiscovery} from './discoveries.js?v=2026.12.18-legacy';
+import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.18-legacy';
 
 let terrainPromise;
 function loadTerrain(){

@@ -1,18 +1,18 @@
-import {groupedRows} from './finished34.js?v=2026.12.13-voyage';
-import {officerPortrait} from './officer-portrait.js?v=2026.12.13-voyage';
-import {RUMOR_BY_ID} from './discoveries-catalog.js?v=2026.12.13-voyage';
-import {collectionArt} from './art.js?v=2026.12.13-voyage';
-import {PORT_BY_ID} from './data.js?v=2026.12.13-voyage';
-import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.13-voyage';
-import {OFFICERS, ITEMS} from './rumor-catalog.js?v=2026.12.13-voyage';
-import {OFFICER_HISTORY} from './officer-history.js?v=2026.12.13-voyage';
-import {equipmentComparison,comparisonMarkup} from './compare34.js?v=2026.12.13-voyage';
-import {officerSnapshot,officerCombatEffect} from './officer-combat.js?v=2026.12.13-voyage';
-import {rumorNote,rumorsAtTavern,readContractRumor,portEncounters,gearOnShip,equippedGear,isConsumable,itemLimit,activeCoupon,rumorRequirement,contractStatus,contractDescription,appendItemRecord,officerLevel} from './rumor-progress.js?v=2026.12.13-voyage';
+import {groupedRows} from './finished34.js?v=2026.12.18-legacy';
+import {officerPortrait} from './officer-portrait.js?v=2026.12.18-legacy';
+import {RUMOR_BY_ID} from './discoveries-catalog.js?v=2026.12.18-legacy';
+import {collectionArt} from './art.js?v=2026.12.18-legacy';
+import {PORT_BY_ID} from './data.js?v=2026.12.18-legacy';
+import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.18-legacy';
+import {OFFICERS, ITEMS} from './rumor-catalog.js?v=2026.12.18-legacy';
+import {OFFICER_HISTORY} from './officer-history.js?v=2026.12.18-legacy';
+import {equipmentComparison,comparisonMarkup} from './compare34.js?v=2026.12.18-legacy';
+import {officerSnapshot,officerCombatEffect} from './officer-combat.js?v=2026.12.18-legacy';
+import {rumorNote,rumorsAtTavern,readContractRumor,portEncounters,gearOnShip,equippedGear,isConsumable,itemLimit,activeCoupon,rumorRequirement,contractStatus,contractDescription,appendItemRecord,officerLevel} from './rumor-progress.js?v=2026.12.18-legacy';
 
-import {readRumor} from './discoveries.js?v=2026.12.13-voyage';
-import {fleetDisplayShips,vesselSpec} from './ship-rules.js?v=2026.12.13-voyage';
-import {eraAvailable} from './era-cycle.js?v=2026.12.13-voyage';
+import {readRumor} from './discoveries.js?v=2026.12.18-legacy';
+import {fleetDisplayShips,vesselSpec} from './ship-rules.js?v=2026.12.18-legacy';
+import {eraAvailable} from './era-cycle.js?v=2026.12.18-legacy';
 
 const labels={all:'전체',pending:'미완료',complete:'완료'};
 const inFilter=(filter,complete)=>filter==='all'||(filter==='complete')===!!complete;
@@ -49,7 +49,7 @@ export function createRumorUI(api){
       return `<article class="tavern-rumor">${button(`소문 ${i+1}${note?.complete?' · 완료':note?' · 다시 보기':''}`,`data-tavern-rumor="${entry.id}" aria-expanded="${open}"`)}
         ${open?`<p class="tavern-rumor-text">${escape(entry.text)}${note&&!eraAvailable(entry,api.now?.())?'<small> · 이전에 들은 소문 · 현재는 해당 시대 아님</small>':''}</p>`:''}</article>`;
     },!!root.querySelector('.rumor-panel .resolved-list[open]'));
-    section.innerHTML=`<h3>소문</h3><nav class="expansion-tabs rumor-note-tabs" aria-label="주점 소문 필터">${filterButtons('tavern',tavernFilter)}</nav>
+    section.innerHTML=`<div class="expansion-tabs"><button data-open20="3">발견 연구</button><button data-open20="19">세계 요리</button></div><h3>소문</h3><nav class="expansion-tabs rumor-note-tabs" aria-label="주점 소문 필터">${filterButtons('tavern',tavernFilter)}</nav>
       ${rows||(tavernFilter==='pending'&&entries.length?'<p>이 항구의 소문을 모두 마쳤어요.</p><button data-tavern-filter="complete">완료한 소문 보기</button>':`<p>${emptyMessage[tavernFilter]}</p>`)}`;
     const encounters=portEncounters(game);
     if(encounters.length){

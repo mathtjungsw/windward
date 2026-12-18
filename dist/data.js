@@ -1,10 +1,10 @@
-import {ACTIVE_PORT_IDS,NEW_PORTS,NEW_PORT_ECONOMY,ECONOMY_OVERRIDES,regionForPort} from './world-catalog.js?v=2026.12.13-voyage';
-import {EXTRA_PORTS, UPDATED_PORTS} from './harbors.js?v=2026.12.13-voyage';
-import {GOODS, PORT_ECONOMY, NEW_PORT_IDS} from './port-economy.js?v=2026.12.13-voyage';
-import {PREMIUM_GOODS} from './market-catalog.js?v=2026.12.13-voyage';
-import {DEVELOPMENT_SITES} from './coastal-sites.js?v=2026.12.13-voyage';
-import {ERA_GOODS,regionalEraGoods} from './era-goods.js?v=2026.12.13-voyage';
-import {eraAt} from './era-cycle.js?v=2026.12.13-voyage';
+import {ACTIVE_PORT_IDS,NEW_PORTS,NEW_PORT_ECONOMY,ECONOMY_OVERRIDES,regionForPort} from './world-catalog.js?v=2026.12.18-legacy';
+import {EXTRA_PORTS, UPDATED_PORTS} from './harbors.js?v=2026.12.18-legacy';
+import {GOODS, PORT_ECONOMY, NEW_PORT_IDS} from './port-economy.js?v=2026.12.18-legacy';
+import {PREMIUM_GOODS} from './market-catalog.js?v=2026.12.18-legacy';
+import {DEVELOPMENT_SITES} from './coastal-sites.js?v=2026.12.18-legacy';
+import {ERA_GOODS,regionalEraGoods} from './era-goods.js?v=2026.12.18-legacy';
+import {eraAt} from './era-cycle.js?v=2026.12.18-legacy';
 Object.assign(GOODS,PREMIUM_GOODS,ERA_GOODS);
 
 export {GOODS};
