@@ -1,25 +1,26 @@
-import {vesselBill} from './careers34.js?v=2026.12.18-legacy';
-import {officerPortrait} from './officer-portrait.js?v=2026.12.18-legacy';
-import {COASTS} from './coast-sketches.js?v=2026.12.18-legacy';
-import {ALBUM_MILESTONES,HERITAGE_IDS,canReportAlbum,reportHeritage} from './album-rewards.js?v=2026.12.18-legacy';
-import {TITLE_BY_ID,activeTitle} from './title-effects.js?v=2026.12.18-legacy';
-import {discoveryStudy,discoveryCoordinates} from './discovery-study.js?v=2026.12.18-legacy';
-import {HISTORICAL_SHIPS,turtleShipyard} from './historical-ships.js?v=2026.12.18-legacy';
-import {historicalArt} from './historical-ship-art.js?v=2026.12.18-legacy';
-import {vesselGunLimits} from './cannons.js?v=2026.12.18-legacy';
-import {OFFICERS} from './rumor-catalog.js?v=2026.12.18-legacy';
-import {gearOnShip,equippedGear} from './rumor-progress.js?v=2026.12.18-legacy';
-import {RANK_DEFINITIONS,formatRankScore} from './rank-metrics.js?v=2026.12.18-legacy';
-import {PORTS,PORT_BY_ID} from './data.js?v=2026.12.18-legacy';
-import {SHIPS,ship,shipTier,fleetCount,fleetShips,fleetDisplayShips,fleetMaxHP,vesselSeaSpeed,syncFleet,fleetLimit,upgradeCost,additionalShipCost,vesselSpec,storedShips} from './ship-rules.js?v=2026.12.18-legacy';
-import {mapDistance} from './world-wrap.js?v=2026.12.18-legacy';
-import {capacity,usedSpace,upgradeShip,addShip,quoteShipSale,sellShip,shipResaleValue,historicalQuote,buildHistoricalShip,quoteShipStorage,storeShip,quoteShipRecall,recallShip} from './engine.js?v=2026.12.18-legacy';
-import {DISCOVERIES,DISCOVERY_BY_ID,DISCOVERY_KINDS as KINDS} from './discoveries-catalog.js?v=2026.12.18-legacy';
-import {ARCHIVE_CREDITS} from './discovery-credits.js?v=2026.12.18-legacy';
-import {nearbyDiscoveries,discoveryEntry,discoveryStats,explorationAllowed} from './discoveries.js?v=2026.12.18-legacy';
-import {shipArt,shipArtPath,collectionArt} from './art.js?v=2026.12.18-legacy';
-import {lastSeenText} from './captain-time.js?v=2026.12.18-legacy';
-import {nextShipEndsProtection} from './novice.js?v=2026.12.18-legacy';
+import {sprite} from './heritage.js?v=2026.12.18-atlas';
+import {vesselBill} from './careers34.js?v=2026.12.18-atlas';
+import {officerPortrait} from './officer-portrait.js?v=2026.12.18-atlas';
+import {COASTS} from './coast-sketches.js?v=2026.12.18-atlas';
+import {ALBUM_MILESTONES,HERITAGE_IDS,canReportAlbum,reportHeritage} from './album-rewards.js?v=2026.12.18-atlas';
+import {TITLE_BY_ID,activeTitle} from './title-effects.js?v=2026.12.18-atlas';
+import {discoveryStudy,discoveryCoordinates} from './discovery-study.js?v=2026.12.18-atlas';
+import {HISTORICAL_SHIPS,turtleShipyard} from './historical-ships.js?v=2026.12.18-atlas';
+import {historicalArt} from './historical-ship-art.js?v=2026.12.18-atlas';
+import {vesselGunLimits} from './cannons.js?v=2026.12.18-atlas';
+import {OFFICERS} from './rumor-catalog.js?v=2026.12.18-atlas';
+import {gearOnShip,equippedGear} from './rumor-progress.js?v=2026.12.18-atlas';
+import {RANK_DEFINITIONS,formatRankScore} from './rank-metrics.js?v=2026.12.18-atlas';
+import {PORTS,PORT_BY_ID} from './data.js?v=2026.12.18-atlas';
+import {SHIPS,ship,shipTier,fleetCount,fleetShips,fleetDisplayShips,fleetMaxHP,vesselSeaSpeed,syncFleet,fleetLimit,upgradeCost,additionalShipCost,vesselSpec,storedShips} from './ship-rules.js?v=2026.12.18-atlas';
+import {mapDistance} from './world-wrap.js?v=2026.12.18-atlas';
+import {capacity,usedSpace,upgradeShip,addShip,quoteShipSale,sellShip,shipResaleValue,historicalQuote,buildHistoricalShip,quoteShipStorage,storeShip,quoteShipRecall,recallShip} from './engine.js?v=2026.12.18-atlas';
+import {DISCOVERIES,DISCOVERY_BY_ID,DISCOVERY_KINDS as KINDS} from './discoveries-catalog.js?v=2026.12.18-atlas';
+import {ARCHIVE_CREDITS} from './discovery-credits.js?v=2026.12.18-atlas';
+import {nearbyDiscoveries,discoveryEntry,discoveryStats,explorationAllowed} from './discoveries.js?v=2026.12.18-atlas';
+import {shipArt,shipArtPath,collectionArt} from './art.js?v=2026.12.18-atlas';
+import {lastSeenText} from './captain-time.js?v=2026.12.18-atlas';
+import {nextShipEndsProtection} from './novice.js?v=2026.12.18-atlas';
 const $=s=>document.querySelector(s),fmt=n=>Number(n||0).toLocaleString('ko-KR');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function createExpansion(api){
@@ -100,7 +101,7 @@ export function createExpansion(api){
  }
  function showFleet(){
   const s=get(),rows=fleetDisplayShips(s),spec=ship(s),slow=rows.find(p=>vesselSeaSpeed(s,p)===spec.speed),trade=equippedGear(s,'trade'),explore=equippedGear(s,'explore');
-  api.onModal('내 배와 동행 선단','최대 5척 · 가장 느린 배의 속도로 함께 항해',`<p class="help-tip">선단 속도 ${fmt(spec.speed)}해리/일 · 속도 제한: ${esc(vesselSpec(slow).name)} · 보급 한도 ${spec.supply}일 · 적재 ${usedSpace(s)}/${capacity(s)}칸</p><p class="fleet-trade-gear">교역 ${trade.length}/3 · ${esc(trade.map(item=>item.name).join(' · ')||'없음')}</p><div class="ship-growth-grid">${rows.map((p,i)=>{const gear=gearOnShip(s,p.id);return `<article class="growth-step"><img ${p.kind?'class="historical-photo"':''} src="${p.kind?historicalArt(p.kind):shipArtPath(p.tier)}" alt="${esc(vesselSpec(p).name)}" loading="lazy"><h3>${i?'동행선 '+i:'⚑ 기함'} · ${esc(vesselSpec(p).name)}</h3><p>${p.tier+1}단계 · ${fmt(vesselSeaSpeed(s,p))}해리/일</p><p class="vessel-gear">장착 장비 · ${gear?esc(gear.name+' · '+gear.effect):'없음'}</p><button data-upgrade-vessel="${p.id}" ${!s.port||p.tier===19?'disabled':''}>이 배 개량 · ${fmt(vesselBill(s,SHIPS[p.tier].upgrade))} D</button><button data-flagship="${p.id}" ${!s.port?'disabled':''}>기함 지정</button><button data-sell-vessel="${p.id}" ${!s.port||rows.length<2?'disabled':''}>매각 · ${fmt(shipResaleValue(p))} D</button></article>`;}).join('')}</div><div class="dialog-actions"><button id="fleet-shipyard">역사 선박 조선소</button><button id="fleet-store">배 맡기기</button><button id="fleet-stored">항구에 맡긴 배 · ${storedShips(s).length}척</button><button id="fleet-items">아이템 가방</button><button id="fleet-titles">칭호</button><button id="detail-add" ${!s.port||additionalShipCost(s)===null?'disabled':''}>배 추가 · ${fmt(additionalShipCost(s))} D</button><button id="fleet-growth">전체 20단계 보기</button><button id="fleet-all-upgrade" ${!s.port||!rows.every(p=>p.tier===rows[0].tier)||rows[0].tier===19?'disabled':''}>같은 단계 선단 일괄 개량 · ${fmt(upgradeCost(s))} D</button></div><p>기함을 조종하면 나머지는 지나온 길을 따라 한 줄로 이동해요. 배를 맡기면 새 배를 편입할 자리가 생겨요. 항해 선단에는 최소 한 척을 남겨야 해요.</p>`,'wide');
+  api.onModal('내 배와 동행 선단','최대 5척 · 가장 느린 배의 속도로 함께 항해',`${s.legacy20?.skin?sprite("ships",s.legacy20.skin-1,3,2,145):""}<button data-open20="9">기념선 외형</button><p class="help-tip">선단 속도 ${fmt(spec.speed)}해리/일 · 속도 제한: ${esc(vesselSpec(slow).name)} · 보급 한도 ${spec.supply}일 · 적재 ${usedSpace(s)}/${capacity(s)}칸</p><p class="fleet-trade-gear">교역 ${trade.length}/3 · ${esc(trade.map(item=>item.name).join(' · ')||'없음')}</p><div class="ship-growth-grid">${rows.map((p,i)=>{const gear=gearOnShip(s,p.id);return `<article class="growth-step"><img ${p.kind?'class="historical-photo"':''} src="${p.kind?historicalArt(p.kind):shipArtPath(p.tier)}" alt="${esc(vesselSpec(p).name)}" loading="lazy"><h3>${i?'동행선 '+i:'⚑ 기함'} · ${esc(vesselSpec(p).name)}</h3><p>${p.tier+1}단계 · ${fmt(vesselSeaSpeed(s,p))}해리/일</p><p class="vessel-gear">장착 장비 · ${gear?esc(gear.name+' · '+gear.effect):'없음'}</p><button data-upgrade-vessel="${p.id}" ${!s.port||p.tier===19?'disabled':''}>이 배 개량 · ${fmt(vesselBill(s,SHIPS[p.tier].upgrade))} D</button><button data-flagship="${p.id}" ${!s.port?'disabled':''}>기함 지정</button><button data-sell-vessel="${p.id}" ${!s.port||rows.length<2?'disabled':''}>매각 · ${fmt(shipResaleValue(p))} D</button></article>`;}).join('')}</div><div class="dialog-actions"><button id="fleet-shipyard">역사 선박 조선소</button><button id="fleet-store">배 맡기기</button><button id="fleet-stored">항구에 맡긴 배 · ${storedShips(s).length}척</button><button id="fleet-items">아이템 가방</button><button id="fleet-titles">칭호</button><button id="detail-add" ${!s.port||additionalShipCost(s)===null?'disabled':''}>배 추가 · ${fmt(additionalShipCost(s))} D</button><button id="fleet-growth">전체 20단계 보기</button><button id="fleet-all-upgrade" ${!s.port||!rows.every(p=>p.tier===rows[0].tier)||rows[0].tier===19?'disabled':''}>같은 단계 선단 일괄 개량 · ${fmt(upgradeCost(s))} D</button></div><p>기함을 조종하면 나머지는 지나온 길을 따라 한 줄로 이동해요. 배를 맡기면 새 배를 편입할 자리가 생겨요. 항해 선단에는 최소 한 척을 남겨야 해요.</p>`,'wide');
   $('#fleet-titles').onclick=()=>api.onTitles?.();
   $('#fleet-shipyard').onclick=showShipyard;
   $('#fleet-stored').onclick=showStoredShips;

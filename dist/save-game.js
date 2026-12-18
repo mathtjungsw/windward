@@ -1,23 +1,24 @@
-import {qualify34} from './careers34.js?v=2026.12.18-legacy';
-import {INLAND_RUMOR_BY_ID} from './inland-rumors.js?v=2026.12.18-legacy';
-import {normalizeTitles} from './title-effects.js?v=2026.12.18-legacy';
-import {historicalKind,normalizeShipyard} from './historical-ships.js?v=2026.12.18-legacy';
-import {PIRATE_IDS} from './pirate-catalog.js?v=2026.12.18-legacy';
-import {PORT_BY_ID,ALL_PORTS,ACTIVE_PORT_BY_ID,GOODS} from './data.js?v=2026.12.18-legacy';
-import {LEGACY_TIER,SHIPS,syncFleet,fleetShips} from './ship-rules.js?v=2026.12.18-legacy';
-import {DISCOVERY_BY_ID,RUMOR_BY_ID,RETIRED_DISCOVERY_FAME} from './discoveries-catalog.js?v=2026.12.18-legacy';
+import {migration25} from './heritage.js?v=2026.12.18-atlas';
+import {qualify34} from './careers34.js?v=2026.12.18-atlas';
+import {INLAND_RUMOR_BY_ID} from './inland-rumors.js?v=2026.12.18-atlas';
+import {normalizeTitles} from './title-effects.js?v=2026.12.18-atlas';
+import {historicalKind,normalizeShipyard} from './historical-ships.js?v=2026.12.18-atlas';
+import {PIRATE_IDS} from './pirate-catalog.js?v=2026.12.18-atlas';
+import {PORT_BY_ID,ALL_PORTS,ACTIVE_PORT_BY_ID,GOODS} from './data.js?v=2026.12.18-atlas';
+import {LEGACY_TIER,SHIPS,syncFleet,fleetShips} from './ship-rules.js?v=2026.12.18-atlas';
+import {DISCOVERY_BY_ID,RUMOR_BY_ID,RETIRED_DISCOVERY_FAME} from './discoveries-catalog.js?v=2026.12.18-atlas';
 
-import {normalizeRumorProgress} from './rumor-progress.js?v=2026.12.18-legacy';
+import {normalizeRumorProgress} from './rumor-progress.js?v=2026.12.18-atlas';
 
-import {normalizeSea} from './sea-activities.js?v=2026.12.18-legacy';
-import {normalizeGuild} from './guild-contracts.js?v=2026.12.18-legacy';
-import {normalizeShore} from './shore-expeditions.js?v=2026.12.18-legacy';
-import {normalizeDepotDock} from './projects.js?v=2026.12.18-legacy';
-import {normalizeCollector} from './tax-collector.js?v=2026.12.18-legacy';
-import {normalizeTavernRound} from './tavern-games.js?v=2026.12.18-legacy';
-import {normalizeCoastOrders} from './coast-orders.js?v=2026.12.18-legacy';
-import {normalizeStories} from './story-core.js?v=2026.12.18-legacy';
-import {validInlandSave} from './inland.js?v=2026.12.18-legacy';
+import {normalizeSea} from './sea-activities.js?v=2026.12.18-atlas';
+import {normalizeGuild} from './guild-contracts.js?v=2026.12.18-atlas';
+import {normalizeShore} from './shore-expeditions.js?v=2026.12.18-atlas';
+import {normalizeDepotDock} from './projects.js?v=2026.12.18-atlas';
+import {normalizeCollector} from './tax-collector.js?v=2026.12.18-atlas';
+import {normalizeTavernRound} from './tavern-games.js?v=2026.12.18-atlas';
+import {normalizeCoastOrders} from './coast-orders.js?v=2026.12.18-atlas';
+import {normalizeStories} from './story-core.js?v=2026.12.18-atlas';
+import {validInlandSave} from './inland.js?v=2026.12.18-atlas';
 
 const finite=n=>typeof n==='number'&&Number.isFinite(n);
 const point=p=>Array.isArray(p)&&p.length===2&&p.every(finite)&&Math.abs(p[0])<=180&&p[1]>=-90&&p[1]<=90;
@@ -119,7 +120,7 @@ export function parseState(raw,defaults){
   for(const key of ['goods','lots','ports','invest','study','crew','branches','coins','dishes','eras','log','days','months','wins','managers','books','facilities']){
    x[key]??={};if(typeof x[key]!=='object'||Array.isArray(x[key]))bad();
   }
-  if(!Array.isArray(x.garden)||x.garden.length>18)bad();
+  migration25(game);if(!Array.isArray(x.garden)||x.garden.length>18)bad();
   for(const list of Object.values(x.lots))if(!Array.isArray(list)||list.some(a=>!Array.isArray(a)||!Number.isSafeInteger(a[1])||a[1]<=0))bad();
  }
  return game;

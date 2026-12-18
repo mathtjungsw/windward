@@ -1,4 +1,4 @@
-import {canDepart,voyageEstimate,ship,supplyCost} from './engine.js?v=2026.12.18-legacy';
+import {canDepart,voyageEstimate,ship,supplyCost} from './engine.js?v=2026.12.18-atlas';
 
 const number=n=>Math.round(n).toLocaleString('ko-KR');
 export function summarizeSearchRoute(game,port,route,canalNames={},preliminary=false,at){

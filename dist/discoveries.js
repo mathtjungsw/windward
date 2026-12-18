@@ -1,13 +1,13 @@
-import {career} from './careers34.js?v=2026.12.18-legacy';
-import {fieldNear} from './overland.js?v=2026.12.18-legacy';
-import {titleEffect} from './title-effects.js?v=2026.12.18-legacy';
-import {DISCOVERIES,DISCOVERY_BY_ID,RUMOR_BY_ID,DISCOVERY_CATALOG_VERSION,RETIRED_DISCOVERY_FAME} from './discoveries-catalog.js?v=2026.12.18-legacy';
-import {mapDistance} from './world-wrap.js?v=2026.12.18-legacy';
-import {segmentDistance} from './voyage-core.js?v=2026.12.18-legacy';
-import {recordGuildObjective} from './guild-contracts.js?v=2026.12.18-legacy';
-import {activeOfficer,explorationGear} from './rumor-progress.js?v=2026.12.18-legacy';
-import {blessingBonus,blessingRate} from './blessings.js?v=2026.12.18-legacy';
-import {eraAvailable} from './era-cycle.js?v=2026.12.18-legacy';
+import {career} from './careers34.js?v=2026.12.18-atlas';
+import {fieldNear} from './overland.js?v=2026.12.18-atlas';
+import {titleEffect} from './title-effects.js?v=2026.12.18-atlas';
+import {DISCOVERIES,DISCOVERY_BY_ID,RUMOR_BY_ID,DISCOVERY_CATALOG_VERSION,RETIRED_DISCOVERY_FAME} from './discoveries-catalog.js?v=2026.12.18-atlas';
+import {mapDistance} from './world-wrap.js?v=2026.12.18-atlas';
+import {segmentDistance} from './voyage-core.js?v=2026.12.18-atlas';
+import {recordGuildObjective} from './guild-contracts.js?v=2026.12.18-atlas';
+import {activeOfficer,explorationGear} from './rumor-progress.js?v=2026.12.18-atlas';
+import {blessingBonus,blessingRate} from './blessings.js?v=2026.12.18-atlas';
+import {eraAvailable} from './era-cycle.js?v=2026.12.18-atlas';
 const shipTrace=s=>(career(s,'explorer')?10:0)+(s.fleetShips?.some(p=>p.id===s.flagshipId&&p.kind==='endeavour')?10:0)+(explorationGear(s)?.spotBonus||0)+titleEffect(s,'spotBonus');
 export const explorationAllowed=s=>!s.inland?.field&&!s.shoreTrip&&!s.explorationLockedUntilSailing&&!['rescue','transition'].includes(s.voyage?.kind);
 export const discoveryStats=s=>{

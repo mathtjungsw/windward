@@ -1,19 +1,21 @@
-import {capital,exchange,hasManager} from './legacy20.js?v=2026.12.18-legacy';
-import {plannedTrade} from './plan34.js?v=2026.12.18-legacy';
-import {career} from './careers34.js?v=2026.12.18-legacy';
-import {currentPortOwner,equityEnabled,withdrawableCapital,preserveSupplyRemainders,equityRegistry} from './port-equity.js?v=2026.12.18-legacy';
-import {titleEffect} from './title-effects.js?v=2026.12.18-legacy';
-import {shipyardTrade} from './historical-ships.js?v=2026.12.18-legacy';
-import {recordTrade} from './rank-progress.js?v=2026.12.18-legacy';
-import {PORT_BY_ID,PORT_GROWTH_GOODS,GOODS,harborMarket} from './data.js?v=2026.12.18-legacy';
-import {usedSpace,capacity,tradingPort} from './engine.js?v=2026.12.18-legacy';
-import {tradeQuote,specialtyStage,specialtyStock} from './market-rules.js?v=2026.12.18-legacy';
-import {advanceBasicIncome,claimBasicIncome,claimTradeTax,creditTradeDividends,dividendsEnabled} from './port-income.js?v=2026.12.18-legacy';
-import {activeOfficer,saleBonus,tradeVoucher} from './rumor-progress.js?v=2026.12.18-legacy';
-import {recordStoryTrade} from './story-core.js?v=2026.12.18-legacy';
-import {harborOfficerRole} from './harbor-officers.js?v=2026.12.18-legacy';
-import {noviceActive} from './novice.js?v=2026.12.18-legacy';
-import {blessingBonus} from './blessings.js?v=2026.12.18-legacy';
+import {pair} from './heritage.js?v=2026.12.18-atlas';
+import {init as init25} from './legacy20.js?v=2026.12.18-atlas';
+import {capital,exchange,hasManager} from './legacy20.js?v=2026.12.18-atlas';
+import {plannedTrade} from './plan34.js?v=2026.12.18-atlas';
+import {career} from './careers34.js?v=2026.12.18-atlas';
+import {currentPortOwner,equityEnabled,withdrawableCapital,preserveSupplyRemainders,equityRegistry} from './port-equity.js?v=2026.12.18-atlas';
+import {titleEffect} from './title-effects.js?v=2026.12.18-atlas';
+import {shipyardTrade} from './historical-ships.js?v=2026.12.18-atlas';
+import {recordTrade} from './rank-progress.js?v=2026.12.18-atlas';
+import {PORT_BY_ID,PORT_GROWTH_GOODS,GOODS,harborMarket} from './data.js?v=2026.12.18-atlas';
+import {usedSpace,capacity,tradingPort} from './engine.js?v=2026.12.18-atlas';
+import {tradeQuote,specialtyStage,specialtyStock} from './market-rules.js?v=2026.12.18-atlas';
+import {advanceBasicIncome,claimBasicIncome,claimTradeTax,creditTradeDividends,dividendsEnabled} from './port-income.js?v=2026.12.18-atlas';
+import {activeOfficer,saleBonus,tradeVoucher} from './rumor-progress.js?v=2026.12.18-atlas';
+import {recordStoryTrade} from './story-core.js?v=2026.12.18-atlas';
+import {harborOfficerRole} from './harbor-officers.js?v=2026.12.18-atlas';
+import {noviceActive} from './novice.js?v=2026.12.18-atlas';
+import {blessingBonus} from './blessings.js?v=2026.12.18-atlas';
 export function purchaseDiscount(game,goodId){
  if(!game||!GOODS[goodId]||GOODS[goodId].premium)return 0;
  return Math.min(.03,titleEffect(game,'buyDiscount')+(career(game,'merchant')?.01:0));
@@ -21,7 +23,7 @@ export function purchaseDiscount(game,goodId){
 export function captainTradeQuote(game,portId,goodId,qty,mode,item,now,rate,effectAt=now){
  const quote=tradeQuote(portId,goodId,qty,mode,item,now,rate);
  const bonus=mode==='sell'&&game?Math.floor(quote.total*saleBonus(game,portId,goodId)+1e-9):0;
- const albumDiscount=mode==='buy'?Math.floor(quote.gross*(purchaseDiscount(game,goodId)+(game?.rumorProgress?.active&&game?.legacy20?.pairs?.[portId]==='교역'?.005:0))):0;
+ const albumDiscount=mode==='buy'?Math.floor(quote.gross*(purchaseDiscount(game,goodId)+(game?pair(game,portId).buy||0:0))):0;
  const voucher=tradeVoucher(game,mode,portId,goodId,qty,quote.total-albumDiscount);
  const net=quote.total-albumDiscount+bonus+(mode==='sell'?voucher:-voucher);
  const blessing=mode==='sell'?blessingBonus(net,'trade',effectAt):0;
@@ -127,7 +129,7 @@ export function deliverForGrowth(game,content,uid,portId,now,expectedDay,policy=
  return {message:'성장 납품 완료 · '+order.reward+' D 수령'};
 }
 export function invest(game,content,uid,portId,amount,now=Date.now()){if(game.port!==portId||game.voyage||game.shoreTrip||game.battleId||game.npcBattle||game.raidId||NEUTRAL_PORTS.includes(portId)||((PORT_BY_ID[portId]?.developable||PORT_BY_ID[portId]?.depot)&&!equityEnabled(content)))throw Error('이 항구에는 지분 투자할 수 없어요.');if(!Number.isSafeInteger(amount)||amount<=0||amount%10000)throw Error('투자는 10,000 D 단위로 입력하세요.');const old=ownership(content),before=portGrowth(content,portId).stage;if(!old.total&&amount<investmentBase(portId))throw Error('최초 투자는 '+investmentBase(portId).toLocaleString('ko-KR')+' D 이상이에요.');if(amount>game.money)throw Error('투자할 두카트가 부족해요.');
- advanceBasicIncome(content,portId,old.ownerUid,now);preserveSupplyRemainders(content);if(old.total+amount>1e12)throw Error('항구 총투자 한도를 확인하세요.');game.money-=amount;content.investors??={};content.investors[uid]=(content.investors[uid]||0)+amount;if(content.investors[uid]>1e12)throw Error('투자 한도를 확인하세요.');if(equityEnabled(content)){content.withdrawableCapital??={};content.withdrawableCapital[uid]=(content.withdrawableCapital[uid]||0)+amount;content.equityTotal=old.total+amount;content.equityAction={kind:"invest",uid,amount};content.equityRevision=(content.equityRevision||1)+1;content.equityExpansionVotes={};if(!content.withdrawableCapital[uid])delete content.withdrawableCapital[uid];if(content.promotion)content.promotion.support=0;}const next=ownership(content);content.ownerUid=next.ownerUid;if(old.ownerUid!==next.ownerUid){delete content.officerIncome;delete content.harborOfficer;delete content.harborMessage;if(next.ownerUid)content.ownerSince=now;else delete content.ownerSince;}advanceBasicIncome(content,portId,next.ownerUid,now);if(old.ownerUid!==next.ownerUid){content.defaultRate=0;content.rates={};content.blacklist=[];}syncSpecialtyStock(content,portId,before,now);capital(game,portId,now,0,amount);game.investedPorts=[...new Set([...(game.investedPorts||[]),portId])];return {ok:true,...next,share:content.investors[uid]/next.total*100,...(equityEnabled(content)?{registry:equityRegistry(portId,content)}:{})};}
+ advanceBasicIncome(content,portId,old.ownerUid,now);preserveSupplyRemainders(content);if(old.total+amount>1e12)throw Error('항구 총투자 한도를 확인하세요.');(init25(game).opening??={})[portId]??=content.investors?.[uid]||0;game.money-=amount;content.investors??={};content.investors[uid]=(content.investors[uid]||0)+amount;if(content.investors[uid]>1e12)throw Error('투자 한도를 확인하세요.');if(equityEnabled(content)){content.withdrawableCapital??={};content.withdrawableCapital[uid]=(content.withdrawableCapital[uid]||0)+amount;content.equityTotal=old.total+amount;content.equityAction={kind:"invest",uid,amount};content.equityRevision=(content.equityRevision||1)+1;content.equityExpansionVotes={};if(!content.withdrawableCapital[uid])delete content.withdrawableCapital[uid];if(content.promotion)content.promotion.support=0;}const next=ownership(content);content.ownerUid=next.ownerUid;if(old.ownerUid!==next.ownerUid){delete content.officerIncome;delete content.harborOfficer;delete content.harborMessage;if(next.ownerUid)content.ownerSince=now;else delete content.ownerSince;}advanceBasicIncome(content,portId,next.ownerUid,now);if(old.ownerUid!==next.ownerUid){content.defaultRate=0;content.rates={};content.blacklist=[];}syncSpecialtyStock(content,portId,before,now);capital(game,portId,now,0,amount);game.investedPorts=[...new Set([...(game.investedPorts||[]),portId])];return {ok:true,...next,share:content.investors[uid]/next.total*100,...(equityEnabled(content)?{registry:equityRegistry(portId,content)}:{})};}
 export function investmentWithdrawal(content,uid,amount){
  const principal=content.investors?.[uid]||0,available=withdrawableCapital(content,uid);
  if(!Number.isSafeInteger(amount)||amount<1||amount>available||(amount!==available&&amount%10000))throw Error('인출 가능한 현금 원금 안에서 10,000 D 단위 또는 전액을 선택하세요.');
@@ -151,7 +153,7 @@ export function withdrawInvestment(game,content,uid,portId,amount,now,revision,q
  }
  advanceBasicIncome(content,portId,result.ownerUid,now);
  syncSpecialtyStock(content,portId,before,now);
- game.money+=result.received;capital(game,portId,now,1,result.received);
+ (init25(game).opening??={})[portId]??=(result.investors[uid]||0)+amount;game.money+=result.received;capital(game,portId,now,1,result.received);
  if(!result.investors[uid]&&dividendsEnabled(portId,now,content)){
   game.taxDividendPorts=[...new Set([...(game.taxDividendPorts||[]),portId])];
   if(game.taxCollector?.clearedPorts)game.taxCollector.clearedPorts=game.taxCollector.clearedPorts.filter(id=>id!==portId);

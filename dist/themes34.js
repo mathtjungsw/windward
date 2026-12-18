@@ -1,8 +1,8 @@
-import {DISCOVERIES,DISCOVERY_BY_ID} from './discoveries-catalog.js?v=2026.12.18-legacy';
-import {OFFICERS,ITEMS} from './rumor-catalog.js?v=2026.12.18-legacy';
-import {HISTORICAL_BY_ID} from './historical-ships.js?v=2026.12.18-legacy';
-import {fleetShips,storedShips} from './ship-rules.js?v=2026.12.18-legacy';
-import {activeTitle} from './title-effects.js?v=2026.12.18-legacy';
+import {DISCOVERIES,DISCOVERY_BY_ID} from './discoveries-catalog.js?v=2026.12.18-atlas';
+import {OFFICERS,ITEMS} from './rumor-catalog.js?v=2026.12.18-atlas';
+import {HISTORICAL_BY_ID} from './historical-ships.js?v=2026.12.18-atlas';
+import {fleetShips,storedShips} from './ship-rules.js?v=2026.12.18-atlas';
+import {activeTitle} from './title-effects.js?v=2026.12.18-atlas';
 
 export const THEMES34=[
  ['ancient','고대 문명의 흔적','고대 기록가 칭호','ruin-carthage relic-amphora ruin-butrint relic-seal'],

@@ -1,9 +1,9 @@
-import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.18-legacy';
-import {usedSpace} from './engine.js?v=2026.12.18-legacy';
-import {activeOfficer,explorationGear,performContractAction,saleBonusDetails,supplyDiscount} from './rumor-progress.js?v=2026.12.18-legacy';
-import {purchaseDiscount} from './commerce.js?v=2026.12.18-legacy';
-import {fleetShips,fleetCapacity,fleetMaxHP,ship,vesselSeaSpeed,vesselSpec} from './ship-rules.js?v=2026.12.18-legacy';
-import {careerName} from './careers34.js?v=2026.12.18-legacy';
+import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.18-atlas';
+import {usedSpace} from './engine.js?v=2026.12.18-atlas';
+import {activeOfficer,explorationGear,performContractAction,saleBonusDetails,supplyDiscount} from './rumor-progress.js?v=2026.12.18-atlas';
+import {purchaseDiscount} from './commerce.js?v=2026.12.18-atlas';
+import {fleetShips,fleetCapacity,fleetMaxHP,ship,vesselSeaSpeed,vesselSpec} from './ship-rules.js?v=2026.12.18-atlas';
+import {careerName} from './careers34.js?v=2026.12.18-atlas';
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n.toFixed(2)).toLocaleString('ko-KR');

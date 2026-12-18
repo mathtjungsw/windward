@@ -1,8 +1,8 @@
-import {capital} from './legacy20.js?v=2026.12.18-legacy';
-import {feeRate34,career} from './careers34.js?v=2026.12.18-legacy';
-import {ownership} from './commerce.js?v=2026.12.18-legacy';
-import {claimBasicIncome,claimTradeTax,dividendsEnabled,estimateBasicIncome,pendingTradeTax} from './port-income.js?v=2026.12.18-legacy';
-import {PORT_BY_ID} from './data.js?v=2026.12.18-legacy';
+import {capital} from './legacy20.js?v=2026.12.18-atlas';
+import {feeRate34,career} from './careers34.js?v=2026.12.18-atlas';
+import {ownership} from './commerce.js?v=2026.12.18-atlas';
+import {claimBasicIncome,claimTradeTax,dividendsEnabled,estimateBasicIncome,pendingTradeTax} from './port-income.js?v=2026.12.18-atlas';
+import {PORT_BY_ID} from './data.js?v=2026.12.18-atlas';
 
 export const COLLECTOR_PRICE=50000;
 export const COLLECTOR_INTERVAL=30*60*1000;

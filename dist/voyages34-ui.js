@@ -1,22 +1,22 @@
-import {PORT_BY_ID,ACTIVE_PORT_BY_ID,GOODS} from './data.js?v=2026.12.18-legacy';
-import {SHIPS,fleetShips,vesselSpec} from './ship-rules.js?v=2026.12.18-legacy';
-import {collectorVisits} from './tax-collector.js?v=2026.12.18-legacy';
-import {DISCOVERIES,DISCOVERY_BY_ID,DISCOVERY_KINDS} from './discoveries-catalog.js?v=2026.12.18-legacy';
-import {OFFICERS,ITEMS} from './rumor-catalog.js?v=2026.12.18-legacy';
-import {rumorNote,rumorRequirement} from './rumor-progress.js?v=2026.12.18-legacy';
-import {knownTown,INLAND_CITIES} from './inland.js?v=2026.12.18-legacy';
-import {ERAS,eraAt,eraAvailable} from './era-cycle.js?v=2026.12.18-legacy';
-import {regionalEvent} from './market-events.js?v=2026.12.18-legacy';
-import {tradeQuote} from './market-rules.js?v=2026.12.18-legacy';
-import {executeTrade,portMarketItem,taxRate,captainTradeQuote,permitted} from './commerce.js?v=2026.12.18-legacy';
-import {CAREERS34,career,careerName,careerWait,qualify34,setCareer34,docked34,finance34,refit34,refitCost34,coastalRefit} from './careers34.js?v=2026.12.18-legacy';
-import {goals34,addGoal,syncGoal34,planArrival34} from './plan34.js?v=2026.12.18-legacy';
-import {event34,worldAction34} from './world34.js?v=2026.12.18-legacy';
-import {routesUI34} from './itinerary34-ui.js?v=2026.12.18-legacy';
-import {routeOptions34,goods34} from './itinerary34.js?v=2026.12.18-legacy';
-import {museumUI34} from './museum34-ui.js?v=2026.12.18-legacy';
-import {owns34} from './themes34.js?v=2026.12.18-legacy';
-import {esc34 as e,fmt34 as fmt,date34,btn34,controls34} from './voyage-controls34.js?v=2026.12.18-legacy';
+import {PORT_BY_ID,ACTIVE_PORT_BY_ID,GOODS} from './data.js?v=2026.12.18-atlas';
+import {SHIPS,fleetShips,vesselSpec} from './ship-rules.js?v=2026.12.18-atlas';
+import {collectorVisits} from './tax-collector.js?v=2026.12.18-atlas';
+import {DISCOVERIES,DISCOVERY_BY_ID,DISCOVERY_KINDS} from './discoveries-catalog.js?v=2026.12.18-atlas';
+import {OFFICERS,ITEMS} from './rumor-catalog.js?v=2026.12.18-atlas';
+import {rumorNote,rumorRequirement} from './rumor-progress.js?v=2026.12.18-atlas';
+import {knownTown,INLAND_CITIES} from './inland.js?v=2026.12.18-atlas';
+import {ERAS,eraAt,eraAvailable} from './era-cycle.js?v=2026.12.18-atlas';
+import {regionalEvent} from './market-events.js?v=2026.12.18-atlas';
+import {tradeQuote} from './market-rules.js?v=2026.12.18-atlas';
+import {executeTrade,portMarketItem,taxRate,captainTradeQuote,permitted} from './commerce.js?v=2026.12.18-atlas';
+import {CAREERS34,career,careerName,careerWait,qualify34,setCareer34,docked34,finance34,refit34,refitCost34,coastalRefit} from './careers34.js?v=2026.12.18-atlas';
+import {goals34,addGoal,syncGoal34,planArrival34} from './plan34.js?v=2026.12.18-atlas';
+import {event34,worldAction34} from './world34.js?v=2026.12.18-atlas';
+import {routesUI34} from './itinerary34-ui.js?v=2026.12.18-atlas';
+import {routeOptions34,goods34} from './itinerary34.js?v=2026.12.18-atlas';
+import {museumUI34} from './museum34-ui.js?v=2026.12.18-atlas';
+import {owns34} from './themes34.js?v=2026.12.18-atlas';
+import {esc34 as e,fmt34 as fmt,date34,btn34,controls34} from './voyage-controls34.js?v=2026.12.18-atlas';
 
 const $=s=>document.querySelector(s),portName=id=>PORT_BY_ID[id]?.name||'항구';
 const services={venice:'금융 상담',amsterdam:'세후 시세 분석',nagasaki:'연안 선박 개량',alexandria:'문헌 단서',lisbon:'첫 왕복 교역',manila:'대형 계약',zanzibar:'동물 탐사 준비',istanbul:'동서 항로 비교'};
@@ -88,7 +88,7 @@ export function createVoyages34(api){
   const p=goals34(g()),all=routeOptions34(g()),towns=Object.values(INLAND_CITIES).filter(t=>knownTown(g(),t.id));
   const move=(i,d)=>{const rows=p.active;rows.splice(i+d,0,...rows.splice(i,1));api.changed();plan();};
   const root=view('나만의 항해 계획서','진행 '+p.active.length+'/10 · 직접 확인 후 출항',(b,get)=>{
-   const tools='<div class="act34">'+b('교역로 설계',()=>routes())+b('미발견 단서',()=>missing())+b('세계 사건',events)+b('직업',careers)+b('박물관',()=>museum())+b('테마 수집',themes)+'</div>';
+   const tools=(g().legacy20?.pin?b('고정 연구 · '+(DISCOVERIES.find(x=>x.id===g().legacy20.pin)?.name||'발견 연구'),()=>document.dispatchEvent(new CustomEvent('legacy20',{detail:3}))):'')+'<div class="act34">'+b('교역로 설계',()=>routes())+b('미발견 단서',()=>missing())+b('세계 사건',events)+b('직업',careers)+b('박물관',()=>museum())+b('테마 수집',themes)+'</div>';
    const rows=p.active.map((r,i)=>{
     const blocked=['buy','sell','port'].includes(r.kind)&&!known(r.ref)?'휴항':r.expired?'만료·취소':r.kind==='discovery'&&!eraAvailable(DISCOVERY_BY_ID[r.ref]||{},now())?'다른 시대':r.kind==='buy'&&!goods34(r.ref,now()).includes(r.good)?'현재 매입 불가':'';
     return `<article draggable="true" data-order="${i}" class="sheet34"><b>${i+1}. ${e(r.label)}</b> · ${r.count}/${r.goal} ${blocked}

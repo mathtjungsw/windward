@@ -1,12 +1,12 @@
-import {requireCombatAllowed} from './blessings.js?v=2026.12.18-legacy';
-import {assertFreeCombat} from './novice.js?v=2026.12.18-legacy';
-import {createOfflineCombat} from './offline-combat.js?v=2026.12.18-legacy';
-import {createMapCombat} from './combat-map.js?v=2026.12.18-legacy';
-import {fleetMaxHP} from './ship-rules.js?v=2026.12.18-legacy';
-import {combatProfile,combatEligible,reserveLoss,returnReserve,openBattle,fireCannon,finishExpired,claimBattle,fireAtPirate,defeatNPC,npcSlotChanges,PIRATE_ZONES,cargoCount,addCargo} from './combat-core.js?v=2026.12.18-legacy';
-import {cannonStats,currentHP} from './cannons.js?v=2026.12.18-legacy';
-import {usedSpace,capacity} from './engine.js?v=2026.12.18-legacy';
-import {mapDistance} from './world-wrap.js?v=2026.12.18-legacy';
+import {requireCombatAllowed} from './blessings.js?v=2026.12.18-atlas';
+import {assertFreeCombat} from './novice.js?v=2026.12.18-atlas';
+import {createOfflineCombat} from './offline-combat.js?v=2026.12.18-atlas';
+import {createMapCombat} from './combat-map.js?v=2026.12.18-atlas';
+import {fleetMaxHP} from './ship-rules.js?v=2026.12.18-atlas';
+import {combatProfile,combatEligible,reserveLoss,returnReserve,openBattle,fireCannon,finishExpired,claimBattle,fireAtPirate,defeatNPC,npcSlotChanges,PIRATE_ZONES,cargoCount,addCargo} from './combat-core.js?v=2026.12.18-atlas';
+import {cannonStats,currentHP} from './cannons.js?v=2026.12.18-atlas';
+import {usedSpace,capacity} from './engine.js?v=2026.12.18-atlas';
+import {mapDistance} from './world-wrap.js?v=2026.12.18-atlas';
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const roll=()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;
 export function createCombat(api){

@@ -1,15 +1,15 @@
-import {createViewTrail,quickKeys,applyQuickKeys} from './navigation34.js?v=2026.12.18-legacy';
-import {quantityPad,tradeLimit,tradeReserve} from './trade-selector34.js?v=2026.12.18-legacy';
-import {SHIPS,shipTier,fleetCount,fleetLimit,upgradeCost} from './ship-rules.js?v=2026.12.18-legacy';
-import {shipArtPath} from './art.js?v=2026.12.18-legacy';
-import {NEW_PORT_HISTORY} from './world-catalog.js?v=2026.12.18-legacy';
-import {PORTS,PORT_BY_ID,GOODS} from './data.js?v=2026.12.18-legacy';
-import {PORT_HISTORY} from './port-history.js?v=2026.12.18-legacy';
-import {RELEASE,RELEASES} from './release-notes.js?v=2026.12.18-legacy';
-import {findMenus} from './menu-finder.js?v=2026.12.18-legacy';
-import {autoSupplyDays,supplyRoom,ship,capacity,usedCargo,usedSpace,supplySpace,supplyCost,maxBuyQuantity,price,sellPrice,tradingPort,buy,sell,resupply,unloadSupply,upgradeShip,voyageEstimate,canDepart,distance,nearestHarbor,settleSupply} from './engine.js?v=2026.12.18-legacy';
-import {isTypingTarget} from './controls.js?v=2026.12.18-legacy';
-import {validCard} from './social-core.js?v=2026.12.18-legacy';
+import {createViewTrail,quickKeys,applyQuickKeys} from './navigation34.js?v=2026.12.18-atlas';
+import {quantityPad,tradeLimit,tradeReserve} from './trade-selector34.js?v=2026.12.18-atlas';
+import {SHIPS,shipTier,fleetCount,fleetLimit,upgradeCost} from './ship-rules.js?v=2026.12.18-atlas';
+import {shipArtPath} from './art.js?v=2026.12.18-atlas';
+import {NEW_PORT_HISTORY} from './world-catalog.js?v=2026.12.18-atlas';
+import {PORTS,PORT_BY_ID,GOODS} from './data.js?v=2026.12.18-atlas';
+import {PORT_HISTORY} from './port-history.js?v=2026.12.18-atlas';
+import {RELEASE,RELEASES} from './release-notes.js?v=2026.12.18-atlas';
+import {findMenus} from './menu-finder.js?v=2026.12.18-atlas';
+import {autoSupplyDays,supplyRoom,ship,capacity,usedCargo,usedSpace,supplySpace,supplyCost,maxBuyQuantity,price,sellPrice,tradingPort,buy,sell,resupply,unloadSupply,upgradeShip,voyageEstimate,canDepart,distance,nearestHarbor,settleSupply} from './engine.js?v=2026.12.18-atlas';
+import {isTypingTarget} from './controls.js?v=2026.12.18-atlas';
+import {validCard} from './social-core.js?v=2026.12.18-atlas';
 
 const $=selector=>document.querySelector(selector);
 const fmt=n=>Math.round(n).toLocaleString('ko-KR');

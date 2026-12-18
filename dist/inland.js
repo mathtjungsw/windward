@@ -1,13 +1,14 @@
-import {validFieldRecord,fieldNear} from './overland.js?v=2026.12.18-legacy';
-import {INLAND_CITIES} from './inland-places.js?v=2026.12.18-legacy';
-import {INLAND_RUMORS,INLAND_RUMOR_BY_ID} from './inland-rumors.js?v=2026.12.18-legacy';
-import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.18-legacy';
-import {capacity,usedSpace} from './engine.js?v=2026.12.18-legacy';
-import {basePrice,tradeQuote} from './market-rules.js?v=2026.12.18-legacy';
-import {recordTrade} from './rank-progress.js?v=2026.12.18-legacy';
-import {blessingRate} from './blessings.js?v=2026.12.18-legacy';
+import {moveLots} from './heritage.js?v=2026.12.18-atlas';
+import {validFieldRecord,fieldNear} from './overland.js?v=2026.12.18-atlas';
+import {INLAND_CITIES} from './inland-places.js?v=2026.12.18-atlas';
+import {INLAND_RUMORS,INLAND_RUMOR_BY_ID} from './inland-rumors.js?v=2026.12.18-atlas';
+import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.18-atlas';
+import {capacity,usedSpace} from './engine.js?v=2026.12.18-atlas';
+import {basePrice,tradeQuote} from './market-rules.js?v=2026.12.18-atlas';
+import {recordTrade} from './rank-progress.js?v=2026.12.18-atlas';
+import {blessingRate} from './blessings.js?v=2026.12.18-atlas';
 
-export {INLAND_CITIES} from './inland-places.js?v=2026.12.18-legacy';
+export {INLAND_CITIES} from './inland-places.js?v=2026.12.18-atlas';
 export const INLAND_PORTS=Object.fromEntries(Object.values(INLAND_CITIES).slice().reverse().map(city=>[city.port,city]));
 export const WAREHOUSE_MAX=2000;
 const names=['봇짐','큰 봇짐','지게','손수레','짐나귀','짐노새','짐말','짐말 무리','소형 우차','대형 우차','2륜 짐마차','4륜 짐마차','덮개 마차','대형 짐마차','2대 마차 행렬','3대 마차 행렬','4대 마차 행렬','5대 마차 행렬','6대 마차 행렬','대형 상단 마차 행렬'];
@@ -51,9 +52,9 @@ function changeCargo(cargo,id,qty,cost){
  const old=cargo[id]||{qty:0,cost:0},next=old.qty+qty;
  if(!next)delete cargo[id];else cargo[id]={qty:next,cost:Math.max(0,old.cost+cost)};
 }
-function moveCargo(from,to,id,qty,extraCost=0){
+function moveCargo(game,from,to,id,qty,extraCost=0){
  const cost=from[id].cost*qty/from[id].qty;
- changeCargo(from,id,-qty,-cost);changeCargo(to,id,qty,cost+extraCost);
+ moveLots(game,from,to,id,qty);changeCargo(from,id,-qty,-cost);changeCargo(to,id,qty,cost+extraCost);
 }
 export function inlandReserved(game,place,good){
  const task=game.inland?.haul;
@@ -126,7 +127,7 @@ export function fieldTransfer(game,terrain,good,qty,toField,city=null){
  const limit=toField?inlandVehicle(game).load-fieldLoad(game):city?inlandFree(game,city):capacity(game)-usedSpace(game);
  const stock=city&&toField?inlandAvailable(game,city,good):from[good]?.qty||0;
  if(qty>stock||qty>limit)fail('보유 수량과 적재 공간을 확인해 주세요.');
- moveCargo(from,to,good,qty);
+ moveCargo(game,from,to,good,qty);
  return {message:GOODS[good].name+' '+qty+'상자를 옮겼어요.'};
 }
 export function boardFieldCargo(game,terrain){
@@ -139,10 +140,10 @@ export function inlandTransfer(game,city,good,qty,toShip,now){
  const storage=warehouse(game,city.port);
  if(toShip){
   if(qty>inlandAvailable(game,city.port,good)||usedSpace(game)+qty>capacity(game))fail('창고의 판매 가능 수량과 선단 적재 공간을 확인해 주세요.');
-  moveCargo(storage,game.cargo,good,qty);
+  moveCargo(game,storage,game.cargo,good,qty);
  }else{
   if(qty>(game.cargo[good]?.qty||0)||qty>inlandFree(game,city.port))fail('배의 화물과 창고 빈 공간을 확인해 주세요.');
-  moveCargo(game.cargo,storage,good,qty);
+  moveCargo(game,game.cargo,storage,good,qty);
  }
  return {message:`${GOODS[good].name} ${qty}상자를 옮겼어요.`};
 }
@@ -160,12 +161,12 @@ export function inlandTrade(game,city,good,qty,mode,content,revision,now,quote){
  let profit=0;
  if(mode==='buy'){
   if(game.money<current.total||qty>(field?inlandVehicle(game).load-fieldLoad(game):inlandFree(game,city.id)))fail('두카트와 도시 창고 공간을 확인하세요.');
-  game.money-=current.total;changeCargo(inventory,good,qty,current.total);
+  moveLots(game,null,inventory,good,qty,city.id);game.money-=current.total;changeCargo(inventory,good,qty,current.total);
  }else{
   if(qty>(field?inventory[good]?.qty||0:inlandAvailable(game,city.id,good)))fail('도시 창고의 판매 가능 수량이 부족해요.');
   const cost=inventory[good].cost*qty/inventory[good].qty;
   game.money+=current.total;profit=current.total-cost;game.profit+=profit;
-  changeCargo(inventory,good,-qty,-cost);
+  moveLots(game,inventory,null,good,qty);changeCargo(inventory,good,-qty,-cost);
  }
  content.markets??={};content.markets[good]=current.next;
  game.trades++;recordTrade(game,good,mode,profit,now);
@@ -198,7 +199,7 @@ export function settleInlandHaul(game,now){
   job.deliveryCost+=job.legCost;
   if(arriving){
    const amount=Math.min(job.load,job.qty-job.delivered),from=warehouse(game,job.from),to=warehouse(game,job.to);
-   moveCargo(from,to,job.good,amount,job.deliveryCost);job.deliveryCost=0;job.delivered+=amount;
+   moveCargo(game,from,to,job.good,amount,job.deliveryCost);job.deliveryCost=0;job.delivered+=amount;
   }
   job.leg++;
   if(job.leg>=job.legs||job.stop){job.phase=job.delivered===job.qty?'done':'stopped';continue;}

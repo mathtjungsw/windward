@@ -1,11 +1,11 @@
-import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.18-legacy';
-import {capacity,usedSpace,distance} from './engine.js?v=2026.12.18-legacy';
-import {INLAND_PORTS,inlandFree} from './inland.js?v=2026.12.18-legacy';
-import {marketKind} from './commerce.js?v=2026.12.18-legacy';
-import {addGoal,contractGoal} from './plan34.js?v=2026.12.18-legacy';
-import {installLedger34} from './economy34.js?v=2026.12.18-legacy';
-import {weekAt,weekStart,projectLabels,WEEKLY_FIELDS,rankWeek} from './weekly34.js?v=2026.12.18-legacy';
-import {CONTRACT_HOURS,isTradePort,contractGood,contractActive,dueAt,contractPort,contractRefundDue,contractPolicy,createTradeContract,moveTradeContract,contractWrites,freeContractSlot,availableCrates} from './trade-contracts.js?v=2026.12.18-legacy';
+import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.18-atlas';
+import {capacity,usedSpace,distance} from './engine.js?v=2026.12.18-atlas';
+import {INLAND_PORTS,inlandFree} from './inland.js?v=2026.12.18-atlas';
+import {marketKind} from './commerce.js?v=2026.12.18-atlas';
+import {addGoal,contractGoal} from './plan34.js?v=2026.12.18-atlas';
+import {installLedger34} from './economy34.js?v=2026.12.18-atlas';
+import {weekAt,weekStart,projectLabels,WEEKLY_FIELDS,rankWeek} from './weekly34.js?v=2026.12.18-atlas';
+import {CONTRACT_HOURS,isTradePort,contractGood,contractActive,dueAt,contractPort,contractRefundDue,contractPolicy,createTradeContract,moveTradeContract,contractWrites,freeContractSlot,availableCrates} from './trade-contracts.js?v=2026.12.18-atlas';
 
 const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('ko-KR');

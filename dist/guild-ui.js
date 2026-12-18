@@ -1,6 +1,6 @@
-import {completedList,groupTabs,bindGroups} from './finished34.js?v=2026.12.18-legacy';
-import {PORT_BY_ID,GOODS} from './data.js?v=2026.12.18-legacy';
-import {GUILD_TYPES,guildObjective,isGuildReport,unavailableCharter} from './guild-contracts.js?v=2026.12.18-legacy';
+import {completedList,groupTabs,bindGroups} from './finished34.js?v=2026.12.18-atlas';
+import {PORT_BY_ID,GOODS} from './data.js?v=2026.12.18-atlas';
+import {GUILD_TYPES,guildObjective,isGuildReport,unavailableCharter} from './guild-contracts.js?v=2026.12.18-atlas';
 
 const escape=text=>String(text).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const clock=new Intl.DateTimeFormat('ko-KR',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Seoul'});
@@ -37,7 +37,7 @@ export function createGuildUI(api){
       return '<article class="investigation-row"><strong>✓ '+escape(GUILD_TYPES[tier]?.label||'의뢰')+'</strong><p>'+escape(PORT_BY_ID[from]?.name||'출항지')+' → '+escape(PORT_BY_ID[to]?.name||'도착지')+' · '+clock.format(h.at)+' (한국 시간)</p></article>';
     });
     api.modal('항구 조합','현재 진행 중 '+active.length+' / 3건',
-      `<div id="guild-view">${api.projects?'<button class="service-button" id="guild-projects">공동 수송 · 보급소 · 운하</button>':''}${groupTabs('조합 의뢰')}<div data-incomplete-guild><h3>진행 중 의뢰</h3>${rows||'<p>진행 중인 의뢰가 없어요.</p>'}<h3>이 항구에서 수락</h3>${choices||'<p>정박한 항구에서 현재 선단과 보급으로 수락 가능한 의뢰를 확인하세요.</p>'}</div>${completedList(completed)}</div>`,'medium');
+      `<div id="guild-view"><button data-open20="2">공헌 의뢰</button><button data-open20="5">내 상회</button><button data-open20="8">일주 도전</button>${api.projects?'<button class="service-button" id="guild-projects">공동 수송 · 보급소 · 운하</button>':''}${groupTabs('조합 의뢰')}<div data-incomplete-guild><h3>진행 중 의뢰</h3>${rows||'<p>진행 중인 의뢰가 없어요.</p>'}<h3>이 항구에서 수락</h3>${choices||'<p>정박한 항구에서 현재 선단과 보급으로 수락 가능한 의뢰를 확인하세요.</p>'}</div>${completedList(completed)}</div>`,'medium');
     const root=document.querySelector('#guild-view');
     bindGroups(root,'[data-incomplete-guild]');
     if(document.documentElement.dataset.economy34){

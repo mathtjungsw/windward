@@ -68,7 +68,7 @@ export async function query(tool,p={},fetcher=read){
   if(!p._retried)return query(tool,{...p,_retried:true,fresh:true},fetcher);
   throw Error('조회 중 저장이 변경됐어요. 잠시 후 확인하세요.');
  }
- if(!s?.data||!(s.schemaVersion>=1&&s.schemaVersion<=24))throw Error('저장 자료 없음 또는 미지원 형식');
+ if(!s?.data||!(s.schemaVersion>=1&&s.schemaVersion<=25))throw Error('저장 자료 없음 또는 미지원 형식');
  const g=JSON.parse(s.data);if(!Array.isArray(g.visited))throw Error('항해 기록 확인 필요');
  if(release?.maintenance||!release?.version)throw Error('운영판 확인 대기');
  const ports=PORTS(reg),summary=portsSummary(g.visited,ports);

@@ -1,5 +1,5 @@
-import {ACTIVE_PORT_BY_ID,PORT_BY_ID} from './data.js?v=2026.12.18-legacy';
-import {openPortVisitCount} from './public-stats.js?v=2026.12.18-legacy';
+import {ACTIVE_PORT_BY_ID,PORT_BY_ID} from './data.js?v=2026.12.18-atlas';
+import {openPortVisitCount} from './public-stats.js?v=2026.12.18-atlas';
 
 export function visitSummary(visited){
  const old=[...new Set(visited)].filter(id=>Object.hasOwn(PORT_BY_ID,id)&&!Object.hasOwn(ACTIVE_PORT_BY_ID,id));

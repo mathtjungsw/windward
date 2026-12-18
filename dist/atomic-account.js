@@ -1,10 +1,10 @@
-import {balance20} from './legacy20.js?v=2026.12.18-legacy';
-import {week as week20} from './legacy20.js?v=2026.12.18-legacy';
-import {reconcileTitles} from './titles.js?v=2026.12.18-legacy';
-import {refreshDefense,publishDefense} from './defense-account.js?v=2026.12.18-legacy';
-import {ownershipRankChanges} from './port-rankings.js?v=2026.12.18-legacy';
-import {markNovice,ownsOrOwnedPort} from './novice.js?v=2026.12.18-legacy';
-import {blessingAt} from './blessings.js?v=2026.12.18-legacy';
+import {balance20} from './legacy20.js?v=2026.12.18-atlas';
+import {week as week20} from './legacy20.js?v=2026.12.18-atlas';
+import {reconcileTitles} from './titles.js?v=2026.12.18-atlas';
+import {refreshDefense,publishDefense} from './defense-account.js?v=2026.12.18-atlas';
+import {ownershipRankChanges} from './port-rankings.js?v=2026.12.18-atlas';
+import {markNovice,ownsOrOwnedPort} from './novice.js?v=2026.12.18-atlas';
+import {blessingAt} from './blessings.js?v=2026.12.18-atlas';
 async function bounded(task,ms=5000){let timer;try{return await Promise.race([task,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('network-timeout')),ms))]);}finally{clearTimeout(timer);}}
 // Economic writes share the same queue as autosave. Acknowledgement precedes UI state.
 export function installAtomicAccount(Type){

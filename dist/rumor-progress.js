@@ -1,12 +1,13 @@
-import {hasManager} from './legacy20.js?v=2026.12.18-legacy';
-import {INLAND_RUMOR_BY_ID} from './inland-rumors.js?v=2026.12.18-legacy';
-import {INLAND_CITIES} from './inland-places.js?v=2026.12.18-legacy';
-import {titleEffect} from './title-effects.js?v=2026.12.18-legacy';
-import {TURTLE_RUMOR,turtleShipyard} from './historical-ships.js?v=2026.12.18-legacy';
-import {PORT_BY_ID, GOODS} from './data.js?v=2026.12.18-legacy';
-import {RUMOR_BY_ID} from './discoveries-catalog.js?v=2026.12.18-legacy';
-import {eraAvailable} from './era-cycle.js?v=2026.12.18-legacy';
-import {OFFICERS, ITEMS, OFFICER_BY_ID, ITEM_BY_ID, OFFICER_REQUIREMENTS, MEDITERRANEAN_PORTS} from './rumor-catalog.js?v=2026.12.18-legacy';
+import {effectOf} from './heritage.js?v=2026.12.18-atlas';
+import {hasManager} from './legacy20.js?v=2026.12.18-atlas';
+import {INLAND_RUMOR_BY_ID} from './inland-rumors.js?v=2026.12.18-atlas';
+import {INLAND_CITIES} from './inland-places.js?v=2026.12.18-atlas';
+import {titleEffect} from './title-effects.js?v=2026.12.18-atlas';
+import {TURTLE_RUMOR,turtleShipyard} from './historical-ships.js?v=2026.12.18-atlas';
+import {PORT_BY_ID, GOODS} from './data.js?v=2026.12.18-atlas';
+import {RUMOR_BY_ID} from './discoveries-catalog.js?v=2026.12.18-atlas';
+import {eraAvailable} from './era-cycle.js?v=2026.12.18-atlas';
+import {OFFICERS, ITEMS, OFFICER_BY_ID, ITEM_BY_ID, OFFICER_REQUIREMENTS, MEDITERRANEAN_PORTS} from './rumor-catalog.js?v=2026.12.18-atlas';
 
 export const isConsumable=entry=>['supply','repair','coupon','extension','shore-consumable','distance','trade-voucher','activity','project','facility'].includes(entry?.type);
 export const itemLimit=entry=>isConsumable(entry)?20:1;
@@ -209,9 +210,9 @@ export function activeOfficer(game){
   const p=game.rumorProgress;
   const entry=p?.officers.includes(p.active)?OFFICER_BY_ID[p.active]:null;
   if(!entry)return null;
-  const level=officerLevel(game,entry.id),factor=(1+(level-1)*.1)*(game.legacy20?.crew?.[entry.id]?.star?1.1:1);
-  if(factor===1)return entry;
-  return Object.fromEntries(Object.entries(entry).map(([key,value])=>[key,typeof value==='number'&&!['cost','minStage'].includes(key)?Math.round(value*factor*10000)/10000:value]));
+  const level=officerLevel(game,entry.id),factor=1+(level-1)*.1,primary=game.legacy20?.crew?.[entry.id]?.star?effectOf(entry):null;
+  if(factor===1&&!primary)return entry;
+  return Object.fromEntries(Object.entries(entry).map(([key,value])=>[key,typeof value==='number'&&!['cost','minStage','era','stage'].includes(key)?Math.round(value*factor*(key===primary?1.1:1)*10000)/10000:value]));
 }
 const thresholds=[0,150,450,900,1600];
 export const officerLevel=(game,id)=>thresholds.filter(min=>min<=(game.rumorProgress?.officerXP?.[id]||0)).length;
@@ -307,4 +308,4 @@ export function contractDescription(entry){
   if(entry.scenario)return '항해자의 이야기 완료 보상입니다. 획득 후 기존 장비 칸 또는 동행 부선장으로 선택하세요.';
   return entry.challenge.ports.map(id=>PORT_BY_ID[id]?.name).join(' · ')+' 방문, '+GOODS[entry.challenge.cargo].name+' '+entry.challenge.qty+'상자 납품';
 }
-import {CANAL_IDS} from './canal-reservations.js?v=2026.12.18-legacy';
+import {CANAL_IDS} from './canal-reservations.js?v=2026.12.18-atlas';

@@ -1,17 +1,17 @@
-import {balance20} from './legacy20.js?v=2026.12.18-legacy';
-import {markNovice,ownsOrOwnedPort} from './novice.js?v=2026.12.18-legacy';
-import {recoverEnrollmentCache} from './enrollment.js?v=2026.12.18-legacy';
-import {mergeDefense,restoreNavigation} from './defense-core.js?v=2026.12.18-legacy';
-import {refreshDefense,publishDefense} from './defense-account.js?v=2026.12.18-legacy';
-import {FIREBASE_CONFIG} from './firebase-config.js?v=2026.12.18-legacy';
-import {initialState,parseSavedGame} from './engine.js?v=2026.12.18-legacy';
-import {applyRaftStart} from './raft-start.js?v=2026.12.18-legacy';
-import {installAtomicAccount} from './atomic-account.js?v=2026.12.18-legacy';
+import {balance20} from './legacy20.js?v=2026.12.18-atlas';
+import {markNovice,ownsOrOwnedPort} from './novice.js?v=2026.12.18-atlas';
+import {recoverEnrollmentCache} from './enrollment.js?v=2026.12.18-atlas';
+import {mergeDefense,restoreNavigation} from './defense-core.js?v=2026.12.18-atlas';
+import {refreshDefense,publishDefense} from './defense-account.js?v=2026.12.18-atlas';
+import {FIREBASE_CONFIG} from './firebase-config.js?v=2026.12.18-atlas';
+import {initialState,parseSavedGame} from './engine.js?v=2026.12.18-atlas';
+import {applyRaftStart} from './raft-start.js?v=2026.12.18-atlas';
+import {installAtomicAccount} from './atomic-account.js?v=2026.12.18-atlas';
 
 export const GAME_ROOT = 'gameV2';
 export const REAL_WORLD_ROOT = GAME_ROOT + '/real';
 export const localSaveKey = uid => 'windward-account-v4:' + uid;
-const SAVE_SCHEMA_VERSION = 24;
+const SAVE_SCHEMA_VERSION = 25;
 
 export function accountName(value) {
   const name = String(value || '').normalize('NFKC').trim();

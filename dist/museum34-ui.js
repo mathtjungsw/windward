@@ -1,12 +1,13 @@
-import {ownedPieces34,piece34,cleanGallery34,publicMuseum34,THEMES34,themeProgress34,collectTheme34} from './themes34.js?v=2026.12.18-legacy';
-import {DISCOVERIES,DISCOVERY_BY_ID} from './discoveries-catalog.js?v=2026.12.18-legacy';
-import {collectionArt} from './art.js?v=2026.12.18-legacy';
-import {officerPortrait} from './officer-portrait.js?v=2026.12.18-legacy';
-import {OFFICER_BY_ID} from './rumor-catalog.js?v=2026.12.18-legacy';
-import {historicalArt} from './historical-ship-art.js?v=2026.12.18-legacy';
-import {TITLE_BY_ID} from './title-effects.js?v=2026.12.18-legacy';
-import {voyageWeek} from './weekly-chart.js?v=2026.12.18-legacy';
-import {esc34 as e} from './voyage-controls34.js?v=2026.12.18-legacy';
+import {displayCase} from './heritage.js?v=2026.12.18-atlas';
+import {ownedPieces34,piece34,cleanGallery34,publicMuseum34,THEMES34,themeProgress34,collectTheme34} from './themes34.js?v=2026.12.18-atlas';
+import {DISCOVERIES,DISCOVERY_BY_ID} from './discoveries-catalog.js?v=2026.12.18-atlas';
+import {collectionArt} from './art.js?v=2026.12.18-atlas';
+import {officerPortrait} from './officer-portrait.js?v=2026.12.18-atlas';
+import {OFFICER_BY_ID} from './rumor-catalog.js?v=2026.12.18-atlas';
+import {historicalArt} from './historical-ship-art.js?v=2026.12.18-atlas';
+import {TITLE_BY_ID} from './title-effects.js?v=2026.12.18-atlas';
+import {voyageWeek} from './weekly-chart.js?v=2026.12.18-atlas';
+import {esc34 as e} from './voyage-controls34.js?v=2026.12.18-atlas';
 
 const ROOT='gameV2/real/';
 const cover=p=>p.kind==='mate'&&!OFFICER_BY_ID[p.id]?.scenario?officerPortrait(p.id):
@@ -60,10 +61,10 @@ export function museumUI34(api,view,clue){
   try{
    const sdk=a.sdk,likeRef=sdk.ref(a.db,ROOT+'museumLikes34/'+uid+'/'+a.uid);
    const p=(await sdk.get(sdk.ref(a.db,ROOT+'museum34/'+uid))).val();
-   if(!p?.visible)throw Error();
+   if(!p?.visible)throw Error();const showcase=(await sdk.get(sdk.ref(a.db,ROOT+'showcase25/'+uid)).catch(()=>null))?.val();
    let liked=(await sdk.get(likeRef)).val()===true;
    if(!loading.isConnected)return;
-   view('개인 박물관',name+' 선장',b=>layout(p)+'<div class="act34">'+b(liked?'♥ 좋아요 취소':'♡ 좋아요',async(_,el)=>{
+   view('개인 박물관',name+' 선장',b=>layout(p)+displayCase(showcase,e)+'<div class="act34">'+b(liked?'♥ 좋아요 취소':'♡ 좋아요',async(_,el)=>{
     const target=!liked;
     await sdk.update(sdk.ref(a.db,ROOT+'museumLikes34/'+uid),{[a.uid]:target||null});
     liked=target;el.textContent=liked?'♥ 좋아요 취소':'♡ 좋아요';

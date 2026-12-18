@@ -1,5 +1,5 @@
-import {event34} from './world34.js?v=2026.12.18-legacy';
-import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.18-legacy';
+import {event34} from './world34.js?v=2026.12.18-atlas';
+import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.18-atlas';
 
 const HOUR=3600000,DAY=24*HOUR,epoch=Date.UTC(2026,10,16,3);
 const agenda=[

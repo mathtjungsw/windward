@@ -1,7 +1,7 @@
-import {GOODS,ACTIVE_PORT_BY_ID} from './data.js?v=2026.12.18-legacy';
-import {fleetCount} from './ship-rules.js?v=2026.12.18-legacy';
-import {CANAL_DELIVERY,canalLedger,PROJECTS,canalAccess,depotAccess,depotPromotion,FREIGHT_DAILY_BOX_LIMIT,freightParticipation,projectView} from './projects.js?v=2026.12.18-legacy';
-import {canalPassDiscount} from './canal-reservations.js?v=2026.12.18-legacy';
+import {GOODS,ACTIVE_PORT_BY_ID} from './data.js?v=2026.12.18-atlas';
+import {fleetCount} from './ship-rules.js?v=2026.12.18-atlas';
+import {CANAL_DELIVERY,canalLedger,PROJECTS,canalAccess,depotAccess,depotPromotion,FREIGHT_DAILY_BOX_LIMIT,freightParticipation,projectView} from './projects.js?v=2026.12.18-atlas';
+import {canalPassDiscount} from './canal-reservations.js?v=2026.12.18-atlas';
 
 const $=s=>document.querySelector(s), fmt=n=>Number(n||0).toLocaleString('ko-KR');
 const time=at=>at?new Date(at).toLocaleString('ko-KR',{dateStyle:'short',timeStyle:'short'}):'';

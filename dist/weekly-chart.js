@@ -1,4 +1,4 @@
-import {PORT_BY_ID} from './data.js?v=2026.12.18-legacy';
+import {PORT_BY_ID} from './data.js?v=2026.12.18-atlas';
 
 const WEEK=604800000,offset=3*86400000+9*3600000;
 export const voyageWeek=at=>Math.floor((at+offset)/WEEK);

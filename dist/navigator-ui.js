@@ -1,4 +1,4 @@
-import {answer} from './navigator-help.js?v=2026.12.18-legacy';
+import {answer} from './navigator-help.js?v=2026.12.18-atlas';
 export function installNavigator({button,game,modal,point,menu,guide,help}){
  let cache;
  button.textContent='질문';button.setAttribute('aria-label','항해사에게 질문');button.style.width='auto';button.style.paddingInline='6px';

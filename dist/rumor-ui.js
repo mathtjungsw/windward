@@ -1,18 +1,18 @@
-import {groupedRows} from './finished34.js?v=2026.12.18-legacy';
-import {officerPortrait} from './officer-portrait.js?v=2026.12.18-legacy';
-import {RUMOR_BY_ID} from './discoveries-catalog.js?v=2026.12.18-legacy';
-import {collectionArt} from './art.js?v=2026.12.18-legacy';
-import {PORT_BY_ID} from './data.js?v=2026.12.18-legacy';
-import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.18-legacy';
-import {OFFICERS, ITEMS} from './rumor-catalog.js?v=2026.12.18-legacy';
-import {OFFICER_HISTORY} from './officer-history.js?v=2026.12.18-legacy';
-import {equipmentComparison,comparisonMarkup} from './compare34.js?v=2026.12.18-legacy';
-import {officerSnapshot,officerCombatEffect} from './officer-combat.js?v=2026.12.18-legacy';
-import {rumorNote,rumorsAtTavern,readContractRumor,portEncounters,gearOnShip,equippedGear,isConsumable,itemLimit,activeCoupon,rumorRequirement,contractStatus,contractDescription,appendItemRecord,officerLevel} from './rumor-progress.js?v=2026.12.18-legacy';
+import {groupedRows} from './finished34.js?v=2026.12.18-atlas';
+import {officerPortrait} from './officer-portrait.js?v=2026.12.18-atlas';
+import {RUMOR_BY_ID} from './discoveries-catalog.js?v=2026.12.18-atlas';
+import {collectionArt} from './art.js?v=2026.12.18-atlas';
+import {PORT_BY_ID} from './data.js?v=2026.12.18-atlas';
+import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.18-atlas';
+import {OFFICERS, ITEMS} from './rumor-catalog.js?v=2026.12.18-atlas';
+import {OFFICER_HISTORY} from './officer-history.js?v=2026.12.18-atlas';
+import {equipmentComparison,comparisonMarkup} from './compare34.js?v=2026.12.18-atlas';
+import {officerSnapshot,officerCombatEffect} from './officer-combat.js?v=2026.12.18-atlas';
+import {rumorNote,rumorsAtTavern,readContractRumor,portEncounters,gearOnShip,equippedGear,isConsumable,itemLimit,activeCoupon,rumorRequirement,contractStatus,contractDescription,appendItemRecord,officerLevel} from './rumor-progress.js?v=2026.12.18-atlas';
 
-import {readRumor} from './discoveries.js?v=2026.12.18-legacy';
-import {fleetDisplayShips,vesselSpec} from './ship-rules.js?v=2026.12.18-legacy';
-import {eraAvailable} from './era-cycle.js?v=2026.12.18-legacy';
+import {readRumor} from './discoveries.js?v=2026.12.18-atlas';
+import {fleetDisplayShips,vesselSpec} from './ship-rules.js?v=2026.12.18-atlas';
+import {eraAvailable} from './era-cycle.js?v=2026.12.18-atlas';
 
 const labels={all:'전체',pending:'미완료',complete:'완료'};
 const inFilter=(filter,complete)=>filter==='all'||(filter==='complete')===!!complete;

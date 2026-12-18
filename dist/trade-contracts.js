@@ -1,7 +1,8 @@
-import {ACTIVE_PORT_BY_ID,GOODS,PORT_BY_ID} from './data.js?v=2026.12.18-legacy';
-import {capacity,usedSpace} from './engine.js?v=2026.12.18-legacy';
-import {inlandFree} from './inland.js?v=2026.12.18-legacy';
-import {permitted} from './commerce.js?v=2026.12.18-legacy';
+import {moveLots} from './heritage.js?v=2026.12.18-atlas';
+import {ACTIVE_PORT_BY_ID,GOODS,PORT_BY_ID} from './data.js?v=2026.12.18-atlas';
+import {capacity,usedSpace} from './engine.js?v=2026.12.18-atlas';
+import {inlandFree} from './inland.js?v=2026.12.18-atlas';
+import {permitted} from './commerce.js?v=2026.12.18-atlas';
 
 const HOUR=3600000;
 export const CONTRACT_HOURS=[6,12,24,48];
@@ -64,7 +65,7 @@ export function moveTradeContract(game,before,{uid,name,action,now,qty,slot,toWa
    const held=game.cargo[c.good],left=c.qty-c.delivered;
    ok(positive(qty,left)&&(c.partial||qty===left)&&held?.qty>=qty,'선단의 화물과 남은 수량, 부분 납품 허용 여부를 확인하세요.');
    const amount=qty*c.price;receive(game,amount);
-   if(qty===held.qty)delete game.cargo[c.good];
+   moveLots(game,game.cargo,null,c.good,qty);if(qty===held.qty)delete game.cargo[c.good];
    else game.cargo[c.good]={qty:held.qty-qty,cost:held.cost*(held.qty-qty)/held.qty};
    c.escrow-=amount;c.delivered+=qty;if(!c.escrow)c.status='filled';break;
   }
@@ -75,7 +76,7 @@ export function moveTradeContract(game,before,{uid,name,action,now,qty,slot,toWa
    ok(free>=qty,'적재할 공간이 부족해요. 미인수 화물은 계속 보관됩니다.');
    const cargo=toWarehouse?((game.inland??={tier:0,warehouses:{}}).warehouses[port]??={}):game.cargo;
    const old=cargo[c.good]||{qty:0,cost:0};
-   cargo[c.good]={qty:old.qty+qty,cost:old.cost+qty*c.price};c.claimed+=qty;break;
+   moveLots(game,null,cargo,c.good,qty);cargo[c.good]={qty:old.qty+qty,cost:old.cost+qty*c.price};c.claimed+=qty;break;
   }
   default:throw Error('계약 작업을 확인하세요.');
  }

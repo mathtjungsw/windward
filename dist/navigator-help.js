@@ -1,16 +1,19 @@
-import {PORTS,GOODS,PORT_BY_ID,harborMarket} from './data.js?v=2026.12.18-legacy';
-import {HISTORICAL_BY_ID} from './historical-ships.js?v=2026.12.18-legacy';
-import {DISCOVERIES,DISCOVERY_KINDS} from './discoveries-catalog.js?v=2026.12.18-legacy';
-import {OFFICERS,ITEMS} from './rumor-catalog.js?v=2026.12.18-legacy';
-import {ERAS,eraAt} from './era-cycle.js?v=2026.12.18-legacy';
-import {capacity,usedSpace} from './engine.js?v=2026.12.18-legacy';
-import {fleetShips,vesselSeaSpeed,SHIPS} from './ship-rules.js?v=2026.12.18-legacy';
-import {INLAND_CITIES,knownTown} from './inland.js?v=2026.12.18-legacy';
+import {PORTS,GOODS,PORT_BY_ID,harborMarket} from './data.js?v=2026.12.18-atlas';
+import {HISTORICAL_BY_ID} from './historical-ships.js?v=2026.12.18-atlas';
+import {DISCOVERIES,DISCOVERY_KINDS} from './discoveries-catalog.js?v=2026.12.18-atlas';
+import {OFFICERS,ITEMS} from './rumor-catalog.js?v=2026.12.18-atlas';
+import {ERAS,eraAt} from './era-cycle.js?v=2026.12.18-atlas';
+import {capacity,usedSpace} from './engine.js?v=2026.12.18-atlas';
+import {fleetShips,vesselSeaSpeed,SHIPS} from './ship-rules.js?v=2026.12.18-atlas';
+import {INLAND_CITIES,knownTown} from './inland.js?v=2026.12.18-atlas';
 
 const clean=x=>String(x||'').normalize('NFKC').toLowerCase().replace(/[^가-힣a-z0-9]/g,'');
 const link=(label,id)=>({label,id});
 const result=(text,...actions)=>({text,actions});
 const topics=[
+ [/이번주우승|무역왕|무역권보상/,'지난주 권역별 공동 1위는 이번 주 그 권역의 보급비를 5% 할인받습니다. 월요일 한국 자정에 바뀌며 신규 보급 할인 합계는 최대 10%입니다.','무역권 경쟁','legacy20'],
+ [/연구가능|연구시대|재조사/,'수집과 경영 → 발견 연구에서 다음 조사 시대와 거리를 확인하고 계획서에 고정하세요. 육상 유물은 상륙해서 접근해야 해요.','발견 연구','legacy20'],
+ [/지점장.*안|배치.*안/,'동행 중이거나 다른 항구에 파견된 부선장은 겸임할 수 없어요. 해임 뒤에는 24시간을 기다려야 해요.','내 상회','legacy20'],
  [/지점장|상회설립|생산과가공/,'선장 → 수집과 경영 → 내 상회에서 시작하세요. 방문항 10곳과 교역품 20종, 본사 비용 10만 D가 필요해요. 지점장은 동행·항구 파견을 겸할 수 없어요.','수집과 경영','legacy20'],
  [/항구공헌|교역품도감|항구시설|무역권경쟁|세계복원|주화첩|전설부선장|세계요리|세계일주도전|문명탐사|발견연구|업적관|섬저택|경제결산|항해연대기/,'선장 → 수집과 경영에서 수집과 발견, 항구와 상회, 선단과 공동 사업의 진행 상황과 조건을 확인하세요. 모바일은 더보기에서 선장을 펼치세요.','수집과 경영','legacy20'],
  [/최고가|판매처|어디.*팔|어디.*파는|비싸게|얼마에팔/,'화물에서 최고가 판매처를 열고 상품을 고르세요. 검색 시점의 세후 수령액과 항해 일수를 비교할 수 있어요. 입항할 때 시세가 달라질 수 있어요.','최고가 검색','sale'],

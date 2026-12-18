@@ -1,21 +1,22 @@
-import {affinityDiscount} from './legacy20.js?v=2026.12.18-legacy';
-import {vesselBill} from './careers34.js?v=2026.12.18-legacy';
-import {Heap} from './navigation-heap.js?v=2026.12.18-legacy';
-import {blessingBonus,blessingBoundary,blessingNow,blessingRate} from './blessings.js?v=2026.12.18-legacy';
-import {inlandBlocksSailing} from './inland.js?v=2026.12.18-legacy';
-import {HISTORICAL_BY_ID,historicalProgress,shipyardRecord,shipyardTrade} from './historical-ships.js?v=2026.12.18-legacy';
-import {COARSE_CONNECTIONS} from './chart-waterways.js?v=2026.12.18-legacy';
-import {regionalFactor} from './regional-economy.js?v=2026.12.18-legacy';
-import {recordTrade} from './rank-progress.js?v=2026.12.18-legacy';
-import { PORTS, PORT_BY_ID, GOODS, LEGACY_PORTS } from './data.js?v=2026.12.18-legacy';
-import {ship,shipTier,fleetCount,fleetShips,syncFleet,fleetCapacity,upgradeCost,additionalShipCost,supplySpace,supplyUnits,fleetMaxHP,shipCostBasis,fleetLimit,vesselSpec,vesselSeaSpeed,ACTIVE_SECONDS_PER_DAY,SHIPS,storedShips,highestOwnedTier} from './ship-rules.js?v=2026.12.18-legacy';
-import {parseState} from './save-game.js?v=2026.12.18-legacy';
-import {gunWeight} from './cannons.js?v=2026.12.18-legacy';
-import {activeOfficer,gearOnShip,recordContractArrival,supplyDiscount,couponAmount,consumeCoupon,addOfficerExperience,appendItemRecord} from './rumor-progress.js?v=2026.12.18-legacy';
-import {ITEM_BY_ID} from './rumor-catalog.js?v=2026.12.18-legacy';
-import {pendingCanal,refundCanalTolls} from './canal-reservations.js?v=2026.12.18-legacy';
-import {charterCargo} from './guild-contracts.js?v=2026.12.18-legacy';
-export {ship,supplySpace,ACTIVE_SECONDS_PER_DAY} from './ship-rules.js?v=2026.12.18-legacy';
+import {ledger as ledger25} from './legacy20.js?v=2026.12.18-atlas';
+import {affinityDiscount} from './legacy20.js?v=2026.12.18-atlas';
+import {vesselBill} from './careers34.js?v=2026.12.18-atlas';
+import {Heap} from './navigation-heap.js?v=2026.12.18-atlas';
+import {blessingBonus,blessingBoundary,blessingNow,blessingRate} from './blessings.js?v=2026.12.18-atlas';
+import {inlandBlocksSailing} from './inland.js?v=2026.12.18-atlas';
+import {HISTORICAL_BY_ID,historicalProgress,shipyardRecord,shipyardTrade} from './historical-ships.js?v=2026.12.18-atlas';
+import {COARSE_CONNECTIONS} from './chart-waterways.js?v=2026.12.18-atlas';
+import {regionalFactor} from './regional-economy.js?v=2026.12.18-atlas';
+import {recordTrade} from './rank-progress.js?v=2026.12.18-atlas';
+import { PORTS, PORT_BY_ID, GOODS, LEGACY_PORTS } from './data.js?v=2026.12.18-atlas';
+import {ship,shipTier,fleetCount,fleetShips,syncFleet,fleetCapacity,upgradeCost,additionalShipCost,supplySpace,supplyUnits,fleetMaxHP,shipCostBasis,fleetLimit,vesselSpec,vesselSeaSpeed,ACTIVE_SECONDS_PER_DAY,SHIPS,storedShips,highestOwnedTier} from './ship-rules.js?v=2026.12.18-atlas';
+import {parseState} from './save-game.js?v=2026.12.18-atlas';
+import {gunWeight} from './cannons.js?v=2026.12.18-atlas';
+import {activeOfficer,gearOnShip,recordContractArrival,supplyDiscount,couponAmount,consumeCoupon,addOfficerExperience,appendItemRecord} from './rumor-progress.js?v=2026.12.18-atlas';
+import {ITEM_BY_ID} from './rumor-catalog.js?v=2026.12.18-atlas';
+import {pendingCanal,refundCanalTolls} from './canal-reservations.js?v=2026.12.18-atlas';
+import {charterCargo} from './guild-contracts.js?v=2026.12.18-atlas';
+export {ship,supplySpace,ACTIVE_SECONDS_PER_DAY} from './ship-rules.js?v=2026.12.18-atlas';
 
 export const SAVE_KEY='windward-save-v1';
 export const START_DATE=Date.UTC(1522,3,6);
@@ -75,7 +76,7 @@ export function resupply(s,requested,at=blessingNow()){
  const credit=Math.min(supplyValue(s,amount),s.supplyCreditValue||0);s.supplyCreditValue=Math.max(0,(s.supplyCreditValue||0)-credit);
  if(!s.food)delete s.blessedSupplyDiscount;
  if(discount)s.blessedSupplyDiscount=(s.blessedSupplyDiscount||0)+discount;
- s.food+=amount;s.money-=cost;if(coupon>0)consumeCoupon(s,'supply');return {ok:true,amount,cost};
+ s.food+=amount;s.money-=cost;ledger25(s,at,'보급',cost);if(coupon>0)consumeCoupon(s,'supply');return {ok:true,amount,cost};
 }
 export const autoSupplyDays=value=>Number.isSafeInteger(value)&&value>0?value:null;
 

@@ -1,6 +1,6 @@
-import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.18-legacy';
-import {goods34,routeOptions34,marketCache34,estimateRoute34,recommendReturn34,trackRoute34,planStore34} from './itinerary34.js?v=2026.12.18-legacy';
-import {esc34 as e,fmt34 as fmt,date34} from './voyage-controls34.js?v=2026.12.18-legacy';
+import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.18-atlas';
+import {goods34,routeOptions34,marketCache34,estimateRoute34,recommendReturn34,trackRoute34,planStore34} from './itinerary34.js?v=2026.12.18-atlas';
+import {esc34 as e,fmt34 as fmt,date34} from './voyage-controls34.js?v=2026.12.18-atlas';
 
 const name=id=>PORT_BY_ID[id]?.name||'현재 해역';
 export function routesUI34(api,view,hub){

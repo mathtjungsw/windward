@@ -1,5 +1,5 @@
-import {parseSavedGame} from './engine.js?v=2026.12.18-legacy';
-import {reserveLoss} from './combat-core.js?v=2026.12.18-legacy';
+import {parseSavedGame} from './engine.js?v=2026.12.18-atlas';
+import {reserveLoss} from './combat-core.js?v=2026.12.18-atlas';
 
 // One-time registration conserves total cash and cargo, including existing
 // escrow. It does not award/refund anything or move a captain to a new port.

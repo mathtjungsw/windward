@@ -1,5 +1,5 @@
-import {Navigator} from './engine.js?v=2026.12.18-legacy';
-import {createChartDetail} from './chart-waterways.js?v=2026.12.18-legacy';
+import {Navigator} from './engine.js?v=2026.12.18-atlas';
+import {createChartDetail} from './chart-waterways.js?v=2026.12.18-atlas';
 
 let nav;
 self.onmessage=({data})=>{

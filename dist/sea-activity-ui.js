@@ -1,4 +1,4 @@
-import {visibleSeaActivities,SEA_SITES,SEA_TYPES} from './sea-activities.js?v=2026.12.18-legacy';
+import {visibleSeaActivities,SEA_SITES,SEA_TYPES} from './sea-activities.js?v=2026.12.18-atlas';
 
 export function createSeaActivityUI(api){
   let pending=false, timer, signature='';

@@ -1,3 +1,4 @@
+import {portrait} from './heritage.js?v=2026.12.18-atlas';
 export function officerPortrait(id){
  const number=Number(id.slice(1));
  if(number>=41&&number<=48){
@@ -8,5 +9,5 @@ export function officerPortrait(id){
   const slot=number-1;
   return '<div class="officer-portrait" role="img" aria-label="인물 게임 삽화" style="background-position:'+(slot%6)*20+'% '+Math.floor(slot/6)*100/3+'%"></div>';
  }
- return '';
+ return portrait(id);
 }

@@ -1,5 +1,5 @@
-import {career} from './careers34.js?v=2026.12.18-legacy';
-import {revealLandTile,validLandChart} from './land-exploration.js?v=2026.12.18-legacy';
+import {career} from './careers34.js?v=2026.12.18-atlas';
+import {revealLandTile,validLandChart} from './land-exploration.js?v=2026.12.18-atlas';
 
 // The display and collision checks share one row-indexed physical map.
 export const GROUND=['바다','육지','강','산등성이','호수'];
