@@ -1,4 +1,4 @@
-import {LAND_COVERAGE_RUNS,LAND_TILE_COUNT} from './land-exploration-data.js?v=2026.12.18-atlas';
+import {LAND_COVERAGE_RUNS,LAND_TILE_COUNT} from './land-exploration-data.js?v=2026.12.19-ask';
 
 const WIDTH=1440;
 const ROWS=720;

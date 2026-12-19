@@ -1,9 +1,9 @@
-import {watchSectorPages} from './sector-pages.js?v=2026.12.18-atlas';
-import {connectPersistent,publishPersistent,disconnectPersistent} from './persistent-fleet.js?v=2026.12.18-atlas';
-import {mapDistance} from './world-wrap.js?v=2026.12.18-atlas';
-import {REAL_WORLD_ROOT} from './account.js?v=2026.12.18-atlas';
-import {validShip,interpolateShip,PRESENCE_COLORS,seaSector,nearbySectors} from './presence-core.js?v=2026.12.18-atlas';
-import {CaptainRoster} from './captains.js?v=2026.12.18-atlas';
+import {watchSectorPages} from './sector-pages.js?v=2026.12.19-ask';
+import {connectPersistent,publishPersistent,disconnectPersistent} from './persistent-fleet.js?v=2026.12.19-ask';
+import {mapDistance} from './world-wrap.js?v=2026.12.19-ask';
+import {REAL_WORLD_ROOT} from './account.js?v=2026.12.19-ask';
+import {validShip,interpolateShip,PRESENCE_COLORS,seaSector,nearbySectors} from './presence-core.js?v=2026.12.19-ask';
+import {CaptainRoster} from './captains.js?v=2026.12.19-ask';
 
 // Nearby boat positions and a lightweight world-wide captain directory are separate.
 export class FleetPresence{

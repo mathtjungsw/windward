@@ -1,8 +1,8 @@
-import {moveLots} from './heritage.js?v=2026.12.18-atlas';
-import {ACTIVE_PORT_BY_ID,GOODS,PORT_BY_ID} from './data.js?v=2026.12.18-atlas';
-import {capacity,usedSpace} from './engine.js?v=2026.12.18-atlas';
-import {inlandFree} from './inland.js?v=2026.12.18-atlas';
-import {permitted} from './commerce.js?v=2026.12.18-atlas';
+import {moveLots} from './heritage.js?v=2026.12.19-ask';
+import {ACTIVE_PORT_BY_ID,GOODS,PORT_BY_ID} from './data.js?v=2026.12.19-ask';
+import {capacity,usedSpace} from './engine.js?v=2026.12.19-ask';
+import {inlandFree} from './inland.js?v=2026.12.19-ask';
+import {permitted} from './commerce.js?v=2026.12.19-ask';
 
 const HOUR=3600000;
 export const CONTRACT_HOURS=[6,12,24,48];

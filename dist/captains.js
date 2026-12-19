@@ -1,4 +1,4 @@
-import {PRESENCE_TTL,PRESENCE_COLORS} from './presence-core.js?v=2026.12.18-atlas';
+import {PRESENCE_TTL,PRESENCE_COLORS} from './presence-core.js?v=2026.12.19-ask';
 
 // Global membership contains no coordinates, cargo, scores or account secrets.
 export function validCaptain(value,now=Date.now()){

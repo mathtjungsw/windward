@@ -1,11 +1,11 @@
-import {PORTS,GOODS,PORT_BY_ID,harborMarket} from './data.js?v=2026.12.18-atlas';
-import {HISTORICAL_BY_ID} from './historical-ships.js?v=2026.12.18-atlas';
-import {DISCOVERIES,DISCOVERY_KINDS} from './discoveries-catalog.js?v=2026.12.18-atlas';
-import {OFFICERS,ITEMS} from './rumor-catalog.js?v=2026.12.18-atlas';
-import {ERAS,eraAt} from './era-cycle.js?v=2026.12.18-atlas';
-import {capacity,usedSpace} from './engine.js?v=2026.12.18-atlas';
-import {fleetShips,vesselSeaSpeed,SHIPS} from './ship-rules.js?v=2026.12.18-atlas';
-import {INLAND_CITIES,knownTown} from './inland.js?v=2026.12.18-atlas';
+import {PORTS,GOODS,PORT_BY_ID,harborMarket} from './data.js?v=2026.12.19-ask';
+import {HISTORICAL_BY_ID} from './historical-ships.js?v=2026.12.19-ask';
+import {DISCOVERIES,DISCOVERY_KINDS} from './discoveries-catalog.js?v=2026.12.19-ask';
+import {OFFICERS,ITEMS} from './rumor-catalog.js?v=2026.12.19-ask';
+import {ERAS,eraAt} from './era-cycle.js?v=2026.12.19-ask';
+import {capacity,usedSpace} from './engine.js?v=2026.12.19-ask';
+import {fleetShips,vesselSeaSpeed,SHIPS} from './ship-rules.js?v=2026.12.19-ask';
+import {INLAND_CITIES,knownTown} from './inland.js?v=2026.12.19-ask';
 
 const clean=x=>String(x||'').normalize('NFKC').toLowerCase().replace(/[^가-힣a-z0-9]/g,'');
 const link=(label,id)=>({label,id});

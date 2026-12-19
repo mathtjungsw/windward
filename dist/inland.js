@@ -1,14 +1,14 @@
-import {moveLots} from './heritage.js?v=2026.12.18-atlas';
-import {validFieldRecord,fieldNear} from './overland.js?v=2026.12.18-atlas';
-import {INLAND_CITIES} from './inland-places.js?v=2026.12.18-atlas';
-import {INLAND_RUMORS,INLAND_RUMOR_BY_ID} from './inland-rumors.js?v=2026.12.18-atlas';
-import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.18-atlas';
-import {capacity,usedSpace} from './engine.js?v=2026.12.18-atlas';
-import {basePrice,tradeQuote} from './market-rules.js?v=2026.12.18-atlas';
-import {recordTrade} from './rank-progress.js?v=2026.12.18-atlas';
-import {blessingRate} from './blessings.js?v=2026.12.18-atlas';
+import {moveLots} from './heritage.js?v=2026.12.19-ask';
+import {validFieldRecord,fieldNear} from './overland.js?v=2026.12.19-ask';
+import {INLAND_CITIES} from './inland-places.js?v=2026.12.19-ask';
+import {INLAND_RUMORS,INLAND_RUMOR_BY_ID} from './inland-rumors.js?v=2026.12.19-ask';
+import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.19-ask';
+import {capacity,usedSpace} from './engine.js?v=2026.12.19-ask';
+import {basePrice,tradeQuote} from './market-rules.js?v=2026.12.19-ask';
+import {recordTrade} from './rank-progress.js?v=2026.12.19-ask';
+import {blessingRate} from './blessings.js?v=2026.12.19-ask';
 
-export {INLAND_CITIES} from './inland-places.js?v=2026.12.18-atlas';
+export {INLAND_CITIES} from './inland-places.js?v=2026.12.19-ask';
 export const INLAND_PORTS=Object.fromEntries(Object.values(INLAND_CITIES).slice().reverse().map(city=>[city.port,city]));
 export const WAREHOUSE_MAX=2000;
 const names=['봇짐','큰 봇짐','지게','손수레','짐나귀','짐노새','짐말','짐말 무리','소형 우차','대형 우차','2륜 짐마차','4륜 짐마차','덮개 마차','대형 짐마차','2대 마차 행렬','3대 마차 행렬','4대 마차 행렬','5대 마차 행렬','6대 마차 행렬','대형 상단 마차 행렬'];

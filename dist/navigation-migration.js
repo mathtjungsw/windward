@@ -1,6 +1,6 @@
-import {PORT_BY_ID,ACTIVE_PORT_BY_ID} from './data.js?v=2026.12.18-atlas';
-import {ship,voyageEstimate,positionAlong,makeRoute,canDepart} from './engine.js?v=2026.12.18-atlas';
-import {currentCanal,refundCanalTolls,RETIRED_CANAL} from './canal-reservations.js?v=2026.12.18-atlas';
+import {PORT_BY_ID,ACTIVE_PORT_BY_ID} from './data.js?v=2026.12.19-ask';
+import {ship,voyageEstimate,positionAlong,makeRoute,canDepart} from './engine.js?v=2026.12.19-ask';
+import {currentCanal,refundCanalTolls,RETIRED_CANAL} from './canal-reservations.js?v=2026.12.19-ask';
 
 export const NAVIGATION_VERSION=3;
 

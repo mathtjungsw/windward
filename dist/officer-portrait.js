@@ -1,4 +1,4 @@
-import {portrait} from './heritage.js?v=2026.12.18-atlas';
+import {portrait} from './heritage.js?v=2026.12.19-ask';
 export function officerPortrait(id){
  const number=Number(id.slice(1));
  if(number>=41&&number<=48){

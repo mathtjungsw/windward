@@ -1,4 +1,4 @@
-import {Heap} from './navigation-heap.js?v=2026.12.18-atlas';
+import {Heap} from './navigation-heap.js?v=2026.12.19-ask';
 
 const CARDINAL=1000,DIAGONAL=1414;
 const steps=[

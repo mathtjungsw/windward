@@ -1,4 +1,4 @@
-import {CHAT_LIMIT,CHAT_MAX_LENGTH,CHAT_INTERVAL,chatText,recentChat,validChat,validCard} from './social-core.js?v=2026.12.18-atlas';
+import {CHAT_LIMIT,CHAT_MAX_LENGTH,CHAT_INTERVAL,chatText,recentChat,validChat,validCard} from './social-core.js?v=2026.12.19-ask';
 
 // Fifty reusable slots overwrite old text in the database, not merely on screen.
 export class CaptainChat{

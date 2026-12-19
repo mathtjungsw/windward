@@ -53,3 +53,7 @@
 .voyage-sidebar .captain-card{padding:12px}.voyage-sidebar .captain-card .eyebrow,.voyage-sidebar .captain-avatar,.voyage-sidebar .captain-row p{display:none}.voyage-sidebar .captain-stats{margin-top:8px;padding-top:8px}.voyage-sidebar .captain-row h2{font-size:12px}.rank-card li{padding-block:5px}
 @media(min-width:851px){.chat-panel{left:auto;right:10px;width:290px}}
 @media(max-width:850px){.bottom-bar #chat-toggle{position:fixed;z-index:12;left:17px;bottom:15px;padding:10px 13px;box-shadow:0 3px 15px #345d6930}}
+
+#navigator-help form{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;padding:4px}
+#navigator-help form input{flex:1 1 180px;min-width:0;max-width:100%;box-sizing:border-box;font-size:16px;min-height:44px;margin:0}
+#navigator-help form .primary-button{flex:none;width:auto;min-height:44px;padding:0 15px;white-space:nowrap;margin:0}

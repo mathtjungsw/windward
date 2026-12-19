@@ -1,13 +1,13 @@
-import {displayCase} from './heritage.js?v=2026.12.18-atlas';
-import {ownedPieces34,piece34,cleanGallery34,publicMuseum34,THEMES34,themeProgress34,collectTheme34} from './themes34.js?v=2026.12.18-atlas';
-import {DISCOVERIES,DISCOVERY_BY_ID} from './discoveries-catalog.js?v=2026.12.18-atlas';
-import {collectionArt} from './art.js?v=2026.12.18-atlas';
-import {officerPortrait} from './officer-portrait.js?v=2026.12.18-atlas';
-import {OFFICER_BY_ID} from './rumor-catalog.js?v=2026.12.18-atlas';
-import {historicalArt} from './historical-ship-art.js?v=2026.12.18-atlas';
-import {TITLE_BY_ID} from './title-effects.js?v=2026.12.18-atlas';
-import {voyageWeek} from './weekly-chart.js?v=2026.12.18-atlas';
-import {esc34 as e} from './voyage-controls34.js?v=2026.12.18-atlas';
+import {displayCase} from './heritage.js?v=2026.12.19-ask';
+import {ownedPieces34,piece34,cleanGallery34,publicMuseum34,THEMES34,themeProgress34,collectTheme34} from './themes34.js?v=2026.12.19-ask';
+import {DISCOVERIES,DISCOVERY_BY_ID} from './discoveries-catalog.js?v=2026.12.19-ask';
+import {collectionArt} from './art.js?v=2026.12.19-ask';
+import {officerPortrait} from './officer-portrait.js?v=2026.12.19-ask';
+import {OFFICER_BY_ID} from './rumor-catalog.js?v=2026.12.19-ask';
+import {historicalArt} from './historical-ship-art.js?v=2026.12.19-ask';
+import {TITLE_BY_ID} from './title-effects.js?v=2026.12.19-ask';
+import {voyageWeek} from './weekly-chart.js?v=2026.12.19-ask';
+import {esc34 as e} from './voyage-controls34.js?v=2026.12.19-ask';
 
 const ROOT='gameV2/real/';
 const cover=p=>p.kind==='mate'&&!OFFICER_BY_ID[p.id]?.scenario?officerPortrait(p.id):

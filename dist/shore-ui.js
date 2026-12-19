@@ -1,8 +1,8 @@
-import {shoreSite,shoreName,visibleBeaches,SHORE_RECORDS,shoreMoves,shoreEdges,shoreNode,shorePosition,shoreTravelProgress,canRecordShore,shoreBagLimit} from './shore-expeditions.js?v=2026.12.18-atlas';
-import {GOODS} from './data.js?v=2026.12.18-atlas';
-import {explorationGear} from './rumor-progress.js?v=2026.12.18-atlas';
-import {shipGlyph} from './art.js?v=2026.12.18-atlas';
-import {SHORE_POINTS,shoreDisplayPoint,shoreMapPosition,drawShoreMap} from './shore-map.js?v=2026.12.18-atlas';
+import {shoreSite,shoreName,visibleBeaches,SHORE_RECORDS,shoreMoves,shoreEdges,shoreNode,shorePosition,shoreTravelProgress,canRecordShore,shoreBagLimit} from './shore-expeditions.js?v=2026.12.19-ask';
+import {GOODS} from './data.js?v=2026.12.19-ask';
+import {explorationGear} from './rumor-progress.js?v=2026.12.19-ask';
+import {shipGlyph} from './art.js?v=2026.12.19-ask';
+import {SHORE_POINTS,shoreDisplayPoint,shoreMapPosition,drawShoreMap} from './shore-map.js?v=2026.12.19-ask';
 
 const button=(title,action,target='')=>`<button type="button" class="service-button" data-shore-action="${action}" data-shore-target="${target}">${title}</button>`;
 const nodes=['harbor','market','site','ridge'];

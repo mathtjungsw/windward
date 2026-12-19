@@ -1,7 +1,7 @@
-import {COASTAL_ACTIVITY_SITES} from './coastal-sites.js?v=2026.12.18-atlas';
-import {GOODS} from './data.js?v=2026.12.18-atlas';
-import {mapDistance} from './world-wrap.js?v=2026.12.18-atlas';
-import {explorationGear,activeOfficer,appendItemRecord,addOfficerExperience} from './rumor-progress.js?v=2026.12.18-atlas';
+import {COASTAL_ACTIVITY_SITES} from './coastal-sites.js?v=2026.12.19-ask';
+import {GOODS} from './data.js?v=2026.12.19-ask';
+import {mapDistance} from './world-wrap.js?v=2026.12.19-ask';
+import {explorationGear,activeOfficer,appendItemRecord,addOfficerExperience} from './rumor-progress.js?v=2026.12.19-ask';
 
 export const SEA_TYPES={
   fishing:{label:'어장',wait:20000,cooldown:1800000,good:'driedfish',qty:2},

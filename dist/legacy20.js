@@ -1,6 +1,6 @@
-import {moveLots,missions,pair} from './heritage.js?v=2026.12.18-atlas';
-import {PORT_BY_ID,GOODS} from './data.js?v=2026.12.18-atlas';
-import {eraAt} from './era-cycle.js?v=2026.12.18-atlas';
+import {moveLots,missions,pair} from './heritage.js?v=2026.12.19-ask';
+import {PORT_BY_ID,GOODS} from './data.js?v=2026.12.19-ask';
+import {eraAt} from './era-cycle.js?v=2026.12.19-ask';
 export const DAY=86400000,day=t=>Math.floor((t+32400000)/DAY),week=t=>Math.floor((day(t)+3)/7);
 export const regions=['유럽','아프리카','아시아','북아메리카','남아메리카','오세아니아'];
 export const zone=p=>regions.indexOf(PORT_BY_ID[p]?.region);
