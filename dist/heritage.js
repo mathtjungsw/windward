@@ -1,8 +1,8 @@
-import {PORTS,PORT_BY_ID,GOODS,harborMarket} from './data.js?v=2026.12.19-ask';
-import {eraAt} from './era-cycle.js?v=2026.12.19-ask';
-import {OFFICERS} from './rumor-catalog.js?v=2026.12.19-ask';
-import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.19-ask';
-import {init,day,DAY,week,ledger,note,regions,zone} from './legacy20.js?v=2026.12.19-ask';
+import {PORTS,PORT_BY_ID,GOODS,harborMarket} from './data.js?v=2026.12.22-bulk';
+import {eraAt} from './era-cycle.js?v=2026.12.22-bulk';
+import {OFFICERS} from './rumor-catalog.js?v=2026.12.22-bulk';
+import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.22-bulk';
+import {init,day,DAY,week,ledger,note,regions,zone} from './legacy20.js?v=2026.12.22-bulk';
 export const missions=[['driedfish','pepper','ginger'],['wine','cotton','sugar'],['porcelain','silk','tea'],['coffee','driedfish','timber'],['tea','porcelain','sugar'],['salt','copper','wool']];
 export const glyphs=['⚓','✧','✥','✶','❖','⚜'];
 export const palettes=['#cb5830','#227e62','#4551a3','#cd901f','#a23148','#118899'];

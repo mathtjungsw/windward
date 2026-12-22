@@ -1,18 +1,18 @@
-import {groupedRows} from './finished34.js?v=2026.12.19-ask';
-import {officerPortrait} from './officer-portrait.js?v=2026.12.19-ask';
-import {RUMOR_BY_ID} from './discoveries-catalog.js?v=2026.12.19-ask';
-import {collectionArt} from './art.js?v=2026.12.19-ask';
-import {PORT_BY_ID} from './data.js?v=2026.12.19-ask';
-import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.19-ask';
-import {OFFICERS, ITEMS} from './rumor-catalog.js?v=2026.12.19-ask';
-import {OFFICER_HISTORY} from './officer-history.js?v=2026.12.19-ask';
-import {equipmentComparison,comparisonMarkup} from './compare34.js?v=2026.12.19-ask';
-import {officerSnapshot,officerCombatEffect} from './officer-combat.js?v=2026.12.19-ask';
-import {rumorNote,rumorsAtTavern,readContractRumor,portEncounters,gearOnShip,equippedGear,isConsumable,itemLimit,activeCoupon,rumorRequirement,contractStatus,contractDescription,appendItemRecord,officerLevel} from './rumor-progress.js?v=2026.12.19-ask';
+import {groupedRows} from './finished34.js?v=2026.12.22-bulk';
+import {officerPortrait} from './officer-portrait.js?v=2026.12.22-bulk';
+import {RUMOR_BY_ID} from './discoveries-catalog.js?v=2026.12.22-bulk';
+import {collectionArt} from './art.js?v=2026.12.22-bulk';
+import {PORT_BY_ID} from './data.js?v=2026.12.22-bulk';
+import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.22-bulk';
+import {OFFICERS, ITEMS} from './rumor-catalog.js?v=2026.12.22-bulk';
+import {OFFICER_HISTORY} from './officer-history.js?v=2026.12.22-bulk';
+import {equipmentComparison,comparisonMarkup} from './compare34.js?v=2026.12.22-bulk';
+import {officerSnapshot,officerCombatEffect} from './officer-combat.js?v=2026.12.22-bulk';
+import {rumorNote,rumorsAtTavern,readContractRumor,portEncounters,gearOnShip,equippedGear,isConsumable,itemLimit,activeCoupon,rumorRequirement,contractStatus,contractDescription,appendItemRecord,officerLevel} from './rumor-progress.js?v=2026.12.22-bulk';
 
-import {readRumor} from './discoveries.js?v=2026.12.19-ask';
-import {fleetDisplayShips,vesselSpec} from './ship-rules.js?v=2026.12.19-ask';
-import {eraAvailable} from './era-cycle.js?v=2026.12.19-ask';
+import {readRumor} from './discoveries.js?v=2026.12.22-bulk';
+import {fleetDisplayShips,vesselSpec} from './ship-rules.js?v=2026.12.22-bulk';
+import {eraAvailable} from './era-cycle.js?v=2026.12.22-bulk';
 
 const labels={all:'전체',pending:'미완료',complete:'완료'};
 const inFilter=(filter,complete)=>filter==='all'||(filter==='complete')===!!complete;

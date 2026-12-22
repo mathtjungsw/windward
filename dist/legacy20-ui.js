@@ -1,15 +1,16 @@
-import {sprite,related,catalog,seals,books,roleOf,pair,recap,publicCard,badges,coinOwned,missions,glyphs,effectOf,settle25} from './heritage.js?v=2026.12.19-ask';
-import {officerPortrait} from './officer-portrait.js?v=2026.12.19-ask';
-import {ISLAND_PORTS} from './island-ports.js?v=2026.12.19-ask';
-import {INLAND_CITIES,knownTown} from './inland.js?v=2026.12.19-ask';
-import {estimateBasicIncome,pendingTradeTax} from './port-income.js?v=2026.12.19-ask';
-import {init,favor,arrive,capital,exchange,day,week,zone,regions,DAY,degree,tier,arenas,ledger,note,consume,hasManager} from './legacy20.js?v=2026.12.19-ask';
-import {GOODS,PORT_BY_ID,PORTS} from './data.js?v=2026.12.19-ask';
-import {distance,capacity,usedSpace,ship} from './engine.js?v=2026.12.19-ask';
-import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.19-ask';
-import {OFFICERS} from './rumor-catalog.js?v=2026.12.19-ask';
-import {eraAt,ERAS} from './era-cycle.js?v=2026.12.19-ask';
-import {ownership,portGrowth} from './commerce.js?v=2026.12.19-ask';
+import {quantityPanel,wireDonation,donationLimit} from './restoration.js?v=2026.12.22-bulk';
+import {sprite,related,catalog,seals,books,roleOf,pair,recap,publicCard,badges,coinOwned,missions,glyphs,effectOf,settle25} from './heritage.js?v=2026.12.22-bulk';
+import {officerPortrait} from './officer-portrait.js?v=2026.12.22-bulk';
+import {ISLAND_PORTS} from './island-ports.js?v=2026.12.22-bulk';
+import {INLAND_CITIES,knownTown} from './inland.js?v=2026.12.22-bulk';
+import {estimateBasicIncome,pendingTradeTax} from './port-income.js?v=2026.12.22-bulk';
+import {init,favor,arrive,capital,exchange,day,week,zone,regions,DAY,degree,tier,arenas,ledger,note,consume,hasManager} from './legacy20.js?v=2026.12.22-bulk';
+import {GOODS,PORT_BY_ID,PORTS} from './data.js?v=2026.12.22-bulk';
+import {distance,capacity,usedSpace,ship} from './engine.js?v=2026.12.22-bulk';
+import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.22-bulk';
+import {OFFICERS} from './rumor-catalog.js?v=2026.12.22-bulk';
+import {eraAt,ERAS} from './era-cycle.js?v=2026.12.22-bulk';
+import {ownership,portGrowth} from './commerce.js?v=2026.12.22-bulk';
 const names='교역품 도감|항구 공헌|발견 연구|항구 시설|내 상회|세계 복원|전설 부선장|세계 일주 도전|시대 수집|업적관|생산과 가공|주화첩|문명 탐사|투자 분석|섬 저택|부선장 조합|무역권 경쟁|경제 결산|세계 요리|항해 연대기'.split('|');
 const groups=[['수집과 발견',[1,3,9,12,13,19]],['항구와 상회',[2,4,5,11,14,18]],['선장과 선단',[7,16,8,10,15,20]],['함께하는 세계',[6,17]]];
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -33,7 +34,7 @@ export function installLegacy(api){
  document.addEventListener('legacy20',e=>open(Number(e.detail)||0));
  async function render(i=page){
  page=i;const token=++seq,g=game(),s=g.legacy20||init({...g}),t=now(),p=g.port,z=zone(p),uid=account.uid,here=!!p&&!g.voyage&&!g.inland?.field,vis=g.visited||[],dis=DISCOVERIES.filter(d=>g.discoveries?.[d.id]),owned=OFFICERS.filter(o=>g.rumorProgress?.officers?.includes(o.id)),a=g.rumorProgress?.active,goods=asList(g,s);
- const handlers=[],btn=(label,fn,enabled=true)=>'<button type="button" data-l20="'+(handlers.push(fn)-1)+'" '+(enabled?'':'disabled')+'>'+esc(label)+'</button>';
+ const panels=[],handlers=[],btn=(label,fn,enabled=true)=>'<button type="button" data-l20="'+(handlers.push(fn)-1)+'" '+(enabled?'':'disabled')+'>'+esc(label)+'</button>';
  const action=(label,fn,enabled=true,shared=false)=>btn(label,()=>{const f=shared?runPort.bind(null,p):run;f(async (v,c,time)=>{check(p===v.port&&!!v.voyage===!!g.voyage);const u=init(v);const result=await fn(v,u,time,c);return {ok:true,...result}},()=>render(i))},enabled);
  const link=(k,l=names[k-1])=>btn(l,()=>open(k));
  const row=(title,body='',buttons='')=>'<article><b>'+esc(title)+'</b><small>'+esc(body)+'</small><div>'+buttons+'</div></article>';
@@ -105,11 +106,49 @@ export function installLegacy(api){
  if(i===6){
  const round=Math.floor((day(t)-20805)/14),id=((round%7)+7)%7,path='real/restoration20/'+id,r=await read(path),goals={cash:3000000,timber:2000,clay:1500,copper:500},done=x=>count(x.people)>=3&&Object.entries(goals).every(([k,n])=>x[k]===n);
  h=row(wonders[id]+' · 공동 가상 복원',count(r.people)+'명 / 3명 · '+date((20805+(round+1)*14)*DAY-32400000)+' 교대 · 미완성 기여는 다음 같은 사업까지 유지합니다. 반환 불가 · 석재와 철은 도기와 구리로 대체합니다.');
+
+ let saving=false;
  for(const [k,n] of Object.entries(goals)){
- const item=k==='clay'?'porcelain':k,q=Math.min(n-(r[k]||0),k==='cash'?Math.min(50000,g.money):Math.min(50,g.cargo[item]?.qty||0));
- h+=row(k==='cash'?'두카트':good(item),fmt(r[k])+' / '+fmt(n),action('기부 '+fmt(q),(v,u,time)=>{check(q>0&&Math.floor((day(time)-20805)/14)===round);if(!confirm((k==='cash'?'두카트':good(item))+' '+fmt(q)+' 기부 · 반환할 수 없어요.'))throw Error('기부를 취소했습니다.');if(k==='cash')pay(v,q,time,'기부');else consume(v,item,q);
- const next={...r,[k]:(r[k]||0)+q,rev:(r.rev||0)+1,by:uid,people:{...r.people,[uid]:true},names:{...r.names,[uid]:account.name||'선장'},round};
- (u.donated??={})[id]=1;return {extras:{[path]:next}}},q>0&&!done(r)))}
+ const cash=k==='cash',item=k==='clay'?'porcelain':k,total=r[k]||0;
+ const stock=cash?Math.min(50000,g.money):(g.cargo[item]?.qty||0),name=cash?'두카트':good(item);
+ const max=donationLimit(stock,total,n);
+ async function submit(q){
+  if(saving||seq!==token)return;
+  if(cash&&!confirm('두카트 '+fmt(q)+' 기부 · 반환할 수 없어요.'))return;
+  const root=document.querySelector('#legacy20');
+  saving=true;root.inert=true;
+  const status=root.querySelector('#business-result');
+  status.textContent='기부를 처리하고 있어요.';
+  try{
+   const result=await run((v,c,time)=>{
+    check(Math.floor((day(time)-20805)/14)===round,'사업이 바뀌었어요. 다시 확인하세요.');
+    check(Number.isInteger(q)&&q>0&&q<=max);
+    if(cash)pay(v,q,time,'기부');
+    else{
+     check(v.cargo[item]?.qty===stock,'화물 수량이 달라졌어요. 다시 확인하세요.');
+     consume(v,item,q);
+    }
+    const next={...r,[k]:total+q,rev:(r.rev||0)+1,by:uid,people:{...r.people,[uid]:true},names:{...r.names,[uid]:account.name||"선장"},round};
+    (init(v).donated??={})[id]=1;
+    return {ok:true,extras:{[path]:next},message:name+' '+fmt(q)+(cash?'':'상자')+' 기부 완료'};
+   });
+   if(seq!==token||!root.isConnected||!account.ready)return;
+   if(!result){
+    const latest=await read(path);
+    if(seq!==token||!root.isConnected)return;
+    if((latest.rev||0)===(r.rev||0)&&Math.floor((day(now())-20805)/14)===round&&game().cargo[item]?.qty===g.cargo[item]?.qty)return;
+    api.toast('복원 현황이 바뀌었어요. 최신 수량을 확인하고 다시 선택하세요.');
+   }
+   await render(i);
+  }catch(e){api.toast(e.message,'error')}
+  finally{root.inert=false;saving=false}
+ }
+ if(cash)h+=row(name,fmt(total)+' / '+fmt(n),btn('기부 '+fmt(max),()=>submit(max),max>0));
+ else{
+  h+=row(name+' · '+fmt(total)+' / '+fmt(n),'남은 목표 '+fmt(n-total)+'상자 · 보유 '+fmt(stock)+'상자',quantityPanel(item,name,stock,total,n));
+  if(max)panels.push({item,stock,total,goal:n,name,title:wonders[id],submit});
+ }
+ }
  h+=action('참여 명판 · 기념 카드 받기',(v,u,time)=>{check(done(r)&&r.people?.[uid]);note(v,'복원 · '+wonders[id],time)},done(r)&&r.people?.[uid]&&!s.log['복원 · '+wonders[id]]);
  const full=Object.entries(goals).every(([k,n])=>r[k]===n);
  if(full&&!done(r)&&!r.people?.[uid])h+=action('현장 지원으로 참여',(v,u,time)=>{check(Math.floor((day(time)-20805)/14)===round);return {extras:{[path]:{...r,round,by:uid,rev:r.rev+1,people:{...r.people,[uid]:true},names:{...r.names,[uid]:account.name||'선장'}}}}});
@@ -223,6 +262,7 @@ export function installLegacy(api){
  if(token!==seq)return;
  modal(i?names[i-1]:'수집과 경영',i?'항해 유산 · '+i+'/20':'선장 기록실','<style>.garden25{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#dfe9d7;padding:6px;border-radius:12px}.garden25 button{font-size:12px;overflow-wrap:anywhere}.legend25{display:flex;gap:8px;align-items:center}.legend25 .officer-portrait{width:100px;height:100px;position:static}#legacy20 details summary{cursor:pointer;display:grid}#legacy20 article{clear:both}#legacy20 .art25{pointer-events:none}#legacy20 article{border-bottom:1px solid #b4c6bb;padding:14px 2px}#legacy20 small{display:block;line-height:1.65;color:#425f57;margin:6px 0}#legacy20 button,#legacy20 input,#legacy20 select{min-height:44px;border:1px solid #9bb5a9;border-radius:7px;background:#f0f5ed;color:#174e54;padding:8px 12px;margin:3px;max-width:100%}#legacy20 .art25{max-width:calc(100% - 10px)!important}#legacy20 button:disabled{opacity:.55}.legacy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}#legacy20 form{display:flex}#legacy20 input{min-width:0}#legacy20 h3{margin:16px 0 5px}</style><section id="legacy20">'+(i?link(0,'← 수집과 경영'):'')+'<p id="business-result" role="status"></p>'+h+'</section>','wide');
  const host=document.querySelector('#legacy20');host.querySelectorAll('[data-l20]').forEach(b=>b.onclick=()=>Promise.resolve(handlers[b.dataset.l20]()).catch(e=>api.toast(e.message)));
+ for(const panel of panels)wireDonation(host.querySelector('[data-item="'+panel.item+'"]'),panel);
  const pane=host.parentElement;pane.scrollTop=scroll;
  host.addEventListener('click',()=>{scroll=pane.scrollTop},true);
  host.querySelectorAll('[data-art]').forEach(b=>b.ondragstart=e=>{if(!b.disabled)e.dataTransfer.setData('text/plain',b.dataset.art)});

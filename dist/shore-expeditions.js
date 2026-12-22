@@ -1,8 +1,8 @@
-import {titleEffect} from './title-effects.js?v=2026.12.19-ask';
-import {COASTAL_ACTIVITY_SITES} from './coastal-sites.js?v=2026.12.19-ask';
-import {mapDistance} from './world-wrap.js?v=2026.12.19-ask';
-import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.19-ask';
-import {activeOfficer,explorationGear,equippedGear,addOfficerExperience} from './rumor-progress.js?v=2026.12.19-ask';
+import {titleEffect} from './title-effects.js?v=2026.12.22-bulk';
+import {COASTAL_ACTIVITY_SITES} from './coastal-sites.js?v=2026.12.22-bulk';
+import {mapDistance} from './world-wrap.js?v=2026.12.22-bulk';
+import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.22-bulk';
+import {activeOfficer,explorationGear,equippedGear,addOfficerExperience} from './rumor-progress.js?v=2026.12.22-bulk';
 
 export const SHORE_SITES={
   porto:{market:'강가 마을',site:'언덕의 옛 창고',ridge:'소나무 고갯길',good:'wine',theme:'green'},

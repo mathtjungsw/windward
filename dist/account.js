@@ -1,12 +1,12 @@
-import {balance20} from './legacy20.js?v=2026.12.19-ask';
-import {markNovice,ownsOrOwnedPort} from './novice.js?v=2026.12.19-ask';
-import {recoverEnrollmentCache} from './enrollment.js?v=2026.12.19-ask';
-import {mergeDefense,restoreNavigation} from './defense-core.js?v=2026.12.19-ask';
-import {refreshDefense,publishDefense} from './defense-account.js?v=2026.12.19-ask';
-import {FIREBASE_CONFIG} from './firebase-config.js?v=2026.12.19-ask';
-import {initialState,parseSavedGame} from './engine.js?v=2026.12.19-ask';
-import {applyRaftStart} from './raft-start.js?v=2026.12.19-ask';
-import {installAtomicAccount} from './atomic-account.js?v=2026.12.19-ask';
+import {balance20} from './legacy20.js?v=2026.12.22-bulk';
+import {markNovice,ownsOrOwnedPort} from './novice.js?v=2026.12.22-bulk';
+import {recoverEnrollmentCache} from './enrollment.js?v=2026.12.22-bulk';
+import {mergeDefense,restoreNavigation} from './defense-core.js?v=2026.12.22-bulk';
+import {refreshDefense,publishDefense} from './defense-account.js?v=2026.12.22-bulk';
+import {FIREBASE_CONFIG} from './firebase-config.js?v=2026.12.22-bulk';
+import {initialState,parseSavedGame} from './engine.js?v=2026.12.22-bulk';
+import {applyRaftStart} from './raft-start.js?v=2026.12.22-bulk';
+import {installAtomicAccount} from './atomic-account.js?v=2026.12.22-bulk';
 
 export const GAME_ROOT = 'gameV2';
 export const REAL_WORLD_ROOT = GAME_ROOT + '/real';

@@ -1,6 +1,6 @@
-import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.19-ask';
-import {goods34,routeOptions34,marketCache34,estimateRoute34,recommendReturn34,trackRoute34,planStore34} from './itinerary34.js?v=2026.12.19-ask';
-import {esc34 as e,fmt34 as fmt,date34} from './voyage-controls34.js?v=2026.12.19-ask';
+import {GOODS,PORT_BY_ID} from './data.js?v=2026.12.22-bulk';
+import {goods34,routeOptions34,marketCache34,estimateRoute34,recommendReturn34,trackRoute34,planStore34} from './itinerary34.js?v=2026.12.22-bulk';
+import {esc34 as e,fmt34 as fmt,date34} from './voyage-controls34.js?v=2026.12.22-bulk';
 
 const name=id=>PORT_BY_ID[id]?.name||'현재 해역';
 export function routesUI34(api,view,hub){

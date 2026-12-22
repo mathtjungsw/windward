@@ -1,4 +1,4 @@
-import {equityEnabled} from './port-equity.js?v=2026.12.19-ask';
+import {equityEnabled} from './port-equity.js?v=2026.12.22-bulk';
 const HOUR=3600000;
 const CAP_HOURS=72;
 const NEUTRAL=new Set(['lisbon','porto']);

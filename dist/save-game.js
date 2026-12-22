@@ -1,24 +1,24 @@
-import {migration25} from './heritage.js?v=2026.12.19-ask';
-import {qualify34} from './careers34.js?v=2026.12.19-ask';
-import {INLAND_RUMOR_BY_ID} from './inland-rumors.js?v=2026.12.19-ask';
-import {normalizeTitles} from './title-effects.js?v=2026.12.19-ask';
-import {historicalKind,normalizeShipyard} from './historical-ships.js?v=2026.12.19-ask';
-import {PIRATE_IDS} from './pirate-catalog.js?v=2026.12.19-ask';
-import {PORT_BY_ID,ALL_PORTS,ACTIVE_PORT_BY_ID,GOODS} from './data.js?v=2026.12.19-ask';
-import {LEGACY_TIER,SHIPS,syncFleet,fleetShips} from './ship-rules.js?v=2026.12.19-ask';
-import {DISCOVERY_BY_ID,RUMOR_BY_ID,RETIRED_DISCOVERY_FAME} from './discoveries-catalog.js?v=2026.12.19-ask';
+import {migration25} from './heritage.js?v=2026.12.22-bulk';
+import {qualify34} from './careers34.js?v=2026.12.22-bulk';
+import {INLAND_RUMOR_BY_ID} from './inland-rumors.js?v=2026.12.22-bulk';
+import {normalizeTitles} from './title-effects.js?v=2026.12.22-bulk';
+import {historicalKind,normalizeShipyard} from './historical-ships.js?v=2026.12.22-bulk';
+import {PIRATE_IDS} from './pirate-catalog.js?v=2026.12.22-bulk';
+import {PORT_BY_ID,ALL_PORTS,ACTIVE_PORT_BY_ID,GOODS} from './data.js?v=2026.12.22-bulk';
+import {LEGACY_TIER,SHIPS,syncFleet,fleetShips} from './ship-rules.js?v=2026.12.22-bulk';
+import {DISCOVERY_BY_ID,RUMOR_BY_ID,RETIRED_DISCOVERY_FAME} from './discoveries-catalog.js?v=2026.12.22-bulk';
 
-import {normalizeRumorProgress} from './rumor-progress.js?v=2026.12.19-ask';
+import {normalizeRumorProgress} from './rumor-progress.js?v=2026.12.22-bulk';
 
-import {normalizeSea} from './sea-activities.js?v=2026.12.19-ask';
-import {normalizeGuild} from './guild-contracts.js?v=2026.12.19-ask';
-import {normalizeShore} from './shore-expeditions.js?v=2026.12.19-ask';
-import {normalizeDepotDock} from './projects.js?v=2026.12.19-ask';
-import {normalizeCollector} from './tax-collector.js?v=2026.12.19-ask';
-import {normalizeTavernRound} from './tavern-games.js?v=2026.12.19-ask';
-import {normalizeCoastOrders} from './coast-orders.js?v=2026.12.19-ask';
-import {normalizeStories} from './story-core.js?v=2026.12.19-ask';
-import {validInlandSave} from './inland.js?v=2026.12.19-ask';
+import {normalizeSea} from './sea-activities.js?v=2026.12.22-bulk';
+import {normalizeGuild} from './guild-contracts.js?v=2026.12.22-bulk';
+import {normalizeShore} from './shore-expeditions.js?v=2026.12.22-bulk';
+import {normalizeDepotDock} from './projects.js?v=2026.12.22-bulk';
+import {normalizeCollector} from './tax-collector.js?v=2026.12.22-bulk';
+import {normalizeTavernRound} from './tavern-games.js?v=2026.12.22-bulk';
+import {normalizeCoastOrders} from './coast-orders.js?v=2026.12.22-bulk';
+import {normalizeStories} from './story-core.js?v=2026.12.22-bulk';
+import {validInlandSave} from './inland.js?v=2026.12.22-bulk';
 
 const finite=n=>typeof n==='number'&&Number.isFinite(n);
 const point=p=>Array.isArray(p)&&p.length===2&&p.every(finite)&&Math.abs(p[0])<=180&&p[1]>=-90&&p[1]<=90;

@@ -57,3 +57,11 @@
 #navigator-help form{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;padding:4px}
 #navigator-help form input{flex:1 1 180px;min-width:0;max-width:100%;box-sizing:border-box;font-size:16px;min-height:44px;margin:0}
 #navigator-help form .primary-button{flex:none;width:auto;min-height:44px;padding:0 15px;white-space:nowrap;margin:0}
+
+#legacy20 .restore-box{max-width:360px}
+#legacy20 .restore-box summary{cursor:pointer;padding:12px;border-radius:7px;background:#e6f0e9;color:#174e54;min-height:44px}
+#legacy20 .stepper,#legacy20 .presets{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:6px;margin-top:8px}
+#legacy20 .presets{grid-template-columns:repeat(4,minmax(0,1fr))}
+#legacy20 .restore-box :is(input,button){margin:0;padding:6px;text-align:center;font-size:16px}
+#legacy20 .restore-box input{background:white}
+#legacy20 .restore-box .give{width:100%;background:#196066;color:white;font-weight:bold}

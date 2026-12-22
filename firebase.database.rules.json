@@ -1084,13 +1084,13 @@
               ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3000000 && ((!data.exists() && newData.val() <= 50000) || (data.exists() && newData.val() >= data.val() && newData.val() <= data.val()+50000))"
             },
             "timber": {
-              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2000 && ((!data.exists() && newData.val() <= 50) || (data.exists() && newData.val() >= data.val() && newData.val() <= data.val()+50))"
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 2000 && (!data.exists() || newData.val() >= data.val())"
             },
             "clay": {
-              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1500 && ((!data.exists() && newData.val() <= 50) || (data.exists() && newData.val() >= data.val() && newData.val() <= data.val()+50))"
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 1500 && (!data.exists() || newData.val() >= data.val())"
             },
             "copper": {
-              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 500 && ((!data.exists() && newData.val() <= 50) || (data.exists() && newData.val() >= data.val() && newData.val() <= data.val()+50))"
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 500 && (!data.exists() || newData.val() >= data.val())"
             },
             "names": {
               "$uid": {

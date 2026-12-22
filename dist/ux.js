@@ -1,15 +1,15 @@
-import {createViewTrail,quickKeys,applyQuickKeys} from './navigation34.js?v=2026.12.19-ask';
-import {quantityPad,tradeLimit,tradeReserve} from './trade-selector34.js?v=2026.12.19-ask';
-import {SHIPS,shipTier,fleetCount,fleetLimit,upgradeCost} from './ship-rules.js?v=2026.12.19-ask';
-import {shipArtPath} from './art.js?v=2026.12.19-ask';
-import {NEW_PORT_HISTORY} from './world-catalog.js?v=2026.12.19-ask';
-import {PORTS,PORT_BY_ID,GOODS} from './data.js?v=2026.12.19-ask';
-import {PORT_HISTORY} from './port-history.js?v=2026.12.19-ask';
-import {RELEASE,RELEASES} from './release-notes.js?v=2026.12.19-ask';
-import {findMenus} from './menu-finder.js?v=2026.12.19-ask';
-import {autoSupplyDays,supplyRoom,ship,capacity,usedCargo,usedSpace,supplySpace,supplyCost,maxBuyQuantity,price,sellPrice,tradingPort,buy,sell,resupply,unloadSupply,upgradeShip,voyageEstimate,canDepart,distance,nearestHarbor,settleSupply} from './engine.js?v=2026.12.19-ask';
-import {isTypingTarget} from './controls.js?v=2026.12.19-ask';
-import {validCard} from './social-core.js?v=2026.12.19-ask';
+import {createViewTrail,quickKeys,applyQuickKeys} from './navigation34.js?v=2026.12.22-bulk';
+import {quantityPad,tradeLimit,tradeReserve} from './trade-selector34.js?v=2026.12.22-bulk';
+import {SHIPS,shipTier,fleetCount,fleetLimit,upgradeCost} from './ship-rules.js?v=2026.12.22-bulk';
+import {shipArtPath} from './art.js?v=2026.12.22-bulk';
+import {NEW_PORT_HISTORY} from './world-catalog.js?v=2026.12.22-bulk';
+import {PORTS,PORT_BY_ID,GOODS} from './data.js?v=2026.12.22-bulk';
+import {PORT_HISTORY} from './port-history.js?v=2026.12.22-bulk';
+import {RELEASE,RELEASES} from './release-notes.js?v=2026.12.22-bulk';
+import {findMenus} from './menu-finder.js?v=2026.12.22-bulk';
+import {autoSupplyDays,supplyRoom,ship,capacity,usedCargo,usedSpace,supplySpace,supplyCost,maxBuyQuantity,price,sellPrice,tradingPort,buy,sell,resupply,unloadSupply,upgradeShip,voyageEstimate,canDepart,distance,nearestHarbor,settleSupply} from './engine.js?v=2026.12.22-bulk';
+import {isTypingTarget} from './controls.js?v=2026.12.22-bulk';
+import {validCard} from './social-core.js?v=2026.12.22-bulk';
 
 const $=selector=>document.querySelector(selector);
 const fmt=n=>Math.round(n).toLocaleString('ko-KR');

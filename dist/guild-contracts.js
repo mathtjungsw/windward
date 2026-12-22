@@ -1,14 +1,14 @@
-import {init as init20,favor,ledger} from './legacy20.js?v=2026.12.19-ask';
-import {eraAt as eraNow20} from './era-cycle.js?v=2026.12.19-ask';
-import {titleEffect} from './title-effects.js?v=2026.12.19-ask';
-import {blessingBonus} from './blessings.js?v=2026.12.19-ask';
-import {shipyardReport} from './historical-ships.js?v=2026.12.19-ask';
-import {DISCOVERIES,DISCOVERY_BY_ID} from './discoveries-catalog.js?v=2026.12.19-ask';
-import {PIRATE_ZONES} from './pirate-catalog.js?v=2026.12.19-ask';
-import {mapDistance} from './world-wrap.js?v=2026.12.19-ask';
-import {PORT_BY_ID,GOODS} from './data.js?v=2026.12.19-ask';
+import {init as init20,favor,ledger} from './legacy20.js?v=2026.12.22-bulk';
+import {eraAt as eraNow20} from './era-cycle.js?v=2026.12.22-bulk';
+import {titleEffect} from './title-effects.js?v=2026.12.22-bulk';
+import {blessingBonus} from './blessings.js?v=2026.12.22-bulk';
+import {shipyardReport} from './historical-ships.js?v=2026.12.22-bulk';
+import {DISCOVERIES,DISCOVERY_BY_ID} from './discoveries-catalog.js?v=2026.12.22-bulk';
+import {PIRATE_ZONES} from './pirate-catalog.js?v=2026.12.22-bulk';
+import {mapDistance} from './world-wrap.js?v=2026.12.22-bulk';
+import {PORT_BY_ID,GOODS} from './data.js?v=2026.12.22-bulk';
 
-import {activeOfficer,couponAmount,consumeCoupon,addOfficerExperience} from './rumor-progress.js?v=2026.12.19-ask';
+import {activeOfficer,couponAmount,consumeCoupon,addOfficerExperience} from './rumor-progress.js?v=2026.12.22-bulk';
 
 const HOUR=3600000;
 export const GUILD_TYPES=[

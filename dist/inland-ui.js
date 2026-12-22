@@ -1,8 +1,8 @@
-import {groupTabs,bindGroups,groupedRows} from './finished34.js?v=2026.12.19-ask';
-import {GOODS,PORT_BY_ID,harborMarket} from './data.js?v=2026.12.19-ask';
-import {captainTradeQuote,executeTrade,permitted,portMarketItem,taxRate} from './commerce.js?v=2026.12.19-ask';
-import {inlandHarborStorage} from './inland.js?v=2026.12.19-ask';
-import {inlandTavernRumors,readInlandRumor,INLAND_CITIES,freightTown,knownTown,townRoute,INLAND_TIERS,WAREHOUSE_MAX,inlandVehicle,fieldCargo,fieldLoad,fieldTransfer,inlandAccess,inlandLocation,inlandWarehouse,inlandAvailable,inlandSpace,inlandReserved,inlandHaulQuote,inlandMarketQuote,inlandWalk,inlandUpgrade,inlandTransfer,startInlandHaul,settleInlandHaul,stopInlandHaul,inlandTrade,inlandGuild} from './inland.js?v=2026.12.19-ask';
+import {groupTabs,bindGroups,groupedRows} from './finished34.js?v=2026.12.22-bulk';
+import {GOODS,PORT_BY_ID,harborMarket} from './data.js?v=2026.12.22-bulk';
+import {captainTradeQuote,executeTrade,permitted,portMarketItem,taxRate} from './commerce.js?v=2026.12.22-bulk';
+import {inlandHarborStorage} from './inland.js?v=2026.12.22-bulk';
+import {inlandTavernRumors,readInlandRumor,INLAND_CITIES,freightTown,knownTown,townRoute,INLAND_TIERS,WAREHOUSE_MAX,inlandVehicle,fieldCargo,fieldLoad,fieldTransfer,inlandAccess,inlandLocation,inlandWarehouse,inlandAvailable,inlandSpace,inlandReserved,inlandHaulQuote,inlandMarketQuote,inlandWalk,inlandUpgrade,inlandTransfer,startInlandHaul,settleInlandHaul,stopInlandHaul,inlandTrade,inlandGuild} from './inland.js?v=2026.12.22-bulk';
 
 const $=s=>document.querySelector(s),fmt=n=>Number(n).toLocaleString('ko-KR');
 const time=ms=>{const seconds=Math.max(0,Math.ceil(ms/1000));return seconds>=60?`${Math.floor(seconds/60)}분 ${seconds%60}초`:`${seconds}초`;};

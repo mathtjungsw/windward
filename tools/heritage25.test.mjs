@@ -57,3 +57,16 @@ test('base fleet route durations, 3 samples each direction',()=>{
  console.log('standard sailing days',sample);stops.reverse();
  }
 });
+
+import {donationLimit,validDonation} from '../dist/restoration.js';
+test('restoration accepts full cargo up to remaining need and rejects malformed quantities',()=>{
+ for(const q of [1,49,50,51,500,1500,2000]){
+  assert.equal(donationLimit(2000,2000-q,2000),q);
+  assert.ok(validDonation(String(q),q));
+  assert.ok(!validDonation(String(q+1),q));
+ }
+ assert.equal(donationLimit(1200,1200,1500),300);
+ assert.equal(donationLimit(0,0,500),0);
+ assert.equal(donationLimit(500,500,500),0);
+ for(const q of ['','0','-1','1.1','1e2',' 5','1a'])assert.ok(!validDonation(q,2000));
+});

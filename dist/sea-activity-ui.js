@@ -1,4 +1,4 @@
-import {visibleSeaActivities,SEA_SITES,SEA_TYPES} from './sea-activities.js?v=2026.12.19-ask';
+import {visibleSeaActivities,SEA_SITES,SEA_TYPES} from './sea-activities.js?v=2026.12.22-bulk';
 
 export function createSeaActivityUI(api){
   let pending=false, timer, signature='';

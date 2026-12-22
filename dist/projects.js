@@ -1,13 +1,13 @@
-import {favor as favor20,ledger as ledger20} from './legacy20.js?v=2026.12.19-ask';
-import {equityEnabled,currentPortOwner,capitalTotal} from './port-equity.js?v=2026.12.19-ask';
-import {initializePortEquity} from './equity-migration.js?v=2026.12.19-ask';
-import {ACTIVE_PORT_BY_ID,DEPOT_SITES,FREIGHT_ORDERS} from './data.js?v=2026.12.19-ask';
-import {fleetCount,ship} from './ship-rules.js?v=2026.12.19-ask';
-import {mapDistance} from './world-wrap.js?v=2026.12.19-ask';
-import {autoSupplyShortfall,supplyRoom,tradingPort} from './engine.js?v=2026.12.19-ask';
-import {activeOfficer,addOfficerExperience} from './rumor-progress.js?v=2026.12.19-ask';
-import {pendingCanal,canalPassDiscount} from './canal-reservations.js?v=2026.12.19-ask';
-import {initializeBasicIncome,estimateBasicIncome,claimBasicIncome,advanceBasicIncome,pendingTradeTax,claimTradeTax} from './port-income.js?v=2026.12.19-ask';
+import {favor as favor20,ledger as ledger20} from './legacy20.js?v=2026.12.22-bulk';
+import {equityEnabled,currentPortOwner,capitalTotal} from './port-equity.js?v=2026.12.22-bulk';
+import {initializePortEquity} from './equity-migration.js?v=2026.12.22-bulk';
+import {ACTIVE_PORT_BY_ID,DEPOT_SITES,FREIGHT_ORDERS} from './data.js?v=2026.12.22-bulk';
+import {fleetCount,ship} from './ship-rules.js?v=2026.12.22-bulk';
+import {mapDistance} from './world-wrap.js?v=2026.12.22-bulk';
+import {autoSupplyShortfall,supplyRoom,tradingPort} from './engine.js?v=2026.12.22-bulk';
+import {activeOfficer,addOfficerExperience} from './rumor-progress.js?v=2026.12.22-bulk';
+import {pendingCanal,canalPassDiscount} from './canal-reservations.js?v=2026.12.22-bulk';
+import {initializeBasicIncome,estimateBasicIncome,claimBasicIncome,advanceBasicIncome,pendingTradeTax,claimTradeTax} from './port-income.js?v=2026.12.22-bulk';
 
 const HOUR=3600000;
 const depots=DEPOT_SITES.map(site=>({id:site.id,kind:'depot',name:site.name,site,cost:300000,duration:6*HOUR}));

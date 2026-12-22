@@ -1,4 +1,4 @@
-import {CoastalDetail} from './coastal-detail.js?v=2026.12.19-ask';
+import {CoastalDetail} from './coastal-detail.js?v=2026.12.22-bulk';
 
 // Connect world-grid cells through narrow waters using shore-checked waypoints.
 export const COARSE_CONNECTIONS=[

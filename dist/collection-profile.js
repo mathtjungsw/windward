@@ -1,5 +1,5 @@
-import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.19-ask';
-import {OFFICERS} from './rumor-catalog.js?v=2026.12.19-ask';
+import {DISCOVERIES} from './discoveries-catalog.js?v=2026.12.22-bulk';
+import {OFFICERS} from './rumor-catalog.js?v=2026.12.22-bulk';
 
 export function collectionProfile(game){
   const hires=new Set(game.rumorProgress?.officers||[]);
